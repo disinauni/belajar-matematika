@@ -26,7 +26,7 @@ test.describe('Curriculum page', () => {
   test('shows all 5 units', async ({ page }) => {
     await page.goto('/id/curriculum')
     await expect(page.locator('main h1').first()).toBeVisible()
-    // unit-1 sampai unit-5 tercantum; baru unit-1 yang terbuka
+    // unit-1 sampai unit-5 tercantum; baru unit-1 dan unit-2 yang terbuka
     const unitCards = page.locator('[data-unit-card]')
     await expect(unitCards).toHaveCount(5)
   })
@@ -63,11 +63,16 @@ test.describe('Lesson page', () => {
     await expect(page.locator('[data-exercise-id="c08-komplemen"]')).toContainText('at least one')
   })
 
-  test('every unit-1 lesson exists in both languages', async ({ page }) => {
-    const slugs = ['01-mencacah-sistematis', '02-diagram-pohon', '03-aturan-perkalian', '04-aturan-penjumlahan', '05-kali-atau-tambah', '06-dengan-tanpa-pengembalian', '07-batasan', '08-komplemen']
+  test('every open lesson exists in both languages', async ({ page }) => {
+    const slugs = [
+      'unit-1/01-mencacah-sistematis', 'unit-1/02-diagram-pohon', 'unit-1/03-aturan-perkalian', 'unit-1/04-aturan-penjumlahan',
+      'unit-1/05-kali-atau-tambah', 'unit-1/06-dengan-tanpa-pengembalian', 'unit-1/07-batasan', 'unit-1/08-komplemen',
+      'unit-2/09-objek-identitas', 'unit-2/10-urutan-penting', 'unit-2/11-permutasi', 'unit-2/12-faktorial-rekursif',
+      'unit-2/13-permutasi-r', 'unit-2/14-kombinasi', 'unit-2/15-simetri', 'unit-2/16-objek-identik',
+    ]
     for (const lang of ['id', 'en']) {
       for (const slug of slugs) {
-        const res = await page.goto(`/${lang}/learn/unit-1/${slug}`)
+        const res = await page.goto(`/${lang}/learn/${slug}`)
         expect(res?.status(), `${lang}/${slug}`).toBe(200)
       }
     }

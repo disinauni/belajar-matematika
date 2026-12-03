@@ -13,6 +13,11 @@ Semua perubahan penting pada proyek belajar-matematika dicatat di file ini. Form
 - `KaTeX` untuk notasi matematika; aturan CSS global `overflow-wrap: break-word` dan gulir horizontal untuk rumus display yang lebar (temuan audit layar HP).
 - CI (typecheck, unit test, build, e2e) dan `vercel.json` dengan security headers.
 - Live di [belajar-matematika.disinauni.my.id](https://belajar-matematika.disinauni.my.id): `homepage` di `package.json`, badge Deploy, dan section Deployment README sekarang menunjuk ke domain itu.
+- **Unit 2 — Susunan & Faktorial** (C09–C16, 8 lesson × ID/EN): objek dapat/tidak dapat dibedakan, urutan penting atau tidak, n!, faktorial rekursif dan 0! = 1, permutasi r dari n, kombinasi (dibagi k! karena kelompoknya sama besar), simetri C(n,k) = C(n,n−k), dan permutasi dengan huruf kembar. Terjemahan dibangun dulu di riset-prototype (PR #68), termasuk perbaikan teks Indonesia yang tertulis langsung di beberapa komponen peraga. Soal kata di C16 versi Inggris memakai kata dengan struktur huruf kembar yang sama (BANANAS, MAMMA), jadi semua jawaban identik dengan versi Indonesia.
+- Tes yang memastikan angka yang ditulis di dalam teks terjemahan (opsi, prompt, verdict) sama dengan versi Indonesianya, karena tipe `Terjemahan<T>` hanya menjaga field bilangan.
+
+### Changed
+- Lencana "Tamat Semua Unit" sekarang menuntut Unit 1 dan Unit 2; menamatkan Unit 1 saja tidak lagi membukanya.
 
 ### Fixed
 - Judul tab beranda versi Indonesia tergandakan ("Belajar Matematika | Belajar Matematika") karena layout selalu menambahkan nama situs di belakang judul halaman, padahal judul beranda sudah berupa nama situs itu sendiri. Nama situs sekarang hanya ditambahkan bila belum ada di judul.
