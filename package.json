@@ -3,6 +3,7 @@
   "description": "Platform belajar matematika gratis, interaktif, dan bilingual, mulai dari nol prasyarat",
   "version": "0.1.0-beta.1",
   "license": "MIT",
+  "homepage": "https://belajar-matematika.disinauni.my.id",
   "repository": {
     "type": "git",
     "url": "https://github.com/disinauni/belajar-matematika.git"

@@ -12,3 +12,4 @@ Semua perubahan penting pada proyek belajar-matematika dicatat di file ini. Form
 - Branding sendiri: favicon dan og-image ungu dengan ikon pohon pilihan (satu akar, tiga daun), ilustrasi beranda pohon 2 × 3 = 6.
 - `KaTeX` untuk notasi matematika; aturan CSS global `overflow-wrap: break-word` dan gulir horizontal untuk rumus display yang lebar (temuan audit layar HP).
 - CI (typecheck, unit test, build, e2e) dan `vercel.json` dengan security headers.
+- Live di [belajar-matematika.disinauni.my.id](https://belajar-matematika.disinauni.my.id): `homepage` di `package.json`, badge Deploy, dan section Deployment README sekarang menunjuk ke domain itu.

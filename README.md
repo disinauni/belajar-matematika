@@ -9,7 +9,7 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
   [![Version](https://img.shields.io/badge/version-v0.1.0--beta.1-orange)](./CHANGELOG.md)
   [![CI](https://github.com/disinauni/belajar-matematika/actions/workflows/ci.yml/badge.svg)](https://github.com/disinauni/belajar-matematika/actions/workflows/ci.yml)
-  [![Deploy](https://img.shields.io/badge/Deploy-menunggu%20domain-lightgrey?logo=vercel)](#deployment)
+  [![Deploy](https://img.shields.io/badge/Live-belajar--matematika.disinauni.my.id-black?logo=vercel)](https://belajar-matematika.disinauni.my.id)
   [![Astro](https://img.shields.io/badge/Astro-v7-FF5D01?logo=astro&logoColor=white)](https://astro.build)
   [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
@@ -167,7 +167,7 @@ import { LessonC09 } from '@/kombinatorika/lessons/LessonC09'
 
 ## Deployment
 
-Domain `belajar-matematika.disinauni.my.id` sedang menunggu didaftarkan di Vercel; bagian ini diperbarui begitu situsnya online. Setiap push ke `main` akan trigger deployment otomatis via Vercel.
+Live di **[belajar-matematika.disinauni.my.id](https://belajar-matematika.disinauni.my.id)**. Setiap push ke `main` akan trigger deployment otomatis via Vercel.
 
 Project ini fully static (tidak ada server/SSR, semua pemeriksaan latihan berjalan client-side), dan tidak ada environment variable atau secret yang perlu diset. `vercel.json` sudah menyiapkan cache immutable untuk aset build dan security headers (CSP, X-Frame-Options, dll).
 
@@ -180,5 +180,5 @@ Dirilis di bawah [MIT License](./LICENSE). Bebas digunakan, dimodifikasi, dan di
 ---
 
 <div align="center">
-  <sub>Dibuat dengan ❤️ untuk pelajar Indonesia &middot; <a href="https://github.com/disinauni/belajar-matematika">github.com/disinauni/belajar-matematika</a> &middot; bagian dari <a href="https://disinauni.my.id">disinauni</a></sub>
+  <sub>Dibuat dengan ❤️ untuk pelajar Indonesia &middot; <a href="https://belajar-matematika.disinauni.my.id">belajar-matematika.disinauni.my.id</a> &middot; bagian dari <a href="https://disinauni.my.id">disinauni</a></sub>
 </div>
