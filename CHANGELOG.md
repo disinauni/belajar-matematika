@@ -13,3 +13,6 @@ Semua perubahan penting pada proyek belajar-matematika dicatat di file ini. Form
 - `KaTeX` untuk notasi matematika; aturan CSS global `overflow-wrap: break-word` dan gulir horizontal untuk rumus display yang lebar (temuan audit layar HP).
 - CI (typecheck, unit test, build, e2e) dan `vercel.json` dengan security headers.
 - Live di [belajar-matematika.disinauni.my.id](https://belajar-matematika.disinauni.my.id): `homepage` di `package.json`, badge Deploy, dan section Deployment README sekarang menunjuk ke domain itu.
+
+### Fixed
+- Judul tab beranda versi Indonesia tergandakan ("Belajar Matematika | Belajar Matematika") karena layout selalu menambahkan nama situs di belakang judul halaman, padahal judul beranda sudah berupa nama situs itu sendiri. Nama situs sekarang hanya ditambahkan bila belum ada di judul.

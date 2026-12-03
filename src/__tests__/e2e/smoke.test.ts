@@ -5,7 +5,8 @@ import { test, expect } from '@playwright/test'
 test.describe('Home page', () => {
   test('loads and shows hero section', async ({ page }) => {
     await page.goto('/id')
-    await expect(page).toHaveTitle(/Belajar Matematika/)
+    // judul persis nama situs, bukan "Belajar Matematika | Belajar Matematika"
+    await expect(page).toHaveTitle('Belajar Matematika')
     await expect(page.locator('main h1').first()).toBeVisible()
   })
 
