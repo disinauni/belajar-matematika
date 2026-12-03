@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" font-family="Inter, system-ui, sans-serif">
+  <!-- Pohon pilihan C01/C02: 2 kemeja x 3 celana = 6 daun. Ilustrasi asli. -->
+  <rect x="8" y="8" width="464" height="344" rx="20" fill="#8b5cf6" opacity="0.08"/>
+  <rect x="8" y="8" width="464" height="344" rx="20" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="2"/>
+  <g stroke="#a78bfa" stroke-width="3" stroke-linecap="round">
+    <path d="M70 180 L190 105"/>
+    <path d="M70 180 L190 255"/>
+    <path d="M190 105 L320 55"/><path d="M190 105 L320 105"/><path d="M190 105 L320 155"/>
+    <path d="M190 255 L320 205"/><path d="M190 255 L320 255"/><path d="M190 255 L320 305"/>
+  </g>
+  <circle cx="70" cy="180" r="12" fill="#7c3aed"/>
+  <circle cx="190" cy="105" r="14" fill="#ef4444"/>
+  <circle cx="190" cy="255" r="14" fill="#3b82f6"/>
+  <g>
+    <circle cx="320" cy="55" r="11" fill="#1e293b"/>
+    <circle cx="320" cy="105" r="11" fill="#92400e"/>
+    <circle cx="320" cy="155" r="11" fill="#94a3b8"/>
+    <circle cx="320" cy="205" r="11" fill="#1e293b"/>
+    <circle cx="320" cy="255" r="11" fill="#92400e"/>
+    <circle cx="320" cy="305" r="11" fill="#94a3b8"/>
+  </g>
+  <g fill="#f59e0b">
+    <circle cx="362" cy="55" r="5"/><circle cx="362" cy="105" r="5"/><circle cx="362" cy="155" r="5"/>
+    <circle cx="362" cy="205" r="5"/><circle cx="362" cy="255" r="5"/><circle cx="362" cy="305" r="5"/>
+  </g>
+  <text x="392" y="190" font-size="40" font-weight="700" fill="#7c3aed">6</text>
+  <text x="120" y="335" font-size="22" font-weight="600" fill="#7c3aed">2 × 3</text>
+</svg>

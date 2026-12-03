@@ -1,0 +1,127 @@
+import type { Language } from '@/types/lesson'
+import type { UnitMetadata } from '@/types/lesson'
+
+/**
+ * Rantai kombinatorika C01-C40 (riset/research/matematika-kurikulum,
+ * rantai vertikal 4), dibagi per segmen korpus: satu segmen = satu unit.
+ * Unit dibuka satu per satu seiring porting dari riset-prototype; unit
+ * yang belum dibuka sengaja tanpa daftar pelajaran supaya tidak ada
+ * tautan ke halaman yang belum ada.
+ */
+export const CURRICULUM_ID: UnitMetadata[] = [
+  {
+    id: 1,
+    slug: 'unit-1',
+    title: { id: 'Mencacah Dasar', en: 'Counting Basics' },
+    description: {
+      id: 'Dari mendaftar satu per satu sampai aturan perkalian, penjumlahan, batasan, dan komplemen.',
+      en: 'From listing one by one to the multiplication rule, the addition rule, restrictions, and complements.',
+    },
+    estimatedHours: '3-4',
+    projectTitle: { id: 'Komplemen: Paling Sedikit Satu', en: 'The Complement: At Least One' },
+    isAvailable: true,
+    lessons: [
+      { slug: 'unit-1/01-mencacah-sistematis', title: { id: 'Mencacah Sistematis: Kemeja dan Celana', en: 'Systematic Counting: Shirts and Trousers' }, estimatedTime: 20, isProject: false },
+      { slug: 'unit-1/02-diagram-pohon', title: { id: 'Diagram Pohon sebagai Catatan Proses Pemilihan', en: 'Tree Diagrams as a Record of the Choosing Process' }, estimatedTime: 20, isProject: false },
+      { slug: 'unit-1/03-aturan-perkalian', title: { id: 'Aturan Perkalian', en: 'The Multiplication Rule' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-1/04-aturan-penjumlahan', title: { id: 'Aturan Penjumlahan & Kasus yang Saling Lepas', en: 'The Addition Rule & Mutually Exclusive Cases' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-1/05-kali-atau-tambah', title: { id: 'Kapan Dikali, Kapan Ditambah', en: 'When to Multiply, When to Add' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-1/06-dengan-tanpa-pengembalian', title: { id: 'Dengan vs Tanpa Pengembalian', en: 'With vs Without Replacement' }, estimatedTime: 30, isProject: false },
+      { slug: 'unit-1/07-batasan', title: { id: 'Batasan yang Mengubah Banyaknya Pilihan', en: 'Restrictions That Change the Number of Options' }, estimatedTime: 30, isProject: false },
+      { slug: 'unit-1/08-komplemen', title: { id: "Mencacah Lewat Komplemen ('Paling Sedikit Satu')", en: "Counting Through the Complement ('At Least One')" }, estimatedTime: 25, isProject: false },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'unit-2',
+    title: { id: 'Susunan & Faktorial', en: 'Arrangements & Factorials' },
+    description: {
+      id: 'Kapan dua hasil dianggap sama, urutan, faktorial, dan susunan sebagian.',
+      en: 'When two outcomes count as the same, order, factorials, and partial arrangements.',
+    },
+    estimatedHours: '3-4',
+    projectTitle: { id: 'Segera hadir', en: 'Coming soon' },
+    isAvailable: false,
+    lessons: [],
+  },
+  {
+    id: 3,
+    slug: 'unit-3',
+    title: { id: 'Kombinasi & Binomial', en: 'Combinations & the Binomial' },
+    description: {
+      id: 'Memilih tanpa urutan, segitiga Pascal, teorema binomial, inklusi-eksklusi, dan prinsip sarang merpati.',
+      en: "Choosing without order, Pascal's triangle, the binomial theorem, inclusion-exclusion, and the pigeonhole principle.",
+    },
+    estimatedHours: '4-5',
+    projectTitle: { id: 'Segera hadir', en: 'Coming soon' },
+    isAvailable: false,
+    lessons: [],
+  },
+  {
+    id: 4,
+    slug: 'unit-4',
+    title: { id: 'Strategi Mencacah', en: 'Counting Strategies' },
+    description: {
+      id: 'Bintang dan sekat, empat kasus pemilihan, susunan melingkar, rekursi, jalur grid, dan ledakan kombinatorial.',
+      en: 'Stars and bars, the four cases of choosing, circular arrangements, recursion, grid paths, and combinatorial explosion.',
+    },
+    estimatedHours: '4-5',
+    projectTitle: { id: 'Segera hadir', en: 'Coming soon' },
+    isAvailable: false,
+    lessons: [],
+  },
+  {
+    id: 5,
+    slug: 'unit-5',
+    title: { id: 'Mencacah untuk Peluang', en: 'Counting for Probability' },
+    description: {
+      id: 'Hasil yang berpeluang sama, rasio dua cacah, sebaran binomial, orde besaran, dan himpunan bagian, ditutup dengan C(n, 2).',
+      en: 'Equally likely outcomes, ratios of two counts, the binomial distribution, orders of magnitude, and subsets, closing with C(n, 2).',
+    },
+    estimatedHours: '4-5',
+    projectTitle: { id: 'Segera hadir', en: 'Coming soon' },
+    isAvailable: false,
+    lessons: [],
+  },
+]
+
+export function getCurriculum(_lang: Language): UnitMetadata[] {
+  return CURRICULUM_ID
+}
+
+export function getUnit(slug: string): UnitMetadata | undefined {
+  return CURRICULUM_ID.find(u => u.slug === slug)
+}
+
+export function getTotalLessons(): number {
+  return CURRICULUM_ID.reduce((sum, unit) => sum + unit.lessons.length, 0)
+}
+
+export function getNextLesson(currentSlug: string): { slug: string; unitSlug: string } | null {
+  const allLessons = CURRICULUM_ID.flatMap(unit =>
+    unit.lessons.map(l => ({ ...l, unitSlug: unit.slug }))
+  )
+  const idx = allLessons.findIndex(l => l.slug === currentSlug)
+  if (idx === -1 || idx >= allLessons.length - 1) return null
+  const next = allLessons[idx + 1]
+  if (!next) return null
+  return { slug: next.slug, unitSlug: next.unitSlug }
+}
+
+export function getPrevLesson(currentSlug: string): { slug: string; unitSlug: string } | null {
+  const allLessons = CURRICULUM_ID.flatMap(unit =>
+    unit.lessons.map(l => ({ ...l, unitSlug: unit.slug }))
+  )
+  const idx = allLessons.findIndex(l => l.slug === currentSlug)
+  if (idx <= 0) return null
+  const prev = allLessons[idx - 1]
+  if (!prev) return null
+  return { slug: prev.slug, unitSlug: prev.unitSlug }
+}
+
+export function getLessonUrl(lang: Language, lessonSlug: string): string {
+  const parts = lessonSlug.split('/')
+  if (parts.length !== 2) return `/${lang}/curriculum`
+  const [unitSlug, lessonId] = parts
+  return `/${lang}/learn/${unitSlug}/${lessonId}`
+}

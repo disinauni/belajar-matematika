@@ -1,0 +1,74 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description?: string
+  lang: 'id' | 'en'
+  ogImage?: string
+}
+const { title, description, lang, ogImage } = Astro.props
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://belajar-matematika.disinauni.my.id'
+const fullTitle = `${title} | Belajar Matematika`
+const desc = description || (lang === 'id'
+  ? 'Belajar matematika dari nol prasyarat lewat peraga interaktif.'
+  : 'Learn mathematics from zero prerequisites through interactive displays.')
+const ogImg = ogImage || `${siteUrl}/og-default.png`
+---
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+
+    <!-- OG Meta -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={ogImg} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl + Astro.url.pathname} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={siteUrl + Astro.url.pathname} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImg} />
+
+    <!-- Fonts (non-blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#6d28d9" />
+
+    <!-- Dark mode script — runs before body render to avoid FOUC -->
+    <script is:inline>
+      (function() {
+        const theme = localStorage.getItem('belajar-matematika-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        if (theme === 'dark') document.documentElement.classList.add('dark')
+      })()
+    </script>
+
+  </head>
+  <body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-white dark:focus:bg-slate-900 focus:text-primary-600 focus:rounded-lg focus:shadow-lg focus:border focus:border-primary-300 focus:outline-none focus:font-medium">
+      {lang === 'id' ? 'Langsung ke konten' : 'Skip to content'}
+    </a>
+    <slot />
+  </body>
+</html>

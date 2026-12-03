@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://belajar-matematika.disinauni.my.id/sitemap-index.xml

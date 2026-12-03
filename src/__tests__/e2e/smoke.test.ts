@@ -1,0 +1,123 @@
+import { test, expect } from '@playwright/test'
+
+// ── Smoke tests — verify the main pages are reachable and render content ──
+
+test.describe('Home page', () => {
+  test('loads and shows hero section', async ({ page }) => {
+    await page.goto('/id')
+    await expect(page).toHaveTitle(/Belajar Matematika/)
+    await expect(page.locator('main h1').first()).toBeVisible()
+  })
+
+  test('EN version loads', async ({ page }) => {
+    await page.goto('/en')
+    await expect(page).toHaveTitle(/Learn Mathematics/)
+  })
+
+  test('skip-to-content link is present', async ({ page }) => {
+    await page.goto('/id')
+    const skipLink = page.locator('a[href="#main-content"]')
+    await expect(skipLink).toHaveCount(1)
+  })
+})
+
+test.describe('Curriculum page', () => {
+  test('shows all 5 units', async ({ page }) => {
+    await page.goto('/id/curriculum')
+    await expect(page.locator('main h1').first()).toBeVisible()
+    // unit-1 sampai unit-5 tercantum; baru unit-1 yang terbuka
+    const unitCards = page.locator('[data-unit-card]')
+    await expect(unitCards).toHaveCount(5)
+  })
+})
+
+test.describe('Lesson page', () => {
+  test('first lesson loads with its exercise', async ({ page }) => {
+    await page.goto('/id/learn/unit-1/01-mencacah-sistematis')
+    await expect(page.locator('h1').first()).toBeVisible()
+    await expect(page.locator('[data-exercise-id="c01-kemeja-celana"]')).toBeVisible()
+  })
+
+  test('breadcrumb navigation is present', async ({ page }) => {
+    await page.goto('/id/learn/unit-1/01-mencacah-sistematis')
+    await expect(page.locator('nav').filter({ hasText: 'Kurikulum' }).first()).toBeVisible()
+  })
+
+  test('mark complete button exists', async ({ page }) => {
+    await page.goto('/id/learn/unit-1/01-mencacah-sistematis')
+    await expect(page.getByRole('button', { name: /Tandai Selesai/i })).toBeVisible()
+  })
+
+  test('exercise is interactive after hydration (list grows)', async ({ page }) => {
+    await page.goto('/id/learn/unit-1/01-mencacah-sistematis', { waitUntil: 'networkidle' })
+    const ex = page.locator('[data-exercise-id="c01-kemeja-celana"]')
+    await ex.getByRole('button', { name: 'Tambah ke Daftar' }).click()
+    await ex.getByRole('button', { name: 'Aku Yakin Sudah Lengkap!' }).click()
+    await expect(ex.getByRole('alert')).toContainText('1 percobaan')
+  })
+
+  test('EN lesson renders the English exercise', async ({ page }) => {
+    await page.goto('/en/learn/unit-1/08-komplemen', { waitUntil: 'networkidle' })
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('[data-exercise-id="c08-komplemen"]')).toContainText('at least one')
+  })
+
+  test('every unit-1 lesson exists in both languages', async ({ page }) => {
+    const slugs = ['01-mencacah-sistematis', '02-diagram-pohon', '03-aturan-perkalian', '04-aturan-penjumlahan', '05-kali-atau-tambah', '06-dengan-tanpa-pengembalian', '07-batasan', '08-komplemen']
+    for (const lang of ['id', 'en']) {
+      for (const slug of slugs) {
+        const res = await page.goto(`/${lang}/learn/unit-1/${slug}`)
+        expect(res?.status(), `${lang}/${slug}`).toBe(200)
+      }
+    }
+  })
+})
+
+test.describe('Progress page', () => {
+  test('loads correctly', async ({ page }) => {
+    await page.goto('/id/progress')
+    await expect(page).not.toHaveTitle(/404/)
+    await expect(page.locator('main h1').first()).toBeVisible()
+  })
+})
+
+test.describe('Navigation', () => {
+  test('header nav links are present', async ({ page }) => {
+    await page.goto('/id')
+    await expect(page.locator('header').getByRole('link', { name: 'Kurikulum' })).toBeVisible()
+    await expect(page.locator('header').getByRole('link', { name: 'Progres' })).toBeVisible()
+  })
+
+  test('language toggle switches to EN', async ({ page }) => {
+    await page.goto('/id')
+    await page.getByRole('link', { name: /Switch to English/i }).click()
+    await expect(page).toHaveURL(/\/en/)
+  })
+
+  test('404 page for unknown route', async ({ page }) => {
+    const response = await page.goto('/id/halaman-tidak-ada-sama-sekali')
+    expect(response?.status()).toBe(404)
+  })
+})
+
+test.describe('SEO', () => {
+  test('canonical link is present', async ({ page }) => {
+    await page.goto('/id/curriculum')
+    const canonical = page.locator('link[rel="canonical"]')
+    await expect(canonical).toHaveCount(1)
+    const href = await canonical.getAttribute('href')
+    expect(href).toContain('/id/curriculum')
+  })
+
+  test('og:title meta is present', async ({ page }) => {
+    await page.goto('/id')
+    const ogTitle = page.locator('meta[property="og:title"]')
+    await expect(ogTitle).toHaveCount(1)
+  })
+
+  test('manifest link is present', async ({ page }) => {
+    await page.goto('/id')
+    const manifest = page.locator('link[rel="manifest"]')
+    await expect(manifest).toHaveCount(1)
+  })
+})

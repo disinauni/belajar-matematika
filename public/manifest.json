@@ -1,0 +1,25 @@
+{
+  "name": "Belajar Matematika",
+  "short_name": "BelajarMatematika",
+  "description": "Platform belajar matematika gratis, interaktif, dan bilingual, mulai dari nol prasyarat",
+  "start_url": "/id/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6D28D9",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/og-default.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
