@@ -69,6 +69,8 @@ test.describe('Lesson page', () => {
       'unit-1/05-kali-atau-tambah', 'unit-1/06-dengan-tanpa-pengembalian', 'unit-1/07-batasan', 'unit-1/08-komplemen',
       'unit-2/09-objek-identitas', 'unit-2/10-urutan-penting', 'unit-2/11-permutasi', 'unit-2/12-faktorial-rekursif',
       'unit-2/13-permutasi-r', 'unit-2/14-kombinasi', 'unit-2/15-simetri', 'unit-2/16-objek-identik',
+      'unit-3/17-dua-cara', 'unit-3/18-bijeksi', 'unit-3/19-cacah-berlebih', 'unit-3/20-pascal',
+      'unit-3/21-dua-bukti', 'unit-3/22-binomial', 'unit-3/23-inklusi-eksklusi', 'unit-3/24-sarang-merpati',
     ]
     for (const lang of ['id', 'en']) {
       for (const slug of slugs) {
