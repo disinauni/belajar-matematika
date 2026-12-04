@@ -59,7 +59,7 @@ export function EstimasiOrdeExercise({ prompt, log10Sebenarnya, toleransi = 1, o
             : lang === 'id'
               ? `Meleset ${Math.abs(hasil.selisih)} orde — terlalu ${hasil.status === 'terlalu-kecil' ? 'kecil' : 'besar'}, sekitar ${10 ** Math.min(Math.abs(hasil.selisih), 15) >= 1e15 ? 'lebih dari 10¹⁵' : (10 ** Math.abs(hasil.selisih)).toLocaleString('id-ID')} kali lipat.`
               : `Off by ${Math.abs(hasil.selisih)} ${Math.abs(hasil.selisih) === 1 ? 'order' : 'orders'} — too ${hasil.status === 'terlalu-kecil' ? 'small' : 'large'}, by about ${10 ** Math.min(Math.abs(hasil.selisih), 15) >= 1e15 ? 'more than 10¹⁵' : (10 ** Math.abs(hasil.selisih)).toLocaleString('en-US')} times.`}{' '}
-          ({attempts} {lang === 'id' ? 'percobaan' : 'attempts'})
+          ({attempts} {lang === 'id' ? 'percobaan' : attempts === 1 ? 'attempt' : 'attempts'})
         </div>
       )}
     </div>

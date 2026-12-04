@@ -102,13 +102,22 @@ export const CURRICULUM_ID: UnitMetadata[] = [
     slug: 'unit-5',
     title: { id: 'Mencacah untuk Peluang', en: 'Counting for Probability' },
     description: {
-      id: 'Hasil yang berpeluang sama, rasio dua cacah, sebaran binomial, orde besaran, dan himpunan bagian, ditutup dengan C(n, 2).',
-      en: 'Equally likely outcomes, ratios of two counts, the binomial distribution, orders of magnitude, and subsets, closing with C(n, 2).',
+      id: 'Hasil yang berpeluang sama, peluang sebagai rasio dua cacah atas benda yang sama, sebaran binomial, orde besaran, himpunan bagian, dan koefisien binomial di luar kombinatorika, ditutup dengan C(n, 2).',
+      en: 'Equally likely outcomes, probability as a ratio of two counts of the same objects, the binomial distribution, orders of magnitude, subsets, and binomial coefficients outside combinatorics, closing with C(n, 2).',
     },
-    estimatedHours: '4-5',
-    projectTitle: { id: 'Segera hadir', en: 'Coming soon' },
-    isAvailable: false,
-    lessons: [],
+    estimatedHours: '3-4',
+    projectTitle: { id: 'C(n, 2): Satu Bilangan, Empat Jalan', en: 'C(n, 2): One Number, Four Roads' },
+    isAvailable: true,
+    lessons: [
+      { slug: 'unit-5/33-berpeluang-sama', title: { id: '"Berpeluang Sama" Adalah Klaim yang Harus Dicacah', en: '"Equally Likely" Is a Claim You Have to Count' }, estimatedTime: 30, isProject: false },
+      { slug: 'unit-5/34-rasio', title: { id: 'Peluang sebagai Rasio Dua Cacah', en: 'Probability as a Ratio of Two Counts' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-5/35-objek-sama', title: { id: 'Pembilang dan Penyebut Wajib Mencacah Benda yang Sama', en: 'The Numerator and the Denominator Must Count the Same Objects' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-5/36-sebaran-binomial', title: { id: 'Koefisien Binomial di Dalam Sebaran Binomial', en: 'The Binomial Coefficient Inside the Binomial Distribution' }, estimatedTime: 30, isProject: false },
+      { slug: 'unit-5/37-orde-besaran', title: { id: 'Orde Besaran: Jawaban yang Tepat untuk Pertanyaan yang Tepat', en: 'Order of Magnitude: The Right Answer to the Right Question' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-5/38-himpunan-bagian', title: { id: 'Banyaknya Himpunan Bagian: n Keputusan Biner', en: 'The Number of Subsets: n Binary Decisions' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-5/39-binomial-luar', title: { id: 'Koefisien Binomial di Luar Kombinatorika', en: 'Binomial Coefficients Outside Combinatorics' }, estimatedTime: 25, isProject: false },
+      { slug: 'unit-5/40-satu-bilangan', title: { id: 'C(n, 2): Satu Bilangan, Empat Jalan', en: 'C(n, 2): One Number, Four Roads' }, estimatedTime: 30, isProject: false },
+    ],
   },
 ]
 

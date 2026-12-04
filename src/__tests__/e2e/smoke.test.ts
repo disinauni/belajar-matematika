@@ -73,6 +73,8 @@ test.describe('Lesson page', () => {
       'unit-3/21-dua-bukti', 'unit-3/22-binomial', 'unit-3/23-inklusi-eksklusi', 'unit-3/24-sarang-merpati',
       'unit-4/25-bintang-sekat', 'unit-4/26-empat-kasus', 'unit-4/27-melingkar', 'unit-4/28-strategi',
       'unit-4/29-tangga', 'unit-4/30-grid', 'unit-4/31-ledakan', 'unit-4/32-ruang-cari',
+      'unit-5/33-berpeluang-sama', 'unit-5/34-rasio', 'unit-5/35-objek-sama', 'unit-5/36-sebaran-binomial',
+      'unit-5/37-orde-besaran', 'unit-5/38-himpunan-bagian', 'unit-5/39-binomial-luar', 'unit-5/40-satu-bilangan',
     ]
     for (const lang of ['id', 'en']) {
       for (const slug of slugs) {
