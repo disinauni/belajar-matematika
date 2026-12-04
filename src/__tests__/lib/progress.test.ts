@@ -351,12 +351,21 @@ describe('checkAndUnlockBadges', () => {
     expect(p.unlockedBadges).not.toContain('all-units-complete')
   })
 
-  it('does not unlock badges of units that are not open yet', () => {
+  it('finishing units 1 to 3 is not finishing every open unit', () => {
     const lessons = [1, 2, 3].flatMap((u) => Array.from({ length: 8 }, (_, i) => `unit-${u}/${String(i).padStart(2, '0')}-lesson`))
     const p: UserProgress = { ...DEFAULT_PROGRESS, completedLessons: lessons, unlockedBadges: [] }
     checkAndUnlockBadges(p)
     expect(p.unlockedBadges).toContain('unit-3-complete')
     expect(p.unlockedBadges).not.toContain('unit-4-complete')
+    expect(p.unlockedBadges).not.toContain('all-units-complete')
+  })
+
+  it('does not unlock badges of units that are not open yet', () => {
+    const lessons = [1, 2, 3, 4].flatMap((u) => Array.from({ length: 8 }, (_, i) => `unit-${u}/${String(i).padStart(2, '0')}-lesson`))
+    const p: UserProgress = { ...DEFAULT_PROGRESS, completedLessons: lessons, unlockedBadges: [] }
+    checkAndUnlockBadges(p)
+    expect(p.unlockedBadges).toContain('unit-4-complete')
+    expect(p.unlockedBadges).not.toContain('unit-5-complete')
     expect(p.unlockedBadges).toContain('all-units-complete')
   })
 

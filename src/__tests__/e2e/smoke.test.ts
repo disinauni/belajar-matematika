@@ -71,6 +71,8 @@ test.describe('Lesson page', () => {
       'unit-2/13-permutasi-r', 'unit-2/14-kombinasi', 'unit-2/15-simetri', 'unit-2/16-objek-identik',
       'unit-3/17-dua-cara', 'unit-3/18-bijeksi', 'unit-3/19-cacah-berlebih', 'unit-3/20-pascal',
       'unit-3/21-dua-bukti', 'unit-3/22-binomial', 'unit-3/23-inklusi-eksklusi', 'unit-3/24-sarang-merpati',
+      'unit-4/25-bintang-sekat', 'unit-4/26-empat-kasus', 'unit-4/27-melingkar', 'unit-4/28-strategi',
+      'unit-4/29-tangga', 'unit-4/30-grid', 'unit-4/31-ledakan', 'unit-4/32-ruang-cari',
     ]
     for (const lang of ['id', 'en']) {
       for (const slug of slugs) {

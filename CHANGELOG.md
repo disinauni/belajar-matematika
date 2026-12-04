@@ -17,10 +17,12 @@ Semua perubahan penting pada proyek belajar-matematika dicatat di file ini. Form
 - Tes yang memastikan angka yang ditulis di dalam teks terjemahan (opsi, prompt, verdict) sama dengan versi Indonesianya, karena tipe `Terjemahan<T>` hanya menjaga field bilangan.
 - **Unit 3 — Kombinasi & Binomial** (C17–C24, 8 lesson × ID/EN): mencacah dua cara, argumen bijektif, pencacahan berlebih, rekurensi Pascal, dua bukti (kombinatorial dan aljabar) untuk satu identitas, teorema binomial, inklusi–eksklusi, dan prinsip sarang merpati. Unit ini beralih dari "berapa banyak?" ke membuktikan, termasuk isian ekspresi yang diperiksa mesin (C21–C23). Terjemahan dibangun dulu di riset-prototype (PR #70).
 - Tes yang memastikan pemeriksa ekspresi dan umpan balik jawaban versi Inggris (C21–C23) memutuskan hal yang sama dengan versi Indonesia, karena pesannya ditulis ulang saat diterjemahkan.
+- **Unit 4 — Strategi Mencacah** (C25–C32, 8 lesson × ID/EN): bintang dan sekat, empat kasus objek ke kotak, susunan melingkar, memilih strategi (per kasus, komplemen, inklusi–eksklusi), rekursi, jalur pada grid, ledakan kombinatorial, dan ruang pencarian. Terjemahan dibangun dulu di riset-prototype (PR #72), termasuk teks Inggris peraga yang sebelumnya hanya ringkasan dan teks Indonesia yang ikut tampil di versi Inggris (satuan waktu, langkah jalur, nama kegiatan). Grid C30 versi Inggris menulis langkah sebagai R/U (right/up), bukan K/A.
 
 ### Changed
 - Lencana "Tamat Semua Unit" sekarang menuntut Unit 1 dan Unit 2; menamatkan Unit 1 saja tidak lagi membukanya.
 - Dengan Unit 3 terbuka, lencana "Tamat Semua Unit" menuntut Unit 1–3.
+- Dengan Unit 4 terbuka, lencana "Tamat Semua Unit" menuntut Unit 1–4.
 
 ### Fixed
 - Judul tab beranda versi Indonesia tergandakan ("Belajar Matematika | Belajar Matematika") karena layout selalu menambahkan nama situs di belakang judul halaman, padahal judul beranda sudah berupa nama situs itu sendiri. Nama situs sekarang hanya ditambahkan bila belum ada di judul.

@@ -13,7 +13,7 @@
   [![Astro](https://img.shields.io/badge/Astro-v7-FF5D01?logo=astro&logoColor=white)](https://astro.build)
   [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-  [![Tests](https://img.shields.io/badge/unit%20tests-518%20passing-brightgreen?logo=vitest)](./src/__tests__)
+  [![Tests](https://img.shields.io/badge/unit%20tests-624%20passing-brightgreen?logo=vitest)](./src/__tests__)
   [![E2E](https://img.shields.io/badge/e2e-17%20passing-brightgreen?logo=playwright)](./src/__tests__/e2e)
   [![KaTeX](https://img.shields.io/badge/KaTeX-math-329894)](https://katex.org)
 
@@ -51,10 +51,10 @@ Bagian dari [ekosistem disinauni](https://disinauni.my.id) bersama [Belajar C++]
 | 1 | Mencacah Dasar | C01–C08 | 8 | ✅ Tersedia |
 | 2 | Susunan & Faktorial | C09–C16 | 8 | ✅ Tersedia |
 | 3 | Kombinasi & Binomial | C17–C24 | 8 | ✅ Tersedia |
-| 4 | Strategi Mencacah | C25–C32 | 8 | 🔜 Segera |
+| 4 | Strategi Mencacah | C25–C32 | 8 | ✅ Tersedia |
 | 5 | Mencacah untuk Peluang | C33–C40 | 8 | 🔜 Segera |
 
-**24 lessons tersedia** (Unit 1–3) · ~9-12 jam belajar · 40 lessons saat rantai lengkap
+**32 lessons tersedia** (Unit 1–4) · ~12-16 jam belajar · 40 lessons saat rantai lengkap
 
 ---
 
@@ -121,7 +121,7 @@ belajar-matematika/
 │   │   ├── lib/              # Logika headless: kombinasi, pohon, himpunan, komplemen, dst
 │   │   ├── components/       # Komponen React peraga & latihan
 │   │   ├── content/          # Teks lesson Indonesia (sumber kebenaran) + en/ (terjemahan)
-│   │   └── lessons/          # LessonC01..C24: island yang dipasang di halaman MDX
+│   │   └── lessons/          # LessonC01..C32: island yang dipasang di halaman MDX
 │   ├── content/
 │   │   ├── lessons-id/       # Halaman lesson Bahasa Indonesia (MDX: frontmatter + island)
 │   │   └── lessons-en/       # Halaman lesson English
