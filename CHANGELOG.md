@@ -26,7 +26,8 @@ Semua perubahan penting pada proyek belajar-matematika dicatat di file ini. Form
 - Dengan Unit 3 terbuka, lencana "Tamat Semua Unit" menuntut Unit 1–3.
 - Dengan Unit 4 terbuka, lencana "Tamat Semua Unit" menuntut Unit 1–4.
 - Dengan Unit 5 terbuka, lencana "Tamat Semua Unit" menuntut kelima unit.
-- Di C01–C06 dan C09, prosa pembuka yang menjelaskan konsep sebelum pelajar sempat menebak diganti satu pengait pendek: situasinya saja, tanpa istilah dan tanpa angka jawaban. Sisa prosanya disunting menjadi bagian "Yang barusan terjadi" yang tampil setelah peraga selesai dan merujuk ke apa yang baru dilihat pelajar. Di layar HP, tombol tebakan pertama kini muncul jauh lebih awal. Dibangun di riset-prototype (PR #81, #83).
+- **Panggung peraga di C07 dan C08**: pelajar mendudukkan tiga orang sendiri di kursi, dan kalau kursi yang dibatasi diisi terakhir, jalur yang buntu tetap tumbuh di pohon sebagai garis putus-putus (C07). Seluruh 1.296 hasil 4 lemparan dadu digambar sebagai satu persegi, dan hasil tanpa angka 6 ternyata satu persegi rapi 25 × 25, sedangkan "paling sedikit satu 6" adalah bentuk L di tepinya (C08). Dibangun di riset-prototype (PR #85).
+- Di C01–C09, prosa pembuka yang menjelaskan konsep sebelum pelajar sempat menebak diganti satu pengait pendek: situasinya saja, tanpa istilah dan tanpa angka jawaban. Sisa prosanya disunting menjadi bagian "Yang barusan terjadi" yang tampil setelah peraga selesai dan merujuk ke apa yang baru dilihat pelajar. Di layar HP, tombol tebakan pertama kini muncul jauh lebih awal. Dibangun di riset-prototype (PR #81, #83, #85).
 
 ### Fixed
 - Umpan balik versi Inggris di beberapa latihan (isian ekspresi, estimasi orde, argumen, susun pembagi) menulis "1 attempts"; kini "1 attempt".

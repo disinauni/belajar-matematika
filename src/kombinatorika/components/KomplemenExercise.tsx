@@ -4,6 +4,8 @@ import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { BatangKomplemen } from './BatangKomplemen.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
+import { PeragaPersegiDadu } from './PeragaPersegiDadu.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C08 -- "mencacah lewat komplemen ('paling sedikit
@@ -32,6 +34,14 @@ export interface KomplemenExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /**
+   * Panggung peraga (#84): persegi seluruh hasil lemparan menggantikan
+   * prediksi pilihan ganda. Batang komplemen terbuka setelah persegi
+   * diwarnai. Tanpa prop ini alur lama tetap.
+   */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#84), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function KomplemenExercise({
@@ -49,8 +59,12 @@ export function KomplemenExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: KomplemenExerciseProps) {
   const [prediksiBenar, setPrediksiBenar] = useState(false)
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
+  const terbuka = peraga ? peragaDicoba : prediksiBenar
   const [numBenar, setNumBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
   const [hintIndex, setHintIndex] = useState(-1)
@@ -80,14 +94,28 @@ export function KomplemenExercise({
         )}
       </div>
 
+      {peraga ? (
+        <div data-section="panggung">
+          <PeragaPersegiDadu
+            label={peraga.label}
+            pemicu={peraga.pemicu}
+            sisiDadu={kriteriaUtama.sisiDadu}
+            banyakLemparan={kriteriaUtama.banyakLemparan}
+            onDicoba={() => setPeragaDicoba(true)}
+            lang={lang}
+          />
+          {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        </div>
+      ) : (
       <div data-section="prediksi">
         <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {lang === 'id' ? 'Prediksi' : 'Predict'}
         </div>
         <PilihanGandaExercise prompt={predPrompt} opsi={predOpsi} onBenar={() => setPrediksiBenar(true)} lang={lang} />
       </div>
+      )}
 
-      {hints && hints.length > 0 && !prediksiBenar && (
+      {hints && hints.length > 0 && !terbuka && (
         <div className="mt-4">
           {hintIndex >= 0 && (
             <div className="mb-2 space-y-2">
@@ -115,7 +143,7 @@ export function KomplemenExercise({
         </div>
       )}
 
-      {prediksiBenar && (
+      {terbuka && (
         <div data-section="peraga" className="mt-4">
           <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {lang === 'id' ? 'Batang Komplemen' : 'Complement Bar'}
@@ -130,7 +158,7 @@ export function KomplemenExercise({
         </div>
       )}
 
-      {prediksiBenar && (
+      {terbuka && (
         <div data-section="num" className="mt-4">
           <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {lang === 'id' ? 'Prediksi Angka' : 'Numeric Prediction'}

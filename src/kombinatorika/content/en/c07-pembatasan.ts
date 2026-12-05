@@ -17,15 +17,24 @@ export const lessonC07En = {
 
   manipUrutanKursi: ['Left', 'Right', 'Middle'] as const,
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: Three Seats',
+    pemicu: 'Ani, Budi and Cici sit in a row on the Left, Middle and Right seats. Ani will not sit in the Right seat. How many ways can the three of them sit?',
+  },
+
+  /** Pengait di atas latihan (#84): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Three friends, three seats, and one person who will not sit just anywhere.',
+
+  /** Prosa "yang barusan terjadi" (#84), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'What just happened is the warning from C03 coming true. The multiplication rule only applies if the number of options at each step does NOT change, whatever was chosen before. When the Right seat was filled last, the number of options depended on the path, and some paths dead-ended. When the MOST RESTRICTED seat is filled first, every level is uniform again and the multiplication rule applies once more: 2 × 2 × 1 = 4.',
     'Imagine counting this way: "pretend there is no restriction, count everything, then subtract the ones that break the rule at the end." This method SOMETIMES gives the right answer and sometimes does not, and what makes it dangerous is that you cannot tell which case you are in until you already know the answer some other way.',
-    'Remember the warning in C03: the multiplication rule only applies if the number of options at each step does NOT change, whatever was chosen at the earlier steps. A restriction can break that condition quietly. If the MOST RESTRICTED step is not filled first, the steps after it can have different numbers of options depending on the path, and the multiplication rule no longer simply applies. This lesson is where that warning comes true, not told but shown through the tree itself.',
     'There is a technique often taught for problems like "the number may not start with 0": multiply all positions as if they were free, then divide by 10. This technique CANNOT be relied on. It happens to fit some forms of the problem and fails for others, because it never really deals with WHERE the restriction applies.',
     'An honest note: if there is MORE THAN ONE restriction at the same time, their effects CANNOT simply be multiplied together. That is a harder problem than the one covered here. This lesson deliberately stops at ONE restriction so that its own limits can be stated honestly rather than quietly skipped.',
   ] as const,
 
   description:
-    'Try flipping the order switch below and watch the tree change: one order keeps every branch uniform, the other does not (look at the dashed branches and leaves: those are forbidden, still visible, not deleted). Arrange your own seat-filling order, make a prediction, answer the multiple-choice question, then prune the forbidden branches of the full tree yourself.',
+    'Guess first, then seat them yourself, one seat per step, following the number above each seat. Every time the seats are full or a path dead-ends, the tree grows. Flip the switch to fill the Right seat first. After that, arrange your own seat-filling order, make a prediction, answer the multiple-choice question, then prune the forbidden branches of the full tree yourself.',
 
   strukSeed: 1,
 
