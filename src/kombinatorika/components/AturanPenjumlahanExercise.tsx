@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react'
 import { rincikanHimpunan } from '../lib/himpunan.js'
 import type { DuaHimpunan } from '../lib/himpunan.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
+import { PeragaSatukan } from './PeragaSatukan.js'
 import { VennDiagram } from './VennDiagram.js'
 import { SortirHimpunanExercise } from './SortirHimpunanExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C04 -- "aturan penjumlahan & kasus yang saling
@@ -28,6 +30,15 @@ export interface AturanPenjumlahanExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /**
+   * Panggung peraga (#78): tebak dulu berapa bilangan berbeda setelah
+   * kedua kelompok beririsan disatukan, lalu lihat kartunya menumpuk.
+   * Dua diagram Venn pembanding baru muncul sesudahnya, karena keduanya
+   * sudah menuliskan jawabannya. Tanpa prop ini tampilan lama dipakai.
+   */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function AturanPenjumlahanExercise({
@@ -44,7 +55,10 @@ export function AturanPenjumlahanExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: AturanPenjumlahanExerciseProps) {
+  const [panggungDicoba, setPanggungDicoba] = useState(false)
   const [sortirSelesai, setSortirSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -77,7 +91,22 @@ export function AturanPenjumlahanExercise({
         )}
       </div>
 
-      <div data-section="venn-banding" className="grid gap-4 sm:grid-cols-2">
+      {peraga && (
+        <div data-section="peraga">
+          <PeragaSatukan
+            dua={himpunanBeririsan}
+            label={peraga.label}
+            pemicu={peraga.pemicu}
+            opsiTebakan={peraga.opsiTebakan}
+            onDicoba={() => setPanggungDicoba(true)}
+            lang={lang}
+          />
+          {panggungDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        </div>
+      )}
+
+      {(!peraga || panggungDicoba) && (
+      <div data-section="venn-banding" className={`grid gap-4 sm:grid-cols-2 ${peraga ? 'mt-4' : ''}`}>
         <div>
           <div className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {lang === 'id' ? 'Pasangan lepas' : 'Disjoint pair'}
@@ -91,6 +120,7 @@ export function AturanPenjumlahanExercise({
           <VennDiagram dua={himpunanBeririsan} lang={lang} />
         </div>
       </div>
+      )}
 
       {hints && hints.length > 0 && !sortirSelesai && (
         <div className="mt-4">

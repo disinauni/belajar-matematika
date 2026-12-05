@@ -52,7 +52,11 @@ test.describe('Lesson page', () => {
   test('exercise is interactive after hydration (list grows)', async ({ page }) => {
     await page.goto('/id/learn/unit-1/01-mencacah-sistematis', { waitUntil: 'networkidle' })
     const ex = page.locator('[data-exercise-id="c01-kemeja-celana"]')
-    await ex.getByRole('button', { name: 'Tambah ke Daftar' }).click()
+    // Panggung: lemari terkunci sampai pelajar menebak.
+    const tambah = ex.getByRole('button', { name: 'Tambah ke Daftar' })
+    await expect(tambah).toBeDisabled()
+    await ex.locator('[data-tebak="6"]').click()
+    await tambah.click()
     await ex.getByRole('button', { name: 'Aku Yakin Sudah Lengkap!' }).click()
     await expect(ex.getByRole('alert')).toContainText('1 percobaan')
   })

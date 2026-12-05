@@ -21,16 +21,22 @@ export const lessonC05En = {
     benar: 'berkasus',
   } as const satisfies SituasiPercabangan,
 
-  pembuka: [
-    'So far you have two tools: the multiplication rule (C03, for successive independent steps) and the addition rule (C04, for mutually exclusive cases). The question not yet answered: when you meet a new problem, how do you KNOW which tool to use?',
-    'There is a shortcut that is often taught: if the problem says "and", multiply; if it says "or", add. This shortcut is RIGHT often enough to feel reliable. But it is not the real rule. It is only a correlation that happens to fit often, and a problem designed to tell real understanding apart will make it fail exactly.',
+  peraga: {
+    label: 'Demo: Café Cashier',
+  },
+
+  /** Pengait di atas latihan (#80): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'So far you have two tools: the multiplication rule (C03) for steps in sequence, and the addition rule (C04) for cases that do not overlap. When you meet a new problem, how do you know which tool to use?',
+
+  /** Prosa "yang barusan terjadi" (#80), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Both readings gave a number that sounds reasonable. No alarm went off when you picked the wrong one. The only way to be sure is what you just did: read the leaves one by one and ask whether each reading makes sense as one real order.',
+    'There is a shortcut that is often taught: if the problem says "and", multiply; if it says "or", add. This shortcut is right often enough to feel reliable, but it is not the real rule, only a correlation that happens to fit often. The café problem says "then", which sounds like steps in sequence, yet the orders split into cases: which menu items you can choose depends on the package you already took.',
     'There is one more thing that is easy to miss: a problem does not always have ONE operation. Imagine a layered situation: first you choose one of several CASES, and INSIDE EACH of those cases there are still more steps in sequence to choose. A problem like that needs addition AND multiplication together, not one or the other.',
-    'Below is one situation, drawn as TWO trees at once: one reads it as steps in sequence (multiply), one reads it as cases (add). Look carefully: the right one is NOT the tree with more leaves. You have to read the leaves one by one and ask: does this reading make sense as one real order?',
-    'Finally, this is what makes this lesson different from all the earlier ones: if you choose the wrong operation here, your answer will still be a number that sounds reasonable. No alarm will go off by itself. The only way to be sure is to check the structure, not to accept whatever number comes out.',
   ] as const,
 
   description:
-    'Look at the two trees below: one sequential reading, one case-based, both from the same café situation. Choose the reading that really fits the situation (not the one with more leaves). After that, answer two multiple-choice questions, then write down your own reasoning.',
+    'First guess how many orders are possible, then open the two readings of the café situation one at a time: sequential and case-based. Choose the reading that really fits the situation (not the one with more leaves). After that, answer two multiple-choice questions, then write down your own reasoning.',
 
   pg1Prompt:
     'A café offers 2 kinds of bread AND 3 fillings. Each sandwich is made of one bread and one filling. How many different sandwiches can be made?',
