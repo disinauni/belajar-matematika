@@ -25,6 +25,8 @@ export interface PeragaAmbilBolaProps {
   readonly pemicu: string
   readonly opsiTebakan: readonly number[]
   readonly lang?: 'id' | 'en'
+  /** Dipanggil saat semua urutan tanpa pengembalian sudah didapat (#82). */
+  readonly onLengkap?: () => void
 }
 
 type Mode = 'tanpa' | 'dengan'
@@ -35,7 +37,7 @@ function semuaUrutan(n: number, mode: Mode): Kombinasi[] {
   return hasil
 }
 
-export function PeragaAmbilBola({ pengambilan, label, pemicu, opsiTebakan, lang = 'id' }: PeragaAmbilBolaProps) {
+export function PeragaAmbilBola({ pengambilan, label, pemicu, opsiTebakan, lang = 'id', onLengkap }: PeragaAmbilBolaProps) {
   const n = pengambilan.n
   const [tebakan, setTebakan] = useState<number | null>(null)
   const [mode, setMode] = useState<Mode>('tanpa')
@@ -69,6 +71,9 @@ export function PeragaAmbilBola({ pengambilan, label, pemicu, opsiTebakan, lang 
   const isiSisanya = () => setDapat((d) => ({ ...d, [mode]: semuaUrutan(n, mode) }))
   const daun = dapat[mode]
   const lengkapTanpa = dapat.tanpa.length === total.tanpa
+  useEffect(() => {
+    if (lengkapTanpa && tebakan !== null) onLengkap?.()
+  }, [lengkapTanpa, tebakan, onLengkap])
   const bola = useMemo(() => Array.from({ length: n }, (_, i) => i), [n])
 
   const kontrol = (

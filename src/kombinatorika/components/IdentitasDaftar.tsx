@@ -27,12 +27,14 @@ import { TebakAngka } from './TebakAngka.js'
  */
 export interface IdentitasDaftarProps {
   readonly lang?: 'id' | 'en'
+  /** Dipanggil sekali, saat saklar pertama kali dibalik setelah menebak (#82). */
+  readonly onDicoba?: () => void
 }
 
 const KOLOM = 3
 const TINGGI_PETAK = 122
 const GESER_LAPIS = 7
-export function IdentitasDaftar({ lang = 'id' }: IdentitasDaftarProps) {
+export function IdentitasDaftar({ lang = 'id', onDicoba }: IdentitasDaftarProps) {
   const [kemejaBernama, setKemejaBernama] = useState(true)
   const [tebakan, setTebakan] = useState<number | null>(null)
   const [dicoba, setDicoba] = useState(false)
@@ -54,7 +56,10 @@ export function IdentitasDaftar({ lang = 'id' }: IdentitasDaftarProps) {
 
   const ubahSaklar = (nyala: boolean) => {
     setKemejaBernama(nyala)
-    if (!nyala) setDicoba(true)
+    if (!nyala && !dicoba) {
+      setDicoba(true)
+      onDicoba?.()
+    }
   }
 
   const pemicu =

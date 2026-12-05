@@ -4,6 +4,7 @@ import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PilihanStrukturExercise } from './PilihanStrukturExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { RefleksiBebas } from './RefleksiBebas.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C05 -- "kapan dikali, kapan ditambah: struktur soal,
@@ -26,6 +27,8 @@ export interface StrukturSoalExerciseProps {
   readonly lang?: 'id' | 'en'
   /** Panggung peraga (#78), diteruskan ke PilihanStrukturExercise. */
   readonly peraga?: { readonly label: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#80), tampil setelah struktur benar. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function StrukturSoalExercise({
@@ -42,6 +45,7 @@ export function StrukturSoalExercise({
   explanation,
   lang = 'id',
   peraga,
+  sesudahPeraga,
 }: StrukturSoalExerciseProps) {
   const [strukBenar, setStrukBenar] = useState(false)
   const [pg1Benar, setPg1Benar] = useState(false)
@@ -106,6 +110,8 @@ export function StrukturSoalExercise({
           )}
         </div>
       )}
+
+      {strukBenar && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
 
       {strukBenar && (
         <div data-section="pg1" className="mt-4">

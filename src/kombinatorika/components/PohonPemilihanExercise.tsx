@@ -12,6 +12,7 @@ import { PemilihBergambar } from './PemilihBergambar.js'
 import { PohonTumbuh } from './PohonTumbuh.js'
 import { TebakAngka } from './TebakAngka.js'
 import { banyakGaris, tataPohon } from '../lib/tata-pohon.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C02 -- "panel kedua berisi daftar C01 yang terisi
@@ -49,6 +50,8 @@ export interface PohonPemilihanExerciseProps {
     readonly gambarPilihan: (k: Kombinasi) => ReactNode
     readonly gambarSimpul: (awalan: Kombinasi) => ReactNode
   }
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 const REASON_LABEL: Record<NonNullable<CheckResult['reason']>, { id: string; en: string }> = {
@@ -66,6 +69,7 @@ export function PohonPemilihanExercise({
   explanation,
   lang = 'id',
   peraga,
+  sesudahPeraga,
 }: PohonPemilihanExerciseProps) {
   const [tebakan, setTebakan] = useState<number | null>(null)
   const terkunci = peraga !== undefined && tebakan === null
@@ -215,6 +219,8 @@ export function PohonPemilihanExercise({
       </div>
         </>
       )}
+
+      {status === 'correct' && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
 
       <div className="mt-3">
         <button

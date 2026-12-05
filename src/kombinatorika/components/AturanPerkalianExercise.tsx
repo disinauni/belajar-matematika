@@ -10,6 +10,7 @@ import { PohonTumbuh } from './PohonTumbuh.js'
 import { RingkasDaftar } from './RingkasDaftar.js'
 import { PrediksiPerkalianExercise } from './PrediksiPerkalianExercise.js'
 import { StrukLangkahExercise } from './StrukLangkahExercise.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C03 -- "aturan perkalian: pilihan berturut-turut yang
@@ -44,6 +45,8 @@ export interface AturanPerkalianExerciseProps {
     readonly label: string
     readonly gambarSimpul: (awalan: Kombinasi) => ReactNode
   }
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 function daftarLengkap(kategori: readonly Kategori[], batasTuntas: number | undefined): readonly Kombinasi[] {
@@ -66,6 +69,7 @@ export function AturanPerkalianExercise({
   explanation,
   lang = 'id',
   peraga,
+  sesudahPeraga,
 }: AturanPerkalianExerciseProps) {
   const [predBenar, setPredBenar] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
@@ -177,6 +181,7 @@ export function AturanPerkalianExercise({
               lang={lang}
             />
           </PanggungPeraga>
+          {predBenar && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
         </div>
       ) : (
         <>

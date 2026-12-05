@@ -6,6 +6,7 @@ import { isBatasTuntasTerlampaui } from '../lib/types.js'
 import type { CheckResult, Kategori, Kombinasi } from '../lib/types.js'
 import { DaftarTerurutView } from './DaftarTerurutView.js'
 import { PanggungPeraga } from './PanggungPeraga.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { PemilihBergambar } from './PemilihBergambar.js'
 import { TebakAngka } from './TebakAngka.js'
 
@@ -47,6 +48,8 @@ export interface DaftarKombinasiExerciseProps {
     readonly gambarEntri: (k: Kombinasi) => ReactNode
     readonly gambarPilihan: (k: Kombinasi) => ReactNode
   }
+  /** Prosa "yang barusan terjadi" (#80), tampil setelah daftar lengkap. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 const REASON_LABEL: Record<NonNullable<CheckResult['reason']>, { id: string; en: string }> = {
@@ -64,6 +67,7 @@ export function DaftarKombinasiExercise({
   explanation,
   lang = 'id',
   peraga,
+  sesudahPeraga,
 }: DaftarKombinasiExerciseProps) {
   const [tebakan, setTebakan] = useState<number | null>(null)
   const terkunci = peraga !== undefined && tebakan === null
@@ -216,6 +220,8 @@ export function DaftarKombinasiExercise({
         </div>
         </>
       )}
+
+      {sesudahPeraga && status === 'correct' && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
 
       <div className="mt-3">
         <button

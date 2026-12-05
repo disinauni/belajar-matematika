@@ -9,11 +9,7 @@ export function LessonC01({ lang = 'id' }: { readonly lang?: Lang }) {
   return (
     <div className="not-prose" data-lesson-island>
       <div className="space-y-4">
-        {k.pembuka.map((p, i) => (
-          <p key={i} className="leading-relaxed text-slate-700 dark:text-slate-300">
-            {p}
-          </p>
-        ))}
+        <p className="leading-relaxed text-slate-700 dark:text-slate-300">{k.pengait}</p>
       </div>
 
       <DaftarKombinasiExercise
@@ -24,6 +20,7 @@ export function LessonC01({ lang = 'id' }: { readonly lang?: Lang }) {
         hints={k.hints}
         explanation={k.explanation}
         lang={lang}
+        sesudahPeraga={k.sesudahPeraga}
         peraga={{
           label: k.peraga.label,
           pemicu: k.peraga.pemicu,

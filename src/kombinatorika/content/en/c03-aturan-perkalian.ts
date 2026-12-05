@@ -18,10 +18,13 @@ export const lessonC03En = {
     label: 'Demo: A New Shirt',
   },
 
-  pembuka: [
-    'In C01 you proved there are 6 shirt-and-trousers combinations with a list. In C02 you proved the same number with a tree: 2 branches, each with 3 leaves. Now, the last step: a shortcut to get that 6 WITHOUT writing a single list or growing a single tree.',
-    'If every shirt branch has the SAME number of leaves (3, because the trousers are the same whichever shirt you pick), you do not need to count the leaves one by one. Just multiply: the number of shirt options (2) by the number of trouser options (3), 2 × 3 = 6. Try clicking the "Summarize" button under the tree: you will see its 6 rows "collapse" into one multiplication, on screen, not just described.',
-    'But this shortcut has a CONDITION, and the condition has to be understood now, not later: the number of options at the second step (the trousers) must be EXACTLY THE SAME no matter which shirt was chosen first. If, say, the Green shirt only went with 2 of the 3 pairs of trousers (not 3), then 2 × 3 = 6 would be WRONG. You would have to go back to counting leaves one by one, because the branches are no longer uniform. Keep this condition in mind: it will be tested again later.',
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'The shirt-and-trousers tree from C02 has grown in full. Then a new shirt arrives in the wardrobe.',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'The Green branch grew 3 leaves, just like the Red and Blue branches, because the trousers are the same whichever shirt you pick. If every branch has the SAME number of leaves, you do not need to count the leaves one by one: just multiply the number of shirt options by the number of trouser options, 3 × 3 = 9. Click "Summarize" to watch the list collapse into one multiplication, on screen, not just described.',
+    'But this shortcut has a CONDITION, and the condition has to be understood now, not later: the number of options at the second step (the trousers) must be EXACTLY THE SAME whichever shirt was chosen first. If the Green shirt only went with 2 of the 3 pairs of trousers, its branch would have only 2 leaves and 3 × 3 = 9 would be WRONG. You would have to go back to counting leaves one by one, because the branches are no longer uniform. Keep this condition in mind: it will be tested again later.',
     'One more warning: the multiplication rule is NOT "multiply every number you see in the problem". It only applies to the number of options at steps that are truly independent of each other. Other numbers in a problem (prices, distances, ages, anything) do not automatically get multiplied just because the problem is about counting.',
   ] as const,
 

@@ -57,10 +57,14 @@ export const lessonC09 = {
   title: 'Objek Dapat Dibedakan vs Tidak Dapat Dibedakan',
   judulLatihan: 'Latihan: Cocokkan, Cabut Nama, Pilihan Ganda Berpasangan',
 
-  pembuka: [
-    '"Dapat dibedakan" kedengarannya seperti fakta fisik: dua bola merah tetap dua benda, jelas ada dua. Tapi itu bukan pertanyaannya. Pertanyaannya: kalau kamu menukar posisi kedua bola merah itu, apakah hasilnya dianggap SAMA atau BEDA? Itu bukan sesuatu yang kamu amati dari bendanya — itu keputusan yang kamu buat tentang cara menghitungnya.',
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Dua bola merah jelas dua benda. Tapi kalau posisi keduanya ditukar, apakah hasilnya dianggap sama atau beda?',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Kemeja Merah dan Biru tadi tidak berubah sama sekali; yang berubah hanya keputusanmu untuk tidak lagi membedakannya. Begitu juga "dapat dibedakan": kedengarannya seperti fakta fisik, padahal itu keputusan tentang cara menghitung. Pertanyaannya selalu: kalau dua benda ditukar, apakah hasilnya dianggap SAMA atau BEDA?',
     'Dan hampir tidak ada soal yang menyatakan keputusan ini secara eksplisit. Soal tidak akan bilang "anggap kedua bola ini tidak dapat dibedakan" — kamu yang harus memutuskannya sendiri, dari konteks. Itulah yang diajarkan lesson ini: bukan jalan pintas ke rumus, tapi bagaimana memutuskan SEBELUM menghitung apapun.',
-    'Hati-hati satu jebakan: benda identik TIDAK otomatis berarti "bagi semua rumus dengan 2". Coba peraga di bawah: tebak dulu, lalu lihat sendiri berapa pasang yang benar-benar melebur saat kemeja kehilangan nama warnanya. Tidak ada aturan universal "selalu bagi 2": banyaknya yang melebur bergantung pada berapa pilihan yang kamu putuskan identik.',
+    'Hati-hati satu jebakan: benda identik TIDAK otomatis berarti "bagi semua rumus dengan 2". Enam pasang tadi menjadi tiga karena dua kemeja diputuskan identik. Seandainya ada tiga kemeja yang tidak dibedakan, sembilan pasang akan melebur menjadi tiga, bukan setengahnya. Banyaknya yang melebur bergantung pada berapa pilihan yang kamu putuskan identik.',
     'Jebakan sebaliknya juga ada: benda yang JELAS berbeda (misalnya orang) kadang dikira boleh dianggap sama kalau "perannya sama". Dua orang yang sama-sama jadi figuran di sebuah adegan tetap dua orang berbeda yang bisa dibedakan — peran yang sama tidak menghapus identitas orangnya.',
   ] as const,
 

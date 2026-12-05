@@ -19,12 +19,14 @@ export const lessonC01 = {
     pemicu: 'Di lemari ada 2 kemeja dan 3 celana. Ada berapa pasang pakaian berbeda yang bisa kamu pakai?',
   },
 
-  pembuka: [
-    'Bayangkan kamu punya 2 kemeja (Merah, Biru) dan 3 celana (Hitam, Coklat, Abu-abu). Setiap pagi kamu pasangkan satu kemeja dengan satu celana. Ada berapa kombinasi pasangan yang mungkin kamu pakai?',
-    'Kamu bisa mulai dengan menuliskan semua kemungkinan satu per satu. Tapi coba perhatikan: kalau kamu menuliskannya asal — apa saja yang terlintas di kepala, dalam urutan apa saja — bagaimana kamu tahu kapan berhenti? Bagaimana kamu yakin tidak ada satu pasangan pun yang terlewat, dan tidak ada satu pasangan pun yang kamu tulis dua kali?',
-    '"Mendaftar semua yang terpikir lalu berhenti kalau sudah kehabisan ide" terasa seperti cara kerja yang wajar, tapi itu tidak memberimu cara memeriksa diri sendiri — kamu berhenti karena lelah berpikir, bukan karena tahu sudah lengkap.',
-    '"Sistematis" juga bukan berarti "ditulis rapi dalam tabel". Kamu bisa menulis rapi dan tetap kehilangan satu pasangan, atau menulis berantakan dan tetap lengkap — asal caranya sistematis dalam arti yang sebenarnya: diurutkan menurut aturan yang menjamin setiap kemungkinan pasti kamu temui, tepat satu kali.',
-    'Aturan paling sederhana: kunci dulu satu kategori (misalnya kemejanya), lalu variasikan kategori yang lain (celananya) dari awal sampai habis, baru pindah ke pilihan kemeja berikutnya. Ikuti aturan ini dengan disiplin, dan daftarmu otomatis terurut — begitu terurut, lubang (pasangan yang terlewat) jadi kelihatan: ia muncul sebagai "loncatan" di antara dua entri yang berurutan.',
+  /** Pengait di atas latihan (#80): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Setiap pagi kamu memasangkan satu kemeja dengan satu celana dari lemari yang sama. Bisakah kamu yakin sudah mencoba semua pasangannya?',
+
+  /** Prosa "yang barusan terjadi" (#80), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Daftarmu tadi terurut sendiri: semua pasangan kemeja Merah dulu, baru kemeja Biru, dan untuk setiap kemeja celananya selalu berurutan Hitam, Coklat, Abu-abu. Karena urutannya tetap, pasangan yang belum ada langsung kelihatan sebagai kartu bergaris putus di tempatnya, bukan sesuatu yang harus kamu ingat sendiri.',
+    'Bandingkan dengan menulis apa saja yang terlintas di kepala, lalu berhenti kalau sudah kehabisan ide. Cara itu terasa wajar, tapi tidak memberimu cara memeriksa diri sendiri: kamu berhenti karena lelah berpikir, bukan karena tahu daftarnya sudah lengkap.',
+    '"Sistematis" juga bukan berarti "ditulis rapi dalam tabel". Yang membuat daftar tadi sistematis adalah aturannya: kunci dulu satu kemeja, jalani semua celana dari awal sampai habis, baru pindah ke kemeja berikutnya. Pakai aturan itu saat menulis di kertas, dan pasangan yang terlewat akan muncul sebagai loncatan di antara dua baris yang berurutan, persis seperti kartu bergaris putus tadi.',
     'Satu hal lagi: "Merah + Hitam" dan "Hitam + Merah" bukan dua tulisan untuk dua hal berbeda — keduanya cara menulis PASANGAN yang sama. Tapi "Merah + Hitam" dan "Merah + Coklat" benar-benar dua pasangan berbeda. Yang kita cacah di sini adalah pasangan, bukan urutan penulisan pasangan itu.',
   ] as const,
 

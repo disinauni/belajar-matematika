@@ -32,10 +32,12 @@ export const lessonC04 = {
     pemicu: 'Dari 1 sampai 12 ada 6 kelipatan 2 dan 4 kelipatan 3. Kalau kedua kelompok itu disatukan, ada berapa bilangan berbeda?',
   },
 
-  pembuka: [
-    'Di C03 kamu menemukan jalan pintas untuk pilihan BERTURUT-TURUT yang saling bebas: kalikan banyaknya pilihan tiap langkah. Sekarang, pertanyaan yang berbeda: bagaimana kalau bukan langkah-langkah berurutan, melainkan DUA KELOMPOK yang digabungkan?',
-    'Bayangkan dua kelompok bilangan. Kalau kedua kelompok itu TIDAK PERNAH beririsan — tidak ada satu bilangan pun yang masuk keduanya — menghitung total gabungannya gampang: tinggal jumlahkan saja ukuran masing-masing kelompok. Tapi begitu ada bilangan yang masuk KEDUA kelompok sekaligus, menjumlahkan begitu saja akan menghitung bilangan itu DUA KALI.',
-    'Coba sendiri di peraga di bawah: dua kelompok bilangan dari 1 sampai 12, kelipatan 2 dan kelipatan 3. Tebak dulu berapa bilangan berbeda setelah keduanya disatukan, lalu satukan dan perhatikan kartu mana yang jatuh ke tempat yang sama. Sesudahnya, dua diagram Venn membandingkan pasangan ini dengan pasangan yang benar-benar lepas (genap dan ganjil dari 1 sampai 10).',
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Di C03 kamu mengalikan pilihan dari langkah-langkah yang berturut-turut. Sekarang bukan langkah berurutan, melainkan dua kelompok bilangan yang digabungkan.',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Kalau dua kelompok TIDAK PERNAH beririsan, menghitung gabungannya gampang: jumlahkan saja ukuran masing-masing kelompok. Tapi kelipatan 2 dan kelipatan 3 tadi beririsan: 6 dan 12 masuk keduanya, jadi kartunya menumpuk di tempat yang sama, dan menjumlahkan 6 + 4 menghitung kedua bilangan itu DUA KALI. Dua diagram Venn di bawah membandingkan pasangan ini dengan pasangan yang benar-benar lepas (genap dan ganjil dari 1 sampai 10).',
     'Ini juga meluruskan sesuatu tentang kata "atau" dalam bahasa sehari-hari. "Kelipatan 2 ATAU kelipatan 3" terdengar seperti memilih salah satu, tapi secara matematis ia berarti "masuk salah satu (atau bahkan keduanya)" — 6 dan 12 tetap termasuk himpunan itu meski mereka anggota kedua kelompok.',
     'Aturan sesungguhnya: kamu boleh menjumlahkan ukuran dua kelompok HANYA KALAU tidak ada anggota yang masuk keduanya sekaligus (saling lepas). Kalau ada, jumlahnya harus dikurangi sebanyak anggota yang terhitung dua kali itu — atau, seperti di latihan ini, kelompoknya harus dipecah dulu jadi kasus-kasus yang benar-benar tidak beririsan.',
   ] as const,

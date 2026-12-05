@@ -7,10 +7,14 @@ export const lessonC09En = {
   title: 'Distinguishable vs Indistinguishable Objects',
   judulLatihan: 'Exercise: Match, Remove Names, Paired Multiple Choice',
 
-  pembuka: [
-    '"Distinguishable" sounds like a physical fact: two red balls are still two objects, there are clearly two of them. But that is not the question. The question is: if you swap the positions of those two red balls, is the result counted as the SAME or as DIFFERENT? That is not something you observe in the objects. It is a decision you make about how to count them.',
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Two red balls are clearly two objects. But if you swap their places, is the result counted as the same or as different?',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'The Red and Blue shirts did not change at all; the only thing that changed was your decision to stop telling them apart. "Distinguishable" works the same way: it sounds like a physical fact, but it is a decision about how to count. The question is always: if two objects are swapped, is the result counted as the SAME or as DIFFERENT?',
     'And almost no problem states this decision outright. A problem will not say "treat these two balls as indistinguishable"; you have to decide it yourself, from the context. That is what this lesson teaches: not a shortcut to a formula, but how to decide BEFORE counting anything.',
-    'Watch out for one trap: identical objects do NOT automatically mean "divide every formula by 2". Try the model below: guess first, then see for yourself how many outfits really merge when the shirts lose their colour names. There is no universal rule "always divide by 2": how many merge depends on how many options you decide are identical.',
+    'Watch out for one trap: identical objects do NOT automatically mean "divide every formula by 2". The six outfits became three because two shirts were treated as identical. If there were three shirts that were not told apart, nine outfits would merge into three, not into half of nine. How many merge depends on how many options you decide are identical.',
     'The opposite trap exists too: objects that are CLEARLY different (people, for instance) are sometimes thought to count as the same when "their role is the same". Two people who are both extras in a scene are still two different people who can be told apart; sharing a role does not erase who they are.',
   ] as const,
 

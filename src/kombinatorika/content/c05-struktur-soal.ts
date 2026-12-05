@@ -31,12 +31,14 @@ export const lessonC05 = {
     label: 'Peraga: Kasir Kafe',
   },
 
-  pembuka: [
-    'Sejauh ini kamu punya dua alat: aturan perkalian (C03, untuk langkah berturut-turut yang saling bebas) dan aturan penjumlahan (C04, untuk kasus yang saling lepas). Pertanyaan yang belum dijawab: kalau bertemu soal baru, bagaimana kamu TAHU alat mana yang dipakai?',
-    'Ada jalan pintas yang sering diajarkan: kalau soalnya pakai kata "dan", kalikan; kalau pakai kata "atau", tambahkan. Jalan pintas ini BENAR cukup sering sehingga terasa bisa diandalkan. Tapi ia bukan aturan sesungguhnya — ia cuma korelasi yang kebetulan sering cocok, dan soal yang dirancang untuk membedakan pemahaman sungguhan akan membuatnya gagal persis.',
-    'Ada satu hal lagi yang mudah terlewat: sebuah soal tidak selalu punya SATU operasi. Bayangkan situasi yang berlapis — kamu pertama memilih salah satu dari beberapa KASUS, dan DI DALAM SETIAP kasus itu, ternyata masih ada langkah-langkah berurutan lagi yang harus dipilih. Soal seperti itu butuh penjumlahan DAN perkalian sekaligus, bukan salah satu.',
-    'Di bawah ini ada satu situasi yang bisa digambar jadi DUA pohon: satu menafsirkannya sebagai langkah berurutan (kali), satu sebagai kasus (tambah). Tebak dulu, lalu buka keduanya satu per satu. Perhatikan baik-baik: yang benar BUKAN pohon dengan cacah daun yang lebih besar. Kamu harus membaca daunnya satu per satu dan bertanya: apakah bacaan itu masuk akal sebagai satu pesanan sungguhan?',
-    'Terakhir, ini yang membuat lesson ini beda dari semua yang sebelumnya: kalau kamu salah pilih operasi di sini, jawabanmu akan tetap berupa angka yang terdengar wajar. Tidak akan ada lonceng peringatan otomatis. Satu-satunya cara memastikan diri sendiri adalah memeriksa strukturnya, bukan menerima begitu saja angka yang keluar.',
+  /** Pengait di atas latihan (#80): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Sejauh ini kamu punya dua alat: aturan perkalian (C03) untuk langkah yang berturut-turut, dan aturan penjumlahan (C04) untuk kasus yang saling lepas. Kalau bertemu soal baru, bagaimana kamu tahu alat mana yang dipakai?',
+
+  /** Prosa "yang barusan terjadi" (#80), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Kedua tafsiran tadi sama-sama menghasilkan angka yang terdengar wajar. Tidak ada lonceng peringatan yang berbunyi saat kamu memilih yang salah. Satu-satunya cara memastikan adalah yang barusan kamu lakukan: membaca daunnya satu per satu dan bertanya apakah setiap bacaan masuk akal sebagai satu pesanan sungguhan.',
+    'Ada jalan pintas yang sering diajarkan: kalau soalnya memakai kata "dan", kalikan; kalau memakai kata "atau", tambahkan. Jalan pintas ini benar cukup sering sehingga terasa bisa diandalkan, tapi ia bukan aturan sesungguhnya, hanya korelasi yang kebetulan sering cocok. Soal kafe tadi memakai kata "lalu", yang terdengar seperti langkah berurutan, padahal pesanannya berkasus: menu yang bisa dipilih bergantung pada paket yang sudah diambil.',
+    'Satu hal lagi yang mudah terlewat: sebuah soal tidak selalu punya SATU operasi. Bayangkan situasi yang berlapis: pertama kamu memilih salah satu dari beberapa KASUS, dan DI DALAM SETIAP kasus itu masih ada langkah berurutan yang harus dipilih. Soal seperti itu butuh penjumlahan DAN perkalian sekaligus, bukan salah satu.',
   ] as const,
 
   description:

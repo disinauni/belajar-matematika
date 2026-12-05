@@ -16,12 +16,14 @@ export const lessonC01En = {
     pemicu: 'The wardrobe holds 2 shirts and 3 pairs of trousers. How many different outfits can you wear?',
   },
 
-  pembuka: [
-    'Imagine you own 2 shirts (Red, Blue) and 3 pairs of trousers (Black, Brown, Grey). Every morning you pair one shirt with one pair of trousers. How many different outfits could you wear?',
-    'You could start by writing down every possibility one by one. But notice: if you write them haphazardly, in whatever order they come to mind, how do you know when to stop? How can you be sure that no outfit has been missed, and that none has been written twice?',
-    '"List whatever comes to mind and stop when you run out of ideas" feels like a reasonable way to work, but it gives you no way to check yourself. You stop because you are tired of thinking, not because you know the list is complete.',
-    '"Systematic" does not mean "written neatly in a table" either. You can write neatly and still lose an outfit, or write messily and still be complete, as long as the method is systematic in the real sense: ordered by a rule that guarantees you meet every possibility exactly once.',
-    'The simplest rule: fix one category first (say, the shirt), then run through the other category (the trousers) from start to finish, and only then move on to the next shirt. Follow this rule with discipline and your list is automatically ordered. Once it is ordered, gaps (missed outfits) become visible: they show up as a "jump" between two consecutive entries.',
+  /** Pengait di atas latihan (#80): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Every morning you pair one shirt with one pair of trousers from the same wardrobe. Can you be sure you have tried every outfit?',
+
+  /** Prosa "yang barusan terjadi" (#80), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Your list sorted itself: all the Red shirt outfits first, then the Blue shirt, and for each shirt the trousers always came in the order Black, Brown, Grey. Because the order is fixed, a missing outfit showed up right away as a dashed card in its place, not as something you had to remember yourself.',
+    'Compare that with writing down whatever comes to mind and stopping when you run out of ideas. It feels like a reasonable way to work, but it gives you no way to check yourself: you stop because you are tired of thinking, not because you know the list is complete.',
+    '"Systematic" does not mean "written neatly in a table" either. What made that list systematic is its rule: fix one shirt, run through every pair of trousers from start to finish, and only then move on to the next shirt. Use that rule when you write on paper, and a missed outfit will show up as a jump between two consecutive rows, just like the dashed card.',
     'One more thing: "Red + Black" and "Black + Red" are not two ways of writing two different things; both describe the same PAIR. But "Red + Black" and "Red + Brown" really are two different pairs. What we are counting here is pairs, not the order in which a pair is written.',
   ] as const,
 

@@ -27,10 +27,12 @@ export const lessonC04En = {
     pemicu: 'From 1 to 12 there are 6 multiples of 2 and 4 multiples of 3. If the two groups are combined, how many different numbers are there?',
   },
 
-  pembuka: [
-    'In C03 you found a shortcut for SUCCESSIVE independent choices: multiply the number of options at each step. Now a different question: what if, instead of steps in sequence, there are TWO GROUPS being combined?',
-    'Imagine two groups of numbers. If the two groups NEVER overlap (no number belongs to both), counting their union is easy: just add up the sizes of the groups. But as soon as some number belongs to BOTH groups at once, simply adding will count that number TWICE.',
-    'Try it yourself in the demo below: two groups of numbers from 1 to 12, multiples of 2 and multiples of 3. First guess how many different numbers there are once the two are combined, then combine them and watch which cards land in the same spot. Afterwards, two Venn diagrams compare this pair with a pair that is truly disjoint (even and odd numbers from 1 to 10).',
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'In C03 you multiplied the options of steps taken one after another. Now there are no steps in sequence, but two groups of numbers being combined.',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'If two groups NEVER overlap, counting their union is easy: just add up the sizes of the groups. But the multiples of 2 and the multiples of 3 do overlap: 6 and 12 belong to both, so their cards stacked in the same spot, and adding 6 + 4 counts those two numbers TWICE. The two Venn diagrams below compare this pair with a pair that is truly disjoint (even and odd numbers from 1 to 10).',
     'This also sets something straight about the everyday word "or". "A multiple of 2 OR a multiple of 3" sounds like picking one of the two, but mathematically it means "in at least one of them (or even both)". 6 and 12 still belong to that set even though they are members of both groups.',
     'The real rule: you may add the sizes of two groups ONLY IF no member belongs to both at once (the groups are mutually exclusive). If some do, the sum has to be reduced by the number of members counted twice, or, as in this exercise, the groups have to be split first into cases that truly do not overlap.',
   ] as const,

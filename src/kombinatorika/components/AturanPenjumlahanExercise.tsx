@@ -7,6 +7,7 @@ import { VennDiagram } from './VennDiagram.js'
 import { SortirHimpunanExercise } from './SortirHimpunanExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C04 -- "aturan penjumlahan & kasus yang saling
@@ -36,6 +37,8 @@ export interface AturanPenjumlahanExerciseProps {
    * sudah menuliskan jawabannya. Tanpa prop ini tampilan lama dipakai.
    */
   readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function AturanPenjumlahanExercise({
@@ -53,6 +56,7 @@ export function AturanPenjumlahanExercise({
   explanation,
   lang = 'id',
   peraga,
+  sesudahPeraga,
 }: AturanPenjumlahanExerciseProps) {
   const [panggungDicoba, setPanggungDicoba] = useState(false)
   const [sortirSelesai, setSortirSelesai] = useState(false)
@@ -97,6 +101,7 @@ export function AturanPenjumlahanExercise({
             onDicoba={() => setPanggungDicoba(true)}
             lang={lang}
           />
+          {panggungDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
         </div>
       )}
 
