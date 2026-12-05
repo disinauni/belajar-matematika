@@ -24,6 +24,8 @@ export interface StrukturSoalExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#78), diteruskan ke PilihanStrukturExercise. */
+  readonly peraga?: { readonly label: string; readonly opsiTebakan: readonly number[] }
 }
 
 export function StrukturSoalExercise({
@@ -39,6 +41,7 @@ export function StrukturSoalExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
 }: StrukturSoalExerciseProps) {
   const [strukBenar, setStrukBenar] = useState(false)
   const [pg1Benar, setPg1Benar] = useState(false)
@@ -72,8 +75,8 @@ export function StrukturSoalExercise({
       </div>
 
       <div data-section="struk">
-        <p className="mb-2 text-sm text-slate-700 dark:text-slate-300">{situasi.teks}</p>
-        <PilihanStrukturExercise situasi={situasi} onBenar={() => setStrukBenar(true)} lang={lang} />
+        {!peraga && <p className="mb-2 text-sm text-slate-700 dark:text-slate-300">{situasi.teks}</p>}
+        <PilihanStrukturExercise situasi={situasi} onBenar={() => setStrukBenar(true)} lang={lang} {...(peraga ? { peraga } : {})} />
       </div>
 
       {hints && hints.length > 0 && !strukBenar && (

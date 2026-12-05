@@ -8,6 +8,11 @@ export const lessonC02En = {
   judulLatihan: 'Exercise: Tree and List Together',
   kategori: lessonC01En.kategori,
 
+  peraga: {
+    label: 'Demo: A Growing Tree',
+    pemicu: 'Every choice you make grows one branch line. Once all 6 outfits are in, how many branch lines does the tree have?',
+  },
+
   pembuka: [
     'In the previous lesson you proved that there are 6 shirt-and-trousers combinations by listing them one by one. Now: the same method, drawn differently.',
     'Imagine that every time you CHOOSE, you draw a branch. First you choose a shirt: there are 2 options, so 2 branches come out of the starting point. From EACH shirt branch you then choose the trousers: 3 options, so 3 new branches come out of every shirt branch. The very end points, where no decisions are left to make, are called LEAVES. One leaf = one complete outcome.',
@@ -17,7 +22,7 @@ export const lessonC02En = {
   ] as const,
 
   description:
-    'Choose from the categories as before, then click "Add to List". This time, watch the Tree panel on the left grow together with the List panel on the right. Both record the same thing, just drawn differently. When you are sure the list is complete, click "I\'m Sure It\'s Complete!", then finish the exercise of matching leaves with their pairs.',
+    'Guess first, then choose from the wardrobe as before and click "Add to List". This time, watch the tree grow together with the list below it. Both record the same thing, just drawn differently. When you are sure the list is complete, click "I\'m Sure It\'s Complete!", then finish the exercise of matching leaves with their pairs.',
 
   hints: [
     'In the tree, count how many BRANCHES there are at the first level (after the starting point). That is the number of shirt options, not the number of outcomes.',

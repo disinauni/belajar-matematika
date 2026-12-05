@@ -10,32 +10,32 @@ export const lessonC09En = {
   pembuka: [
     '"Distinguishable" sounds like a physical fact: two red balls are still two objects, there are clearly two of them. But that is not the question. The question is: if you swap the positions of those two red balls, is the result counted as the SAME or as DIFFERENT? That is not something you observe in the objects. It is a decision you make about how to count them.',
     'And almost no problem states this decision outright. A problem will not say "treat these two balls as indistinguishable"; you have to decide it yourself, from the context. That is what this lesson teaches: not a shortcut to a formula, but how to decide BEFORE counting anything.',
-    'Watch out for one trap: identical objects do NOT automatically mean "divide every formula by 2". Try the model below: making the shirts unnamed by colour collapses 6 rows into 3, because EXACTLY 2 shirt options stop meaning anything. If 3 options were unnamed, the result would collapse to a third, not a half. There is no universal rule "always divide by 2"; it depends on how many things you decide are identical.',
+    'Watch out for one trap: identical objects do NOT automatically mean "divide every formula by 2". Try the model below: guess first, then see for yourself how many outfits really merge when the shirts lose their colour names. There is no universal rule "always divide by 2": how many merge depends on how many options you decide are identical.',
     'The opposite trap exists too: objects that are CLEARLY different (people, for instance) are sometimes thought to count as the same when "their role is the same". Two people who are both extras in a scene are still two different people who can be told apart; sharing a role does not erase who they are.',
   ] as const,
 
   description:
-    'Flip the switch in the model to watch the rows collapse from 6 to 3. Then match each situation with its result, remove object names until the list has 10 rows left, and finish two paired multiple-choice questions.',
+    'Guess first in the model, then flip the switch and watch the outfits merge. After that, match each situation with its result, remove object names until the list has 10 rows left, and finish two paired multiple-choice questions.',
 
   cocokPasangan: [
     {
       id: 'orang-kursi',
-      situasi: '3 different people (Ana, Budi, Cinta) sit side by side on 3 different chairs.',
+      situasi: '3 different people sit side by side on 3 chairs.',
       verdict: 'Distinguishable → 6 seatings',
     },
     {
       id: 'bola-kotak',
-      situasi: '3 identical balls (impossible to tell apart) are put into 3 different boxes, 1 ball per box.',
+      situasi: '3 identical balls go into 3 different boxes, 1 ball per box.',
       verdict: 'Indistinguishable → 1 way',
     },
     {
       id: 'kelereng-kantong',
-      situasi: '2 of 3 different marble colours (Red, Blue, Green) are put in the Left Pocket and the Right Pocket (the position matters).',
+      situasi: '2 of 3 differently coloured marbles go in the left pocket and the right pocket.',
       verdict: 'Distinguishable → 6 placements',
     },
     {
       id: 'kado-orang',
-      situasi: '2 identical gifts (twins, impossible to tell apart) are handed to 2 of 3 different people (Ana, Budi, Cinta).',
+      situasi: '2 identical gifts are handed to 2 of 3 different people.',
       verdict: 'Same objects, different recipients → 3 ways',
     },
   ],

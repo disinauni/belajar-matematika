@@ -11,6 +11,11 @@ export const lessonC01En = {
     { label: 'Trousers', options: ['Black', 'Brown', 'Grey'] },
   ] as const satisfies readonly Kategori[],
 
+  peraga: {
+    label: 'Demo: Wardrobe',
+    pemicu: 'The wardrobe holds 2 shirts and 3 pairs of trousers. How many different outfits can you wear?',
+  },
+
   pembuka: [
     'Imagine you own 2 shirts (Red, Blue) and 3 pairs of trousers (Black, Brown, Grey). Every morning you pair one shirt with one pair of trousers. How many different outfits could you wear?',
     'You could start by writing down every possibility one by one. But notice: if you write them haphazardly, in whatever order they come to mind, how do you know when to stop? How can you be sure that no outfit has been missed, and that none has been written twice?',
@@ -21,7 +26,7 @@ export const lessonC01En = {
   ] as const,
 
   description:
-    'Use the buttons below to choose one shirt and one pair of trousers, then click "Add to List". Repeat until you are sure every combination is in. The list sorts itself, and if a gap marker appears, there is a valid combination between those two rows that you have not written yet. When you are sure the list is complete, click "I\'m Sure It\'s Complete!".',
+    'Guess first, then take one shirt and one pair of trousers from the wardrobe and click "Add to List". Your list sorts itself; a dashed card means an outfit is missing at that spot. When you are sure the list is complete, click "I\'m Sure It\'s Complete!".',
 
   hints: [
     'Try fixing the shirt first: pair Red with EVERY pair of trousers, then move on to Blue.',

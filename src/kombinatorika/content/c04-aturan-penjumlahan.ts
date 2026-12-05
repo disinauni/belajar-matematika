@@ -27,16 +27,21 @@ export const lessonC04 = {
     anggotaB: [3, 6, 9, 12],
   } as const satisfies DuaHimpunan,
 
+  peraga: {
+    label: 'Peraga: Satukan Dua Kelompok',
+    pemicu: 'Dari 1 sampai 12 ada 6 kelipatan 2 dan 4 kelipatan 3. Kalau kedua kelompok itu disatukan, ada berapa bilangan berbeda?',
+  },
+
   pembuka: [
     'Di C03 kamu menemukan jalan pintas untuk pilihan BERTURUT-TURUT yang saling bebas: kalikan banyaknya pilihan tiap langkah. Sekarang, pertanyaan yang berbeda: bagaimana kalau bukan langkah-langkah berurutan, melainkan DUA KELOMPOK yang digabungkan?',
     'Bayangkan dua kelompok bilangan. Kalau kedua kelompok itu TIDAK PERNAH beririsan — tidak ada satu bilangan pun yang masuk keduanya — menghitung total gabungannya gampang: tinggal jumlahkan saja ukuran masing-masing kelompok. Tapi begitu ada bilangan yang masuk KEDUA kelompok sekaligus, menjumlahkan begitu saja akan menghitung bilangan itu DUA KALI.',
-    'Lihat dua diagram di bawah. Pasangan pertama (genap dan ganjil dari 1 sampai 10) benar-benar lepas — 5 genap + 5 ganjil = 10, dan memang ada 10 bilangan berbeda. Pasangan kedua (kelipatan 2 dan kelipatan 3 dari 1 sampai 12) beririsan — 6 kelipatan 2 + 4 kelipatan 3 = 10, TAPI cuma ada 8 bilangan berbeda, karena 6 dan 12 adalah kelipatan 2 SEKALIGUS kelipatan 3, terhitung dua kali kalau kamu asal menjumlahkan.',
+    'Coba sendiri di peraga di bawah: dua kelompok bilangan dari 1 sampai 12, kelipatan 2 dan kelipatan 3. Tebak dulu berapa bilangan berbeda setelah keduanya disatukan, lalu satukan dan perhatikan kartu mana yang jatuh ke tempat yang sama. Sesudahnya, dua diagram Venn membandingkan pasangan ini dengan pasangan yang benar-benar lepas (genap dan ganjil dari 1 sampai 10).',
     'Ini juga meluruskan sesuatu tentang kata "atau" dalam bahasa sehari-hari. "Kelipatan 2 ATAU kelipatan 3" terdengar seperti memilih salah satu, tapi secara matematis ia berarti "masuk salah satu (atau bahkan keduanya)" — 6 dan 12 tetap termasuk himpunan itu meski mereka anggota kedua kelompok.',
     'Aturan sesungguhnya: kamu boleh menjumlahkan ukuran dua kelompok HANYA KALAU tidak ada anggota yang masuk keduanya sekaligus (saling lepas). Kalau ada, jumlahnya harus dikurangi sebanyak anggota yang terhitung dua kali itu — atau, seperti di latihan ini, kelompoknya harus dipecah dulu jadi kasus-kasus yang benar-benar tidak beririsan.',
   ] as const,
 
   description:
-    'Perhatikan dua diagram Venn di atas — satu pasangan lepas, satu beririsan (jumlahnya yang salah tersorot merah). Lalu kelompokkan setiap bilangan dari pasangan beririsan ke kotak yang tepat: Hanya A, Keduanya, atau Hanya B. Setelah itu, prediksi total gabungannya, dan selesaikan satu soal pilihan ganda.',
+    'Tebak dulu, lalu satukan dua kelompok kartu dan lihat apa yang menumpuk. Dua diagram Venn sesudahnya membandingkan pasangan lepas dan beririsan. Lalu kelompokkan setiap bilangan dari pasangan beririsan ke kotak yang tepat: Hanya A, Keduanya, atau Hanya B. Setelah itu, prediksi total gabungannya, dan selesaikan satu soal pilihan ganda.',
 
   sortirScenario:
     'Ini semua bilangan dari 1 sampai 12 yang merupakan kelipatan 2 ATAU kelipatan 3. Klik satu bilangan, lalu klik kotak yang sesuai: apakah ia HANYA kelipatan 2, KEDUANYA, atau HANYA kelipatan 3?',

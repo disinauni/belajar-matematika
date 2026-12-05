@@ -14,18 +14,22 @@ export const lessonC03En = {
     { label: 'Trousers', options: ['Black', 'Brown', 'Grey'] },
   ] as const satisfies readonly Kategori[],
 
+  peraga: {
+    label: 'Demo: A New Shirt',
+  },
+
   pembuka: [
     'In C01 you proved there are 6 shirt-and-trousers combinations with a list. In C02 you proved the same number with a tree: 2 branches, each with 3 leaves. Now, the last step: a shortcut to get that 6 WITHOUT writing a single list or growing a single tree.',
-    'If every shirt branch has the SAME number of leaves (3, because the trousers are the same whichever shirt you pick), you do not need to count the leaves one by one. Just multiply: the number of shirt options (2) by the number of trouser options (3), 2 × 3 = 6. Try clicking the "Summarize" button under the recap list: you will see its 6 rows "collapse" into one multiplication, on screen, not just described.',
+    'If every shirt branch has the SAME number of leaves (3, because the trousers are the same whichever shirt you pick), you do not need to count the leaves one by one. Just multiply: the number of shirt options (2) by the number of trouser options (3), 2 × 3 = 6. Try clicking the "Summarize" button under the tree: you will see its 6 rows "collapse" into one multiplication, on screen, not just described.',
     'But this shortcut has a CONDITION, and the condition has to be understood now, not later: the number of options at the second step (the trousers) must be EXACTLY THE SAME no matter which shirt was chosen first. If, say, the Green shirt only went with 2 of the 3 pairs of trousers (not 3), then 2 × 3 = 6 would be WRONG. You would have to go back to counting leaves one by one, because the branches are no longer uniform. Keep this condition in mind: it will be tested again later.',
     'One more warning: the multiplication rule is NOT "multiply every number you see in the problem". It only applies to the number of options at steps that are truly independent of each other. Other numbers in a problem (prices, distances, ages, anything) do not automatically get multiplied just because the problem is about counting.',
   ] as const,
 
   description:
-    'Click "Summarize" on the recap list to watch the 6 combinations turn into a single multiplication. Then, before the system grows the tree, make a prediction: if the shirts get one extra colour (Green), how many combinations are there now? Answer first, and then the system will prove it.',
+    'The 2 × 3 tree from C02 has already grown below; click "Summarize" to watch its 6 leaves turn into a single multiplication. Then guess how many outfits there are once the Green shirt arrives; as soon as your answer is right, its new branch grows on the same tree.',
 
   predPrompt:
-    'Imagine you add one more shirt colour: Green. Now there are 3 shirt options (Red, Blue, Green) and still 3 trouser options. How many shirt-and-trousers combinations are there now? Write the number BEFORE looking at the tree or the list.',
+    'A Green shirt goes into the wardrobe; there are still 3 pairs of trousers. How many outfits are there now? Answer first, then the tree grows.',
 
   strukScenario:
     'Imagine a breakfast stall. First you choose one of 2 kinds of bread, then one of 3 toppings, and finally one of 2 drinks. Put the choosing steps back in the order the story tells them.',

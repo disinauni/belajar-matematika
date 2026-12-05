@@ -29,6 +29,7 @@ export function LessonC06({ lang = 'id' }: { readonly lang?: Lang }) {
         hints={k.hints}
         explanation={k.explanation}
         lang={lang}
+        peraga={{ ...k.peraga, opsiTebakan: [6, 8, 12, 16] }}
       />
     </div>
   )

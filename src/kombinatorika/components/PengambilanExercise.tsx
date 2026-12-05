@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Pengambilan } from '../lib/pengambilan.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PengambilanBola } from './PengambilanBola.js'
+import { PeragaAmbilBola } from './PeragaAmbilBola.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { KesetaraanExercise } from './KesetaraanExercise.js'
@@ -28,6 +29,8 @@ export interface PengambilanExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#78): ambil bola sendiri. Tanpa prop ini saklar dan pohon statis lama dipakai. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
 }
 
 export function PengambilanExercise({
@@ -44,6 +47,7 @@ export function PengambilanExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
 }: PengambilanExerciseProps) {
   const [numBenar, setNumBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -76,7 +80,11 @@ export function PengambilanExercise({
       </div>
 
       <div data-section="peraga">
-        <PengambilanBola pengambilan={pengambilanUtama} lang={lang} />
+        {peraga ? (
+          <PeragaAmbilBola pengambilan={pengambilanUtama} label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} lang={lang} />
+        ) : (
+          <PengambilanBola pengambilan={pengambilanUtama} lang={lang} />
+        )}
       </div>
 
       {hints && hints.length > 0 && !numBenar && (

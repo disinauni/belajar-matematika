@@ -69,9 +69,6 @@ export function IdentitasExercise({
       </div>
 
       <div data-section="peraga">
-        <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {lang === 'id' ? 'Peraga: Saklar Identitas' : 'Demo: Identity Switch'}
-        </div>
         <IdentitasDaftar lang={lang} />
       </div>
 

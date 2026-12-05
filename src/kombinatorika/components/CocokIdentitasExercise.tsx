@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { buatSoalCocokIdentitas, semuaPasanganCocokIdentitas } from '../lib/identitas.js'
 import type { PasanganIdentitas } from '../lib/identitas.js'
+import { IlustrasiSituasi } from './IlustrasiSituasi.js'
 
 /**
  * Instrumen COCOK kom.C09: situasi <-> verdict ("dibedakan/tidak" + cacah).
@@ -64,7 +65,7 @@ export function CocokIdentitasExercise({ pasangan, seed = 1, onSelesai, lang = '
         {lang === 'id' ? 'Cocokkan situasi dengan hasilnya' : 'Match each situation to its verdict'}
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-1">
+        <div className="space-y-2">
           {soal.situasi.map((kartu) => {
             const kunci = terkunci.has(kartu.id)
             const aktif = pilihanSituasi === kartu.id
@@ -75,9 +76,17 @@ export function CocokIdentitasExercise({ pasangan, seed = 1, onSelesai, lang = '
                 type="button"
                 disabled={kunci}
                 onClick={() => pilihSituasi(kartu.id)}
+                data-situasi={kartu.id}
                 className={cardClass(kunci, aktif, isSalah)}
               >
-                {kartu.teks}
+                <IlustrasiSituasi id={kartu.id} />
+                <span className="block">{kartu.teks}</span>
+                {kunci && (
+                  // Pilot panggung #76: hasil yang cocok menempel ke situasinya.
+                  <span className="-mx-1 mt-1.5 block hyphens-auto rounded bg-emerald-600 px-1.5 py-1 text-[11px] font-semibold leading-snug text-white transition-all duration-500 ease-out motion-reduce:transition-none starting:-translate-x-3 starting:opacity-0">
+                    ✓ {soal.verdict.find((v) => v.id === kartu.id)?.teks}
+                  </span>
+                )}
               </button>
             )
           })}
@@ -93,7 +102,7 @@ export function CocokIdentitasExercise({ pasangan, seed = 1, onSelesai, lang = '
                 type="button"
                 disabled={kunci}
                 onClick={() => pilihVerdict(kartu.id)}
-                className={cardClass(kunci, aktif, isSalah)}
+                className={`${cardClass(kunci, aktif, isSalah)} ${kunci ? 'opacity-40' : ''} hyphens-auto transition-opacity duration-500`}
               >
                 {kartu.teks}
               </button>

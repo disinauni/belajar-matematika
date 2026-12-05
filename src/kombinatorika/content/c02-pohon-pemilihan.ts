@@ -12,6 +12,11 @@ export const lessonC02 = {
   judulLatihan: 'Latihan: Pohon dan Daftar Bersamaan',
   kategori: lessonC01.kategori,
 
+  peraga: {
+    label: 'Peraga: Pohon yang Tumbuh',
+    pemicu: 'Setiap kali kamu memilih, satu garis cabang tumbuh. Kalau semua 6 pasangan sudah ada, berapa garis cabang yang tergambar di pohonnya?',
+  },
+
   pembuka: [
     'Di lesson sebelumnya kamu sudah membuktikan ada 6 kombinasi kemeja-celana, dengan mendaftar satu per satu. Sekarang: cara yang sama, dengan gambar yang berbeda.',
     'Bayangkan setiap kali kamu MEMILIH, kamu menggambar satu cabang. Pertama kamu pilih kemeja: ada 2 pilihan, jadi 2 cabang keluar dari titik awal. Dari SETIAP cabang kemeja itu, kamu pilih lagi celananya: 3 pilihan, jadi 3 cabang baru keluar dari setiap cabang kemeja. Titik paling ujung, tempat tidak ada lagi keputusan yang tersisa untuk diambil, itu yang disebut DAUN — satu daun = satu hasil lengkap.',
@@ -21,7 +26,7 @@ export const lessonC02 = {
   ] as const,
 
   description:
-    'Pilih kategori sama seperti sebelumnya, lalu klik "Tambah ke Daftar" — kali ini perhatikan panel Pohon di sebelah kiri tumbuh bersamaan dengan panel Daftar di sebelah kanan. Keduanya mencatat hal yang sama, cuma dengan gambar berbeda. Kalau sudah yakin lengkap, klik "Aku Yakin Sudah Lengkap!", lalu selesaikan latihan mencocokkan daun dengan pasangannya.',
+    'Tebak dulu, lalu pilih dari lemari seperti sebelumnya dan klik "Tambah ke Daftar" — kali ini perhatikan pohon tumbuh bersamaan dengan daftar di bawahnya. Keduanya mencatat hal yang sama, cuma dengan gambar berbeda. Kalau sudah yakin lengkap, klik "Aku Yakin Sudah Lengkap!", lalu selesaikan latihan mencocokkan daun dengan pasangannya.',
 
   hints: [
     'Di pohon, hitung ada berapa CABANG di level pertama (setelah titik awal) — itu jumlah pilihan kemeja, bukan jumlah hasil.',

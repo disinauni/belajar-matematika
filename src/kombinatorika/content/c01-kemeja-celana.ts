@@ -14,6 +14,11 @@ export const lessonC01 = {
     { label: 'Celana', options: ['Hitam', 'Coklat', 'Abu-abu'] },
   ] as const satisfies readonly Kategori[],
 
+  peraga: {
+    label: 'Peraga: Lemari Pakaian',
+    pemicu: 'Di lemari ada 2 kemeja dan 3 celana. Ada berapa pasang pakaian berbeda yang bisa kamu pakai?',
+  },
+
   pembuka: [
     'Bayangkan kamu punya 2 kemeja (Merah, Biru) dan 3 celana (Hitam, Coklat, Abu-abu). Setiap pagi kamu pasangkan satu kemeja dengan satu celana. Ada berapa kombinasi pasangan yang mungkin kamu pakai?',
     'Kamu bisa mulai dengan menuliskan semua kemungkinan satu per satu. Tapi coba perhatikan: kalau kamu menuliskannya asal — apa saja yang terlintas di kepala, dalam urutan apa saja — bagaimana kamu tahu kapan berhenti? Bagaimana kamu yakin tidak ada satu pasangan pun yang terlewat, dan tidak ada satu pasangan pun yang kamu tulis dua kali?',
@@ -24,7 +29,7 @@ export const lessonC01 = {
   ] as const,
 
   description:
-    'Gunakan tombol di bawah untuk memilih satu kemeja dan satu celana, lalu klik "Tambah ke Daftar". Ulangi sampai kamu yakin semua kombinasi sudah masuk. Daftar akan terurut sendiri — kalau muncul tanda lubang, itu artinya ada kombinasi sah di antara dua baris yang belum kamu tulis. Kalau sudah yakin lengkap, klik "Aku Yakin Sudah Lengkap!".',
+    'Tebak dulu, lalu ambil satu kemeja dan satu celana dari lemari dan klik "Tambah ke Daftar". Daftarmu terurut sendiri; kartu bergaris putus berarti ada pasangan yang terlewat di posisi itu. Kalau yakin sudah lengkap, klik "Aku Yakin Sudah Lengkap!".',
 
   hints: [
     'Coba kunci dulu kemejanya: pasangkan Merah dengan SETIAP celana dulu, baru pindah ke Biru.',

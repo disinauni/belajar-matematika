@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { generateSemuaKombinasi } from '../lib/generate-kombinasi.js'
 import { isBatasTuntasTerlampaui } from '../lib/types.js'
 import type { Kategori, Kombinasi } from '../lib/types.js'
 import type { LangkahStruk } from '../lib/struk-langkah.js'
 import { CabangPerLevel } from './CabangPerLevel.js'
+import { PanggungPeraga } from './PanggungPeraga.js'
 import { PohonDiskret } from './PohonDiskret.js'
+import { PohonTumbuh } from './PohonTumbuh.js'
 import { RingkasDaftar } from './RingkasDaftar.js'
 import { PrediksiPerkalianExercise } from './PrediksiPerkalianExercise.js'
 import { StrukLangkahExercise } from './StrukLangkahExercise.js'
@@ -32,6 +34,16 @@ export interface AturanPerkalianExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /**
+   * Panggung peraga (#78): pohon bergambar 2 x 3 yang sudah kamu kenal,
+   * prediksi angka sebagai tebakan, lalu setelah benar cabang kemeja baru
+   * tumbuh di pohon yang SAMA dengan daunnya sendiri. Tanpa prop ini
+   * tampilan lama (recap statis, lalu pohon teks terpisah) tetap dipakai.
+   */
+  readonly peraga?: {
+    readonly label: string
+    readonly gambarSimpul: (awalan: Kombinasi) => ReactNode
+  }
 }
 
 function daftarLengkap(kategori: readonly Kategori[], batasTuntas: number | undefined): readonly Kombinasi[] {
@@ -53,6 +65,7 @@ export function AturanPerkalianExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
 }: AturanPerkalianExerciseProps) {
   const [predBenar, setPredBenar] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
@@ -86,6 +99,7 @@ export function AturanPerkalianExercise({
         )}
       </div>
 
+{!peraga && (
       <div data-section="recap" className="space-y-2">
         <div className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {lang === 'id' ? 'Recap: sudah kamu buktikan di C01/C02' : 'Recap: already proven in C01/C02'}
@@ -96,6 +110,7 @@ export function AturanPerkalianExercise({
           <RingkasDaftar kategori={kategoriAwal} terurut={daftarAwal} lang={lang} />
         </div>
       </div>
+)}
 
       {hints && hints.length > 0 && !predBenar && (
         <div className="mt-3">
@@ -125,6 +140,46 @@ export function AturanPerkalianExercise({
         </div>
       )}
 
+      {peraga ? (
+        <div data-section="pred" className="mt-4">
+          <PanggungPeraga
+            label={peraga.label}
+            pemicu={predPrompt}
+            tebakan={<PrediksiPerkalianExercise kategoriBaru={kategoriTambahan} onBenar={() => setPredBenar(true)} lang={lang} />}
+            kontrol={
+              <div data-section={predBenar ? 'reveal' : 'recap'} className="space-y-2">
+                <CabangPerLevel kategori={predBenar ? kategoriTambahan : kategoriAwal} lang={lang} />
+                <RingkasDaftar
+                  key={predBenar ? 'tambahan' : 'awal'}
+                  kategori={predBenar ? kategoriTambahan : kategoriAwal}
+                  terurut={predBenar ? daftarTambahan : daftarAwal}
+                  lang={lang}
+                />
+              </div>
+            }
+            hasil={
+              predBenar ? (
+                <p
+                  data-hasil-tebakan="tepat"
+                  className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-200"
+                >
+                  {lang === 'id'
+                    ? `Kemeja baru menumbuhkan satu cabang baru, dan cabang itu membawa ${kategoriTambahan[1]?.options.length ?? 0} daun, sama seperti kemeja lain: ${daftarAwal.length} + ${daftarTambahan.length - daftarAwal.length} = ${daftarTambahan.length}, atau langsung ${kategoriTambahan.map((k) => k.options.length).join(' × ')} = ${daftarTambahan.length}.`
+                    : `The new shirt grows one new branch, and that branch carries ${kategoriTambahan[1]?.options.length ?? 0} leaves, just like the other shirts: ${daftarAwal.length} + ${daftarTambahan.length - daftarAwal.length} = ${daftarTambahan.length}, or straight away ${kategoriTambahan.map((k) => k.options.length).join(' × ')} = ${daftarTambahan.length}.`}
+                </p>
+              ) : undefined
+            }
+          >
+            <PohonTumbuh
+              kategori={predBenar ? kategoriTambahan : kategoriAwal}
+              daftarSiswa={predBenar ? daftarTambahan : daftarAwal}
+              gambarSimpul={peraga.gambarSimpul}
+              lang={lang}
+            />
+          </PanggungPeraga>
+        </div>
+      ) : (
+        <>
       <div data-section="pred" className="mt-4">
         <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {lang === 'id' ? 'Prediksi' : 'Predict'}
@@ -133,7 +188,7 @@ export function AturanPerkalianExercise({
         <PrediksiPerkalianExercise kategoriBaru={kategoriTambahan} onBenar={() => setPredBenar(true)} lang={lang} />
       </div>
 
-      {predBenar && (
+      {predBenar && !peraga && (
         <div data-section="reveal" className="mt-4 space-y-2">
           <div className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {lang === 'id' ? 'Terbukti' : 'Revealed'}
@@ -144,6 +199,8 @@ export function AturanPerkalianExercise({
             <RingkasDaftar kategori={kategoriTambahan} terurut={daftarTambahan} lang={lang} />
           </div>
         </div>
+      )}
+        </>
       )}
 
       {predBenar && (

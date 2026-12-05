@@ -24,7 +24,7 @@ const CACAH_KELERENG_DI_KANTONG = hitungTanpaPengembalian({ n: 3, k: 2 }) // 6
 export const cocokPasangan: readonly PasanganIdentitas[] = [
   {
     id: 'orang-kursi',
-    situasi: '3 orang berbeda (Ana, Budi, Cinta) duduk berjejer di 3 kursi berbeda.',
+    situasi: '3 orang berbeda duduk berjejer di 3 kursi.',
     verdict: `Dapat dibedakan → ${CACAH_ORANG_DI_KURSI} cara duduk`,
   },
   {
@@ -33,12 +33,12 @@ export const cocokPasangan: readonly PasanganIdentitas[] = [
     // assignment, tak ada susunan yang bisa dibedakan sama sekali. Ini
     // falsifikasi PALING BERSIH atas miskonsepsi #3 ("identik = bagi 2") --
     // bagi 3!, bukan bagi 2.
-    situasi: '3 bola identik (tak bisa dibedakan satu sama lain) dimasukkan ke 3 kotak berbeda, 1 bola per kotak.',
+    situasi: '3 bola identik masuk ke 3 kotak berbeda, 1 bola per kotak.',
     verdict: 'Tidak dapat dibedakan → 1 cara',
   },
   {
     id: 'kelereng-kantong',
-    situasi: '2 dari 3 warna kelereng berbeda (Merah, Biru, Hijau) ditaruh di Kantong Kiri dan Kantong Kanan (posisi bermakna).',
+    situasi: '2 dari 3 kelereng berwarna beda ditaruh di kantong kiri dan kantong kanan.',
     verdict: `Dapat dibedakan → ${CACAH_KELERENG_DI_KANTONG} cara menaruh`,
   },
   {
@@ -46,7 +46,7 @@ export const cocokPasangan: readonly PasanganIdentitas[] = [
     // Konstanta 3, enumerasi tangan: {Ana,Budi} / {Ana,Cinta} / {Budi,Cinta}
     // -- SENGAJA tidak diformalkan sebagai C(3,2); formalisasi kombinasi
     // eksplisit adalah domain C14/C15, ditunda sengaja di sini.
-    situasi: '2 kado identik (kembar, tak bisa dibedakan) dibagikan ke 2 dari 3 orang berbeda (Ana, Budi, Cinta).',
+    situasi: '2 kado identik dibagikan ke 2 dari 3 orang berbeda.',
     verdict: 'Objek sama, penerima beda → 3 cara',
   },
 ] as const satisfies readonly PasanganIdentitas[]
@@ -60,12 +60,12 @@ export const lessonC09 = {
   pembuka: [
     '"Dapat dibedakan" kedengarannya seperti fakta fisik: dua bola merah tetap dua benda, jelas ada dua. Tapi itu bukan pertanyaannya. Pertanyaannya: kalau kamu menukar posisi kedua bola merah itu, apakah hasilnya dianggap SAMA atau BEDA? Itu bukan sesuatu yang kamu amati dari bendanya — itu keputusan yang kamu buat tentang cara menghitungnya.',
     'Dan hampir tidak ada soal yang menyatakan keputusan ini secara eksplisit. Soal tidak akan bilang "anggap kedua bola ini tidak dapat dibedakan" — kamu yang harus memutuskannya sendiri, dari konteks. Itulah yang diajarkan lesson ini: bukan jalan pintas ke rumus, tapi bagaimana memutuskan SEBELUM menghitung apapun.',
-    'Hati-hati satu jebakan: benda identik TIDAK otomatis berarti "bagi semua rumus dengan 2". Coba peraga di bawah — mengubah kemeja jadi tanpa nama warna membuat 6 baris runtuh jadi 3, karena PERSIS ada 2 pilihan kemeja yang jadi tak berarti. Kalau yang tak bernama ada 3 pilihan, hasilnya akan runtuh jadi sepertiganya, bukan setengahnya. Tidak ada aturan universal "selalu bagi 2" — tergantung berapa banyak yang kamu putuskan identik.',
+    'Hati-hati satu jebakan: benda identik TIDAK otomatis berarti "bagi semua rumus dengan 2". Coba peraga di bawah: tebak dulu, lalu lihat sendiri berapa pasang yang benar-benar melebur saat kemeja kehilangan nama warnanya. Tidak ada aturan universal "selalu bagi 2": banyaknya yang melebur bergantung pada berapa pilihan yang kamu putuskan identik.',
     'Jebakan sebaliknya juga ada: benda yang JELAS berbeda (misalnya orang) kadang dikira boleh dianggap sama kalau "perannya sama". Dua orang yang sama-sama jadi figuran di sebuah adegan tetap dua orang berbeda yang bisa dibedakan — peran yang sama tidak menghapus identitas orangnya.',
   ] as const,
 
   description:
-    'Coba saklar di peraga untuk melihat baris runtuh 6 → 3. Lalu cocokkan tiap situasi dengan hasilnya, cabut nama benda sampai daftar tinggal 10 baris, dan selesaikan dua soal pilihan ganda berpasangan.',
+    'Tebak dulu di peraga, lalu balik saklarnya dan lihat pasangan yang melebur. Setelah itu cocokkan tiap situasi dengan hasilnya, cabut nama benda sampai daftar tinggal 10 baris, dan selesaikan dua soal pilihan ganda berpasangan.',
 
   cocokPasangan,
 

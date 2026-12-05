@@ -10,16 +10,21 @@ export const lessonC06En = {
 
   pengambilanUtama: { n: 4, k: 2 } as const satisfies Pengambilan,
 
+  peraga: {
+    label: 'Demo: Draw from the Box',
+    pemicu: 'A box holds 4 numbered balls. You draw twice, one at a time, without putting the ball back. How many different orders of draws are possible?',
+  },
+
   pembuka: [
     'In C03 you found the multiplication rule for successive steps that are INDEPENDENT of each other: the number of options at each step does not change, whatever was chosen before. Now: what if the steps are NOT independent, because every time you take something, it really disappears from what is left?',
-    '"Without replacement" does NOT mean "subtract one at every step, no exceptions". What it really means: every time you take something, it disappears from the SET YOU ARE TAKING FROM. Look at the two boxes below: both show ONE AND THE SAME set of balls, seen at two different moments (before the first draw, before the second draw). If the switch is on "Don\'t Return", the second box really is missing one ball. That is not an abstract rule but a direct consequence of the first ball having been taken and not put back.',
+    '"Without replacement" does NOT mean "subtract one at every step, no exceptions". What it really means: every time you take something, it disappears from the SET YOU ARE TAKING FROM. Try it yourself in the demo below: draw balls from the box. If the ball is not put back, it really is gone from the box, and the second draw can only choose from what is left. That is not an abstract rule but a direct consequence of the first ball having been taken and not put back.',
     'This also sets straight something similar to the previous lesson (C05): words like "taken all at once" or "taken one at a time" do NOT by themselves decide whether a situation is with or without replacement; both can describe exactly the same situation. What decides it is the structure: whether something already taken can be taken again or not, not how the problem is phrased.',
     'One more important point: nᵏ (with replacement) and n(n−1)…(n−k+1) (without replacement) are NOT "slightly different". For a 3-digit locker code using 0-9, with replacement there are 10³=1000 codes, without replacement only 10·9·8=720. That is a difference of 280, and the gap grows as n or k gets bigger.',
     'Finally, an honest observation: it is true that replacement usually gives a BIGGER number (when drawing more than once). But that is a CONSEQUENCE, not the DEFINITION. If you think "replacement = bigger number" is THE RULE, you will struggle with problems designed to test real understanding rather than a pattern that happens to be right often.',
   ] as const,
 
   description:
-    'Try flipping the switch below and watch the tree change live. After that, predict the result for a new scenario, answer one multiple-choice question, then try to find a value of n that makes both methods give the same number, and test your conclusion exhaustively.',
+    'Guess first, then draw balls from the box yourself and watch the tree grow from the orders you get; flip the switch to compare with replacement. After that, predict the result for a new scenario, answer one multiple-choice question, then try to find a value of n that makes both methods give the same number, and test your conclusion exhaustively.',
 
   numPrompt:
     'Imagine a box holding 5 numbered balls, and you draw 3 times WITHOUT replacement (one at a time, never putting a ball back). How many different draw sequences are possible?',
