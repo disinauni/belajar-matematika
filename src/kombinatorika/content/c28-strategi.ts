@@ -17,14 +17,23 @@ export const lessonC28 = {
   title: 'Memilih Strategi: Tiga Jalan ke Bilangan yang Sama',
   judulLatihan: 'Latihan: Jalur Mana yang Paling Murah?',
 
-  pembuka: [
-    'Berapa kode 4 digit (0000 sampai 9999) yang memuat minimal satu angka 7? Kamu sudah punya tiga alat untuk ini, dan masing-masing berasal dari bab yang berbeda. Per kasus (C04/C05): pecah menurut banyaknya angka 7 — tepat satu, dua, tiga, empat. Komplemen (C08): semua kode dikurangi kode tanpa angka 7. Inklusi–eksklusi (C23): gabungan "digit pertama 7", "digit kedua 7", dan seterusnya.',
-    'Ketiganya benar. Pertanyaannya bukan "rumus mana yang benar untuk soal ini", melainkan "jalur mana yang paling murah". Dan jawabannya ditentukan oleh STRUKTUR soal, bukan oleh bab tempat soal itu muncul — juga bukan oleh alat mana yang paling baru kamu pelajari. Jalankan ketiga jalur di papan dan hitung langkahnya.',
+  peraga: {
+    label: 'Peraga: Satu Soal, Tiga Jalur',
+    pemicu: 'Berapa kode 4 digit (0000 sampai 9999) yang memuat minimal satu angka 7? Ketiga jalur di bawah benar semua. Jalur mana yang paling sedikit langkahnya?',
+  },
+
+  /** Pengait di atas latihan (#94): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Satu soal bisa diselesaikan lewat beberapa jalur yang sama-sama benar.',
+
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Kamu punya tiga alat untuk soal ini, dan masing-masing berasal dari bab yang berbeda. Per kasus (C04/C05): pecah menurut banyaknya angka 7 — tepat satu, dua, tiga, empat. Komplemen (C08): semua kode dikurangi kode tanpa angka 7. Inklusi–eksklusi (C23): gabungan "digit pertama 7", "digit kedua 7", dan seterusnya.',
+    'Ketiganya benar. Pertanyaannya bukan "rumus mana yang benar untuk soal ini", melainkan "jalur mana yang paling murah". Dan jawabannya ditentukan oleh STRUKTUR soal, bukan oleh bab tempat soal itu muncul — juga bukan oleh alat mana yang paling baru kamu pelajari.',
     'Ada satu hal lagi yang diberikan papan ini: ketiga jalur WAJIB bertemu di bilangan yang sama. Itu C17 — mencacah himpunan yang sama dengan dua cara harus memberi hasil yang sama. Di cabang ini tidak ada kunci jawaban di belakang buku; mengerjakan soal dengan dua jalur lalu membandingkan adalah satu-satunya cara memeriksa diri sendiri.',
   ] as const,
 
   description:
-    'Jalankan tiga jalur untuk satu soal dan bandingkan langkahnya, susun satu jalur tanpa mencampurnya, pilih jalur termurah untuk soal baru, lalu tebak dan uji kapan komplemen justru lebih mahal.',
+    'Tebak dulu jalur yang paling murah, lalu jalankan ketiganya dan bandingkan langkahnya. Setelah itu susun satu jalur tanpa mencampurnya, pilih jalur termurah untuk soal baru, lalu tebak dan uji kapan komplemen justru lebih mahal.',
 
   papan: [
     { id: 'per-kasus', judul: 'Per kasus', langkah: langkahJalur('per-kasus', 1, 4) },

@@ -8,14 +8,24 @@ export const lessonC26En = {
   title: 'Four Cases: Objects, Boxes, and Two Questions',
   judulLatihan: 'Exercise: Ask Twice Before Counting',
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: 81 Cards That Merge',
+    pemicu: 'Objects 1, 2, 3, 4 go into boxes x, y, z: there are 3⁴ = 81 placements, one card each. If the four objects are identical, all that matters is how many objects are in each box. How many groups are left?',
+    opsiTebakan: [12, 15, 27, 81],
+  },
+
+  /** Pengait di atas latihan (#94): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Putting things into boxes looks like one kind of problem. Is it really?',
+
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'Putting objects into boxes looks like one kind of problem with four formulas to memorise. Really it is TWO questions you already know from C09, asked twice: can the objects be told apart? Can the BOXES be told apart? Most people have only ever asked the first one. Two yes/no answers give four cells — and a third question, "may a box be empty?", doubles all of them.',
-    'In the demo, start from 81 raw placements: four numbered objects into three lettered boxes. Making the objects identical merges placements that differ only in the numbers on the objects; making the boxes identical merges placements that differ only in the letters on the boxes. Every switch MERGES groups — and the formula in each cell is only a record of how many groups are left. You already know two of them: nᵏ (C03) and stars and bars (C25).',
+    'You just answered the first question with "no", and the 81 placements merged into groups. Making the boxes identical also merges placements, namely those that differ only in the letters on the boxes. Every switch MERGES groups — and the formula in each cell is only a record of how many groups are left. You already know two of them: nᵏ (C03) and stars and bars (C25). Try all the switches in the matrix below.',
     'The other two cells, honestly: they have no one-line formula. Distinct objects into identical boxes are counted with Stirling numbers — and note that this is NOT 81 divided by 3! (that is not even a whole number), because the groups are not all the same size. Identical objects into identical boxes are partitions of a number: how many ways there are to write 4 as a sum of positive whole numbers. For these there is no closed formula at all; the only way is to count carefully. That is not a failure of mathematics — it is a fact about the problem.',
   ] as const,
 
   description:
-    'Flip the switches and watch the list regroup itself, answer the two identity questions before choosing a formula, match situations with their cells, compute one case, then justify for yourself the case that has no formula.',
+    'Guess first in the model and watch 81 cards merge, then flip the switches of the matrix and watch the list regroup itself. After that, answer the two identity questions before choosing a formula, match situations with their cells, compute one case, then justify for yourself the case that has no formula.',
 
   situasiStruk:
     'A shop packs 4 doughnuts of the same flavour into 3 boxes coloured red, green and blue. A box may be empty. Answer in the order you think is right.',

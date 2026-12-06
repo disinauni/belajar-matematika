@@ -18,14 +18,24 @@ export const lessonC30 = {
   title: 'Jalur pada Grid: Memilih di Mana Melangkah ke Kanan',
   judulLatihan: 'Latihan: Satu Jalur, Satu Kata',
 
-  pembuka: [
-    'Sebuah grid jalan kota: titik-titik pertemuan dinamai dengan pasangan bilangan (x, y) — x berapa blok ke kanan dari pojok kiri bawah, y berapa blok ke atas. Urutannya penting: (3, 2) dan (2, 3) adalah dua titik berbeda. Kamu berangkat dari (0, 0) menuju (4, 3), dan hanya boleh melangkah ke Kanan (x bertambah satu) atau ke Atas (y bertambah satu). Ada berapa jalur?',
-    'Menjejaki jalur satu per satu cepat membosankan — dan untuk grid 6 × 6 terasa mustahil. Tapi lihat apa yang tertulis saat kamu menggambar: setiap langkah adalah satu huruf, K atau A. Setiap jalur ke (4, 3) menghasilkan kata dengan tepat 4 huruf K dan 3 huruf A, karena kamu harus maju 4 ke kanan dan 3 ke atas. Dan setiap kata seperti itu bisa digambar balik menjadi tepat satu jalur. Itu pemasangan (C18) — antara jalur dan kata dengan huruf kembar (C16).',
-    'Jadi cacah jalur = cacah kata = memilih 4 posisi dari 7 untuk huruf K: C(7, 4) = 35. Nyalakan "tulis cacah jalur ke tiap titik" dan lihat angka yang muncul — segitiga Pascal (C20), berbaring miring di atas grid. Setiap titik dicapai dari kiri atau dari bawahnya, persis rekurensi Pascal.',
+  peraga: {
+    label: 'Peraga: Jalur dan Katanya',
+    pemicu: 'Di grid jalan kota, kamu berangkat dari (0, 0) ke (4, 3) dan hanya boleh melangkah ke Kanan (K) atau ke Atas (A). Ada berapa jalur?',
+    opsiTebakan: [12, 20, 35, 49],
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Sebuah grid jalan kota, dan kamu hanya boleh berjalan ke kanan atau ke atas.',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Titik-titik pertemuan di grid dinamai dengan pasangan bilangan (x, y) — x berapa blok ke kanan dari pojok kiri bawah, y berapa blok ke atas. Urutannya penting: (3, 2) dan (2, 3) adalah dua titik berbeda. Melangkah ke Kanan menambah x satu; melangkah ke Atas menambah y satu.',
+    'Menjejaki jalur satu per satu cepat membosankan — dan untuk grid 6 × 6 terasa mustahil. Tapi lihat apa yang tertulis saat kamu menggambar tadi: setiap langkah adalah satu huruf, K atau A. Setiap jalur ke (4, 3) menghasilkan kata dengan tepat 4 huruf K dan 3 huruf A, karena kamu harus maju 4 ke kanan dan 3 ke atas. Dan setiap kata seperti itu bisa digambar balik menjadi tepat satu jalur. Itu pemasangan (C18) — antara jalur dan kata dengan huruf kembar (C16).',
+    'Jadi cacah jalur = cacah kata = memilih 4 posisi dari 7 untuk huruf K: C(7, 4) = 35. Di peraga di bawah, nyalakan "tulis cacah jalur ke tiap titik" dan lihat angka yang muncul — segitiga Pascal (C20), berbaring miring di atas grid. Setiap titik dicapai dari kiri atau dari bawahnya, persis rekurensi Pascal.',
   ] as const,
 
   description:
-    'Gambar jalur dan baca katanya, terjemahkan sebuah kata menjadi gambar, uji tuntas pemasangannya, cocokkan titik dengan kata dan entri Pascal, lalu hitung grid yang terlalu besar untuk dijejaki.',
+    'Tebak dulu di peraga dan gambar satu jalur sendiri, lalu baca kata jalur-jalur lain. Setelah itu terjemahkan sebuah kata menjadi gambar, uji tuntas pemasangannya, cocokkan titik dengan kata dan entri Pascal, lalu hitung grid yang terlalu besar untuk dijejaki.',
 
   m: 4,
   n: 3,

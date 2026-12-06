@@ -19,14 +19,24 @@ export const lessonC26 = {
   title: 'Empat Kasus: Objek, Kotak, dan Dua Pertanyaan',
   judulLatihan: 'Latihan: Tanya Dua Kali Sebelum Menghitung',
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: 81 Kartu yang Menyatu',
+    pemicu: 'Objek 1, 2, 3, 4 ditaruh ke kotak x, y, z: ada 3⁴ = 81 penempatan, masing-masing satu kartu. Kalau keempat objek identik, yang penting hanya berapa objek di tiap kotak. Berapa kelompok yang tersisa?',
+    opsiTebakan: [12, 15, 27, 81],
+  },
+
+  /** Pengait di atas latihan (#94): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Menaruh benda ke kotak kelihatan seperti satu jenis soal. Benarkah begitu?',
+
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'Menaruh objek ke kotak tampak seperti satu jenis soal dengan empat rumus untuk dihafal. Sebenarnya ia DUA pertanyaan yang sudah kamu kenal dari C09, diajukan dua kali: apakah objeknya dapat dibedakan? Apakah KOTAKNYA dapat dibedakan? Kebanyakan orang hanya pernah bertanya yang pertama. Dua jawaban ya/tidak memberi empat sel — dan pertanyaan ketiga, "boleh ada kotak kosong?", menggandakan semuanya.',
-    'Di peraga, mulai dari 81 penempatan mentah: empat objek bernomor ke tiga kotak berhuruf. Membuat objek identik menyatukan penempatan yang hanya beda nomor objeknya; membuat kotak identik menyatukan penempatan yang hanya beda huruf kotaknya. Setiap saklar MENGGABUNG kelompok — dan rumus di tiap sel hanyalah catatan tentang berapa kelompok yang tersisa. Dua di antaranya sudah kamu kenal: nᵏ (C03) dan bintang & sekat (C25).',
+    'Barusan kamu menjawab pertanyaan pertama dengan "tidak", dan 81 penempatan menyatu menjadi kelompok. Membuat kotak identik juga menyatukan penempatan, yaitu yang hanya beda huruf kotaknya. Setiap saklar MENGGABUNG kelompok — dan rumus di tiap sel hanyalah catatan tentang berapa kelompok yang tersisa. Dua di antaranya sudah kamu kenal: nᵏ (C03) dan bintang & sekat (C25). Coba semua saklarnya di matriks di bawah.',
     'Dua sel lainnya jujur saja: tidak punya rumus satu baris. Objek beda ke kotak identik dicacah dengan bilangan Stirling — dan perhatikan, ia BUKAN 81 dibagi 3! (itu bahkan bukan bilangan bulat), karena kelompoknya tidak sama besar. Objek identik ke kotak identik adalah partisi bilangan: berapa cara menulis 4 sebagai jumlah bilangan bulat positif. Untuk ini tidak ada rumus tertutup sama sekali; satu-satunya jalan adalah mencacah dengan rapi. Itu bukan kegagalan matematika — itu fakta tentang soalnya.',
   ] as const,
 
   description:
-    'Pindahkan saklar dan lihat daftar mengelompokkan ulang dirinya, jawab dua pertanyaan identitas sebelum memilih rumus, cocokkan situasi dengan selnya, hitung satu kasus, lalu benarkan sendiri kasus yang tak berumus.',
+    'Tebak dulu di peraga dan lihat 81 kartu menyatu, lalu pindahkan saklar matriks dan lihat daftarnya mengelompokkan ulang dirinya. Setelah itu jawab dua pertanyaan identitas sebelum memilih rumus, cocokkan situasi dengan selnya, hitung satu kasus, lalu benarkan sendiri kasus yang tak berumus.',
 
   situasiStruk:
     'Sebuah toko mengemas 4 donat rasa yang sama ke dalam 3 kotak berwarna merah, hijau, dan biru. Kotak boleh kosong. Jawab dalam urutan yang menurutmu benar.',

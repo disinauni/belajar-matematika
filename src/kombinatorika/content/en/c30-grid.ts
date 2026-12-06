@@ -11,14 +11,24 @@ export const lessonC30En = {
   title: 'Paths on a Grid: Choosing Where to Step Right',
   judulLatihan: 'Exercise: One Path, One Word',
 
-  pembuka: [
-    'A grid of city streets: the crossing points are named with pairs of numbers (x, y) — x is how many blocks to the right of the bottom-left corner, y how many blocks up. The order matters: (3, 2) and (2, 3) are two different points. You set off from (0, 0) towards (4, 3), and you may only step Right (x goes up by one) or Up (y goes up by one). How many paths are there?',
-    'Tracing the paths one by one gets boring fast — and for a 6 × 6 grid it feels impossible. But look at what gets written as you draw: every step is one letter, R or U. Every path to (4, 3) produces a word with exactly 4 letters R and 3 letters U, because you have to move 4 to the right and 3 up. And every such word can be drawn back into exactly one path. That is a pairing (C18) — between paths and words with repeated letters (C16).',
-    'So the number of paths = the number of words = choosing 4 positions out of 7 for the letter R: C(7, 4) = 35. Turn on "write the number of paths at each point" and look at the numbers that appear — Pascal\'s triangle (C20), lying on its side across the grid. Every point is reached from the point to its left or the point below it, exactly Pascal\'s recurrence.',
+  peraga: {
+    label: 'Demo: The Path and Its Word',
+    pemicu: 'On a grid of city streets, you set off from (0, 0) towards (4, 3) and may only step Right (R) or Up (U). How many paths are there?',
+    opsiTebakan: [12, 20, 35, 49],
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'A grid of city streets, and you may only walk right or up.',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'The crossing points of the grid are named with pairs of numbers (x, y) — x is how many blocks to the right of the bottom-left corner, y how many blocks up. The order matters: (3, 2) and (2, 3) are two different points. A step Right adds one to x; a step Up adds one to y.',
+    'Tracing the paths one by one gets boring fast — and for a 6 × 6 grid it feels impossible. But look at what got written as you drew: every step is one letter, R or U. Every path to (4, 3) produces a word with exactly 4 letters R and 3 letters U, because you have to move 4 to the right and 3 up. And every such word can be drawn back into exactly one path. That is a pairing (C18) — between paths and words with repeated letters (C16).',
+    'So the number of paths = the number of words = choosing 4 positions out of 7 for the letter R: C(7, 4) = 35. In the model below, turn on "write the number of paths at each point" and look at the numbers that appear — Pascal\'s triangle (C20), lying on its side across the grid. Every point is reached from the point to its left or the point below it, exactly Pascal\'s recurrence.',
   ] as const,
 
   description:
-    'Draw paths and read their words, translate a word into a picture, test the pairing exhaustively, match points with words and Pascal entries, then compute a grid too big to trace.',
+    'Guess first in the model and draw one path yourself, then read the words of other paths. After that, translate a word into a picture, test the pairing exhaustively, match points with words and Pascal entries, then compute a grid too big to trace.',
 
   m: 4,
   n: 3,

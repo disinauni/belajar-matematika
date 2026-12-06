@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { PeragaMelingkar } from './PeragaMelingkar.js'
+import { PeragaPutarMeja } from './PeragaPutarMeja.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { PutarSamaExercise } from './PutarSamaExercise.js'
 import type { PasanganMeja } from './PutarSamaExercise.js'
 import { UjiUkuranRotasiExercise } from './UjiUkuranRotasiExercise.js'
@@ -21,9 +23,14 @@ export interface MelingkarExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#94). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function MelingkarExercise({ id, title, description, nama, pasangan, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' }: MelingkarExerciseProps) {
+export function MelingkarExercise({ id, title, description, nama, pasangan, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga }: MelingkarExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [manipBenar, setManipBenar] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -45,8 +52,16 @@ export function MelingkarExercise({ id, title, description, nama, pasangan, numP
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Meja yang Berputar' : 'Demo: A Turning Table'}</div>
-        <PeragaMelingkar nama={nama} lang={lang} />
+        {peraga && (
+          <PeragaPutarMeja label={peraga.label} pemicu={peraga.pemicu} nama={nama} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+        )}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-kelompok-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Meja yang Berputar' : 'Demo: A Turning Table'}</div>
+            <PeragaMelingkar nama={nama} lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="manip" className="mt-4">

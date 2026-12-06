@@ -20,14 +20,24 @@ export const lessonC31 = {
   title: 'Ledakan Kombinatorial: Mengapa Kita Tidak Sekadar Mendaftar',
   judulLatihan: 'Latihan: Seberapa Besar Itu Besar?',
 
-  pembuka: [
-    'Di C01 kita mendaftar semua kemungkinan — kemeja dan celana, beberapa lusin pasangan. Lalu sepanjang cabang ini kita terus mencari cara MENGHINDARI mendaftar: aturan perkalian, faktorial, kombinasi, pemasangan. Apakah itu cuma demi kecepatan, sesuatu yang komputer cepat bisa gantikan? Lesson ini menjawab: tidak. Ada masalah yang tidak bisa didaftar, bahkan secara prinsip.',
+  peraga: {
+    label: 'Peraga: Kapan Lewat Setahun?',
+    pemicu: 'Sebuah komputer memeriksa sejuta susunan per detik, jadi satu susunan butuh 1 mikrodetik. Mulai n berapa memeriksa semua n! susunan butuh lebih dari setahun?',
+    opsiTebakan: [12, 17, 25, 40],
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Sepanjang cabang ini kita terus mencari cara untuk tidak mendaftar semua kemungkinan. Apakah itu cuma demi kecepatan?',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Di C01 kita mendaftar semua kemungkinan — kemeja dan celana, beberapa lusin pasangan. Lalu sepanjang cabang ini kita terus mencari cara MENGHINDARI mendaftar: aturan perkalian, faktorial, kombinasi, pemasangan. Apakah itu cuma demi kecepatan, sesuatu yang komputer cepat bisa gantikan? Yang barusan kamu lihat menjawab: tidak. Ada masalah yang tidak bisa didaftar, bahkan secara prinsip.',
     'Dua alat untuk melihatnya. Pertama, pangkat: 2ⁿ adalah 2 dikali dirinya n kali — setiap tambahan satu benda menggandakan semuanya. 10ᵏ adalah 1 diikuti k angka nol, jadi "k" mengukur PANJANG bilangan, bukan besarnya secara langsung. Kedua, sumbu logaritmik: setiap garis grafik naik satu langkah berarti dikali 10 (atau 1000), bukan ditambah. Di sumbu biasa, n! menenggelamkan semua kurva lain menjadi garis datar di nol; di sumbu log, kita bisa melihat semuanya — dan melihat bahwa n! melengkung ke atas bahkan dibandingkan 2ⁿ.',
-    'Geser n di peraga dan perhatikan kolom waktu. Komputer yang memeriksa sejuta susunan per detik menyelesaikan 10! dalam beberapa detik. Untuk 20!, ia butuh puluhan ribu tahun. Komputer seribu kali lebih cepat? Itu hanya memotong tiga angka nol dari bilangan yang punya delapan belas. Masalahnya bukan mesin yang kurang cepat — masalahnya adalah prinsip.',
+    'Geser n lebih jauh dan perhatikan kolom waktu. Komputer yang memeriksa sejuta susunan per detik menyelesaikan 10! dalam beberapa detik. Untuk 20!, ia butuh puluhan ribu tahun. Komputer seribu kali lebih cepat? Itu hanya memotong tiga angka nol dari bilangan yang punya delapan belas. Masalahnya bukan mesin yang kurang cepat — masalahnya adalah prinsip.',
   ] as const,
 
   description:
-    'Lihat empat kurva di sumbu biasa dan logaritmik, tebak berapa lama mendaftar 15! dan 20! susunan, perkirakan orde besarnya, lalu putuskan masalah mana yang layak dicoba semua.',
+    'Tebak dulu di peraga dan geser n sampai waktunya lewat setahun. Lalu lihat keempat kurva di sumbu biasa dan logaritmik, tebak berapa lama mendaftar 15! dan 20! susunan, perkirakan orde besarnya, lalu putuskan masalah mana yang layak dicoba semua.',
 
   butirPred: [15, 20],
 

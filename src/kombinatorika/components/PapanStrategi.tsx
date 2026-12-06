@@ -15,7 +15,18 @@ export interface KolomJalur {
   readonly langkah: readonly Langkah[]
 }
 
-export function PapanStrategi({ jalur, onSemuaSelesai, lang = 'id' }: { jalur: readonly KolomJalur[]; onSemuaSelesai?: () => void; lang?: 'id' | 'en' }) {
+export function PapanStrategi({
+  jalur,
+  onSemuaSelesai,
+  terkunci = false,
+  lang = 'id',
+}: {
+  jalur: readonly KolomJalur[]
+  onSemuaSelesai?: () => void
+  /** Tombol langkah terkunci (panggung C28 #94: sebelum menebak). */
+  terkunci?: boolean
+  lang?: 'id' | 'en'
+}) {
   const [maju, setMaju] = useState<Readonly<Record<string, number>>>({})
   const selesai = (j: KolomJalur) => (maju[j.id] ?? 0) >= j.langkah.length
   const semua = jalur.every(selesai)
@@ -41,12 +52,13 @@ export function PapanStrategi({ jalur, onSemuaSelesai, lang = 'id' }: { jalur: r
                   <button
                     type="button"
                     data-jalankan-jalur={j.id}
+                    disabled={terkunci}
                     onClick={() => {
                       const baru = { ...maju, [j.id]: k + 1 }
                       setMaju(baru)
                       if (jalur.every((x) => (baru[x.id] ?? 0) >= x.langkah.length)) onSemuaSelesai?.()
                     }}
-                    className="rounded bg-blue-600 px-2 py-0.5 text-xs text-white hover:bg-blue-700"
+                    className="rounded bg-blue-600 px-2 py-0.5 text-xs text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {lang === 'id' ? 'langkah berikut' : 'next step'}
                   </button>

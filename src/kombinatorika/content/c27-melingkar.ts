@@ -18,14 +18,24 @@ export const lessonC27 = {
   title: 'Susunan Melingkar: Membagi dengan Banyaknya Putaran',
   judulLatihan: 'Latihan: Berapa Putaran yang Sama?',
 
-  pembuka: [
-    'Empat orang — Ani, Budi, Citra, Dodi — duduk berderet di bangku: 4! = 24 susunan. Sekarang mereka pindah ke meja bundar. Berapa susunan yang BERBEDA? Rumus yang sering dihafal adalah (n − 1)! = 6. Hari ini kita mencari dari mana pembaginya berasal, supaya varian yang sedikit berbeda tidak perlu rumus baru.',
+  peraga: {
+    label: 'Peraga: Meja yang Berputar',
+    pemicu: 'Ani, Budi, Citra, dan Dodi bisa duduk berderet di bangku dengan 4! = 24 cara. Di meja bundar, memutar seluruh meja tidak menghasilkan susunan baru. Ada berapa susunan meja yang BERBEDA?',
+    opsiTebakan: [4, 6, 12, 24],
+  },
+
+  /** Pengait di atas latihan (#94): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Empat orang pindah dari bangku panjang ke meja bundar.',
+
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Rumus yang sering dihafal adalah (n − 1)! = 6. Yang barusan terjadi menunjukkan dari mana pembaginya berasal, supaya varian yang sedikit berbeda tidak perlu rumus baru.',
     'Kuncinya adalah gerakan dari geometri: ROTASI. Memutar seluruh meja menggeser semua orang bersama-sama — tidak ada yang bertukar tempat dengan siapa pun. Yang diawetkan rotasi adalah hal yang penting di meja bundar: siapa duduk di kanan siapa, dan siapa di kiri siapa. Karena itu dua susunan yang hanya beda putaran kita anggap SAMA. Satu putaran penuh dibagi n langkah — sama seperti sudut 0° dan 360° berakhir di titik yang sama walau putarannya berbeda.',
-    'Maka 24 susunan berderet terbagi dalam kelompok-kelompok: satu kelompok = satu susunan meja = semua bacaannya dari kursi yang berbeda. Putar meja di peraga dan lihat seluruh kelompoknya tersorot bersama. Ada berapa anggota tiap kelompok? Kalau setiap kelompok sama besar — dan itu harus dicek, bukan dianggap — banyaknya susunan meja adalah 24 dibagi ukuran kelompok.',
+    'Maka 24 susunan berderet terbagi dalam kelompok-kelompok: satu kelompok = satu susunan meja = semua bacaannya dari kursi yang berbeda. Di peraga di bawah, putar meja dan lihat seluruh kelompoknya tersorot bersama; pilih susunan lain dan periksa kelompoknya juga. Kalau setiap kelompok sama besar — dan itu harus dicek, bukan dianggap — banyaknya susunan meja adalah 24 dibagi ukuran kelompok.',
   ] as const,
 
   description:
-    'Putar meja dan lihat kelompoknya tersorot, putuskan pasangan mana yang bisa disamakan dengan memutar, uji tuntas ukuran kelompok untuk meja dan kalung, lalu hitung.',
+    'Tebak dulu di peraga dan putar meja sampai kembali ke awal. Lalu lihat kelompok-kelompoknya tersorot, putuskan pasangan mana yang bisa disamakan dengan memutar, uji tuntas ukuran kelompok untuk meja dan kalung, lalu hitung.',
 
   nama: NAMA,
 

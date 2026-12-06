@@ -20,14 +20,24 @@ export const lessonC25 = {
   title: 'Bintang dan Sekat: Membagi Benda yang Kembar',
   judulLatihan: 'Latihan: Pemasangan, Bukan Mantra',
 
-  pembuka: [
-    'Lima permen yang sama persis dibagi ke tiga anak — Ani, Budi, Citra. Boleh ada yang tidak dapat. Ada berapa cara? Sebelum mencari rumus, jawab dua pertanyaan dari C09 dan C10. Apakah permennya dapat dibedakan? Tidak — yang penting hanya berapa banyak tiap anak dapat. Apakah anaknya dapat dibedakan? Ya — Ani dapat 3 tidak sama dengan Citra dapat 3. Rumus hari ini hanya berlaku kalau jawabannya persis begitu; kata "boleh berulang" di soal tidak cukup.',
-    'Caranya adalah PEMASANGAN, seperti di C18. Tulis permen Ani sebagai bintang, lalu sebuah sekat, lalu permen Budi, sekat, permen Citra. Pembagian (2, 2, 1) menjadi ★★|★★|★; pembagian (0, 5, 0) menjadi |★★★★★|. Sekatnya hanya dibutuhkan DI ANTARA anak-anak — tiga anak, dua sekat, bukan tiga. Dan setiap deret lima bintang dan dua sekat bisa dibaca balik menjadi tepat satu pembagian.',
-    'Jadi mencacah pembagian sama dengan mencacah deret. Sebuah deret ditentukan oleh posisi kelima bintangnya di antara 5 + 2 = 7 tempat: C(7, 5) = 21. Untuk k benda ke n anak: k bintang, n − 1 sekat, n + k − 1 tempat, C(n+k−1, k). Geser sekat-sekat di peraga dan perhatikan panel kanan: tiap deret selalu berpasangan dengan satu pembagian.',
+  peraga: {
+    label: 'Peraga: Satu Deret, Satu Pembagian',
+    pemicu: 'Lima permen yang sama persis dibagi ke Ani, Budi, dan Citra; boleh ada yang tidak dapat. Di bawah, ★ adalah permen dan | memisahkan bagian tiap anak. Ada berapa cara membagi?',
+    opsiTebakan: [9, 15, 21, 243],
+  },
+
+  /** Pengait di atas latihan (#94): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Lima permen yang sama persis dibagi ke tiga anak, dan boleh ada yang tidak dapat.',
+
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Sebelum mencari rumus, jawab dua pertanyaan dari C09 dan C10. Apakah permennya dapat dibedakan? Tidak — yang penting hanya berapa banyak tiap anak dapat. Apakah anaknya dapat dibedakan? Ya — Ani dapat 3 tidak sama dengan Citra dapat 3. Rumus hari ini hanya berlaku kalau jawabannya persis begitu; kata "boleh berulang" di soal tidak cukup.',
+    'Yang barusan kamu pakai adalah PEMASANGAN, seperti di C18. Permen Ani ditulis sebagai bintang, lalu sebuah sekat, lalu permen Budi, sekat, permen Citra. Pembagian (2, 2, 1) menjadi ★★|★★|★; pembagian (0, 5, 0) menjadi |★★★★★|. Sekatnya hanya dibutuhkan DI ANTARA anak-anak — tiga anak, dua sekat, bukan tiga. Dan setiap deret lima bintang dan dua sekat bisa dibaca balik menjadi tepat satu pembagian.',
+    'Jadi mencacah pembagian sama dengan mencacah deret. Sebuah deret ditentukan oleh posisi kelima bintangnya di antara 5 + 2 = 7 tempat: C(7, 5) = 21. Untuk k benda ke n anak: k bintang, n − 1 sekat, n + k − 1 tempat, C(n+k−1, k).',
   ] as const,
 
   description:
-    'Geser sekat dan lihat pembagiannya ikut berubah, susun argumen pemasangannya, uji tuntas berapa sekat yang benar, tulis bentuk umumnya, lalu pakai pemasangan itu untuk varian yang rumus hafalan tidak bisa jawab.',
+    'Tebak dulu di peraga dan geser sekat sampai kamu punya beberapa pembagian. Lalu susun argumen pemasangannya, uji tuntas berapa sekat yang benar, tulis bentuk umumnya, lalu pakai pemasangan itu untuk varian yang rumus hafalan tidak bisa jawab.',
 
   anak: ['Ani', 'Budi', 'Citra'],
   pembagianAwal: [2, 2, 1],

@@ -9,7 +9,14 @@ import { GrafikPertumbuhan, LABEL_FUNGSI } from './GrafikPertumbuhan.js'
  */
 const N_MAKS = 25
 
-export function PeragaLedakan({ lang = 'id' }: { lang?: 'id' | 'en' }) {
+export interface PeragaLedakanProps {
+  readonly lang?: 'id' | 'en'
+  /** Penggeser n terkunci (panggung C31 #96: sebelum menebak). */
+  readonly terkunci?: boolean
+  readonly onUbahN?: (n: number) => void
+}
+
+export function PeragaLedakan({ lang = 'id', terkunci = false, onUbahN }: PeragaLedakanProps) {
   const [n, setN] = useState(10)
   const [log, setLog] = useState(false)
   return (
@@ -17,7 +24,7 @@ export function PeragaLedakan({ lang = 'id' }: { lang?: 'id' | 'en' }) {
       <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
         <label className="flex items-center gap-1">
           n = <b data-n-ledakan={n}>{n}</b>
-          <input type="range" min={1} max={N_MAKS} value={n} data-slider-n onChange={(e) => setN(Number(e.target.value))} />
+          <input type="range" min={1} max={N_MAKS} value={n} data-slider-n disabled={terkunci} onChange={(e) => { setN(Number(e.target.value)); onUbahN?.(Number(e.target.value)) }} />
         </label>
         <label className="flex items-center gap-1">
           <input type="checkbox" data-sumbu-log checked={log} onChange={(e) => setLog(e.target.checked)} />

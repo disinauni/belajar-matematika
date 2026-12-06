@@ -10,14 +10,24 @@ export const lessonC29En = {
   title: 'Recursion: Counting a Staircase from Its Last Step',
   judulLatihan: 'Exercise: From the Last Step',
 
-  pembuka: [
-    'A staircase has n stairs. You may climb one or two stairs with each step. How many ways are there to reach the top? For small n you can list them: n = 1 one way, n = 2 two ways (1+1, 2), n = 3 three ways. But listing does not last long — and C12 has already shown another way: define the answer for n through the answers for smaller n.',
-    'The table in the demo reads 1, 2, 3, 5, 8. Many people see the pattern at once: "each term is the sum of the two before it." That pattern happens to be true — but seeing it does NOT YET prove it. A sequence that starts 1, 2, 3 could just as well go on 4, 5, 6. Five rows of a table fit many rules; only a reason picks out one.',
-    'The reason comes from the LAST step. Every path to stair n ends with a step of 1 or a step of 2 — not both, and there is no other option (C04: two cases that do not overlap and cover everything). A path that ends with a step of 1 is a path to n − 1 plus one step; a path that ends with a step of 2 is a path to n − 2 plus one step. Click a row of the table: the two rows above it light up, and the list of paths splits into two colours of exactly those sizes.',
+  peraga: {
+    label: 'Demo: Climb It Yourself',
+    pemicu: 'This staircase has 4 stairs. With each step you may climb 1 or 2 stairs. How many ways are there to reach the top?',
+    opsiTebakan: [4, 5, 6, 8],
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'A staircase can be climbed one or two stairs at a time.',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'For small n the paths can be listed, as you just did: n = 1 one way, n = 2 two ways (1+1, 2), n = 3 three ways, n = 4 five ways. But listing does not last long — and C12 has already shown another way: define the answer for n through the answers for smaller n.',
+    'The table in the demo below reads 1, 2, 3, 5, 8. Many people see the pattern at once: "each term is the sum of the two before it." That pattern happens to be true — but seeing it does NOT YET prove it. A sequence that starts 1, 2, 3 could just as well go on 4, 5, 6. Five rows of a table fit many rules; only a reason picks out one.',
+    'The reason comes from the LAST step, and your collection was already split by it. Every path to stair n ends with a step of 1 or a step of 2 — not both, and there is no other option (C04: two cases that do not overlap and cover everything). A path that ends with a step of 1 is a path to n − 1 plus one step; a path that ends with a step of 2 is a path to n − 2 plus one step. Click a row of the table: the two rows above it light up, and the list of paths splits into two colours of exactly those sizes.',
   ] as const,
 
   description:
-    'Climb the stairs and watch the list of paths split by the last step, guess the next row before the table goes on, derive the recursive relation, write it, then compute.',
+    'Guess first in the model and collect every path to the top yourself. Then watch the list of paths split by the last step, guess the next row before the table goes on, derive the recursive relation, write it, then compute.',
 
   predPrompt: 'The table stops at n = 5 (8 ways). Before it goes on: how many ways are there to climb 6 stairs?',
   umpanBalikPred: (x: number): string | null =>

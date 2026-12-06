@@ -11,14 +11,24 @@ export const lessonC31En = {
   title: 'Combinatorial Explosion: Why We Do Not Just List Everything',
   judulLatihan: 'Exercise: How Big Is Big?',
 
-  pembuka: [
-    'In C01 we listed every possibility — shirts and trousers, a few dozen pairs. Then throughout this branch we kept looking for ways to AVOID listing: the multiplication rule, factorials, combinations, pairings. Was that only for speed, something a fast computer could replace? This lesson answers: no. There are problems that cannot be listed, even in principle.',
+  peraga: {
+    label: 'Demo: When Does It Pass a Year?',
+    pemicu: 'A computer checks a million arrangements per second, so one arrangement takes 1 microsecond. From which n does checking all n! arrangements take more than a year?',
+    opsiTebakan: [12, 17, 25, 40],
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Throughout this branch we kept looking for ways not to list every possibility. Was that only for speed?',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'In C01 we listed every possibility — shirts and trousers, a few dozen pairs. Then throughout this branch we kept looking for ways to AVOID listing: the multiplication rule, factorials, combinations, pairings. Was that only for speed, something a fast computer could replace? What you just saw answers: no. There are problems that cannot be listed, even in principle.',
     'Two tools to see it. First, powers: 2ⁿ is 2 multiplied by itself n times — every extra object doubles everything. 10ᵏ is 1 followed by k zeros, so "k" measures the LENGTH of a number, not directly its size. Second, a logarithmic axis: each line up the chart means multiplied by 10 (or 1000), not added to. On an ordinary axis, n! squashes every other curve into a flat line at zero; on a log axis we can see all of them — and see that n! curves upwards even compared with 2ⁿ.',
-    'Slide n in the demo and watch the time column. A computer that checks a million arrangements per second finishes 10! in a few seconds. For 20!, it needs tens of thousands of years. A computer a thousand times faster? That only cuts three zeros off a number that has eighteen. The problem is not a machine that is too slow — the problem is one of principle.',
+    'Slide n further and watch the time column. A computer that checks a million arrangements per second finishes 10! in a few seconds. For 20!, it needs tens of thousands of years. A computer a thousand times faster? That only cuts three zeros off a number that has eighteen. The problem is not a machine that is too slow — the problem is one of principle.',
   ] as const,
 
   description:
-    'Look at four curves on an ordinary axis and on a logarithmic one, guess how long it takes to list 15! and 20! arrangements, estimate the order of magnitude, then decide which problems are worth trying in full.',
+    'Guess first in the model and slide n until the time passes a year. Then look at the four curves on an ordinary axis and on a logarithmic one, guess how long it takes to list 15! and 20! arrangements, estimate the order of magnitude, then decide which problems are worth trying in full.',
 
   butirPred: [15, 20],
 
