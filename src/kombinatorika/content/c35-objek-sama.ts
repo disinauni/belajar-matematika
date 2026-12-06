@@ -15,14 +15,23 @@ export const lessonC35 = {
   title: 'Pembilang dan Penyebut Wajib Mencacah Benda yang Sama',
   judulLatihan: 'Latihan: Satu Keputusan untuk Keduanya',
 
-  pembuka: [
-    'Di C34, Wati menulis 6/10 dan Yudi menulis 3/20. Keduanya tidak salah menghitung: 6 memang banyak urutan dua putri, 10 memang banyak pasangan, 3 memang banyak pasangan putri, 20 memang banyak urutan. Setiap angka benar. Dan setiap rasio salah. Kesalahan ini istimewa: ia tidak muncul sebagai gejala apa pun. Hasilnya bilangan wajar, 0,6 atau 0,15. Satu-satunya cara ketahuan adalah membandingkannya dengan kenyataan — atau memahami sebabnya.',
-    'Sebabnya: sebelum mencacah, kita membuat keputusan tentang identitas. Apakah urutan diperhatikan (C10)? Apakah dua benda dibedakan, dan menurut apa (C09)? Keputusan itu mendefinisikan BENDA apa yang dicacah. Pembilang dan penyebut adalah cacah atas benda yang sama — yang satu cuma disaring. Jadi keputusan identitas dibuat SEKALI, dan berlaku di kedua tempat.',
+  peraga: {
+    label: 'Peraga: Abaikan Urutan di Kedua Tempat',
+    pemicu: 'Masih 5 siswa yang sama, 2 dipilih. Untuk P(keduanya putri), Wati menulis 6/10 dan Yudi menulis 3/20. Siapa yang benar?',
+  },
+
+  /** Pengait di atas latihan (#98): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Dua orang menghitung peluang yang sama dan mendapat dua jawaban yang berbeda.',
+
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Wati dan Yudi tidak salah menghitung: 6 memang banyak urutan dua putri, 10 memang banyak pasangan, 3 memang banyak pasangan putri, 20 memang banyak urutan. Setiap angka benar. Dan setiap rasio salah. Kesalahan ini istimewa: ia tidak muncul sebagai gejala apa pun. Hasilnya bilangan wajar, 0,6 atau 0,15. Satu-satunya cara ketahuan adalah membandingkannya dengan kenyataan — atau memahami sebabnya.',
+    'Sebabnya: sebelum mencacah, kita membuat keputusan tentang identitas. Apakah urutan diperhatikan (C10)? Apakah dua benda dibedakan, dan menurut apa (C09)? Keputusan itu mendefinisikan BENDA apa yang dicacah. Saat saklarnya dibalik tadi, kartu hijau dan semua kartu berubah serentak, karena pembilang dan penyebut adalah cacah atas benda yang sama — yang satu cuma disaring. Jadi keputusan identitas dibuat SEKALI, dan berlaku di kedua tempat.',
     'Peraga di bawah mengunci kedua saklar bersama. Ubah keputusan di penyebut, dan pembilang ikut berubah. Coba pisahkan — dan lihat kenapa ditolak. Lalu coba saklar identitas "menurut jenis": keputusannya konsisten, tapi ada masalah lain yang sudah kamu kenal dari C33.',
   ] as const,
 
   description:
-    'Ubah keputusan identitas yang terkunci bersama, nyatakan satu keputusan untuk pembilang dan penyebut, bandingkan dua penyelesaian yang tampak sama-sama benar, lalu jelaskan.',
+    'Tebak dulu siapa yang benar, lalu abaikan urutan dan lihat pembilang dan penyebut berubah serentak. Setelah itu ubah keputusan identitas yang terkunci bersama, nyatakan satu keputusan untuk pembilang dan penyebut, bandingkan dua penyelesaian yang tampak sama-sama benar, lalu jelaskan.',
 
   pgPrompt: 'Kantong berisi 4 bola merah dan 2 bola biru; 2 bola diambil sekaligus. Peluang satu merah dan satu biru? Penyelesaian A: 4 × 2 = 8 pasangan {merah, biru}, dari C(6,2) = 15 pasangan → 8/15. Penyelesaian B: 4 × 2 = 8 pasangan {merah, biru}, dari 6 × 5 = 30 urutan → 8/30. Setiap angka di kedua penyelesaian benar. Mana yang sah?',
   pgOpsi: [

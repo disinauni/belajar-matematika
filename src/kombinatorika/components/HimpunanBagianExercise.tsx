@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { periksaArgumenHB } from '../lib/himpunan-bagian.js'
 import type { IdPotonganHB } from '../lib/himpunan-bagian.js'
 import { PeragaSaklarBiner } from './PeragaSaklarBiner.js'
+import { PeragaGandakanHimpunan } from './PeragaGandakanHimpunan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
 import type { PotonganArgumen } from './ArgumenKelasExercise.js'
 import { UjiDuaKlaimExercise } from './UjiDuaKlaimExercise.js'
@@ -23,9 +25,14 @@ export interface HimpunanBagianExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#100). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function HimpunanBagianExercise({ id, title, description, potongan, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' }: HimpunanBagianExerciseProps) {
+export function HimpunanBagianExercise({ id, title, description, potongan, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga }: HimpunanBagianExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -45,8 +52,14 @@ export function HimpunanBagianExercise({ id, title, description, potongan, numPr
         )}
       </div>
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Saklar dan Daftar Berkelompok' : 'Demo: Switches and a Grouped List'}</div>
-        <PeragaSaklarBiner lang={lang} />
+        {peraga && <PeragaGandakanHimpunan label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-saklar-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Saklar dan Daftar Berkelompok' : 'Demo: Switches and a Grouped List'}</div>
+            <PeragaSaklarBiner lang={lang} />
+          </div>
+        )}
       </div>
       <div data-section="struk" className="mt-4">
         <div className={label}>{lang === 'id' ? 'Turunkan 2ⁿ' : 'Derive 2ⁿ'}</div>

@@ -8,14 +8,24 @@ export const lessonC39En = {
   title: 'Binomial Coefficients Outside Combinatorics',
   judulLatihan: 'Exercise: Pascal Somewhere Else',
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: Where Does It Go as h Shrinks?',
+    pemicu: 'Take x = 2. Work out ((2 + h)³ − 2³) ÷ h for h = 1, then 0.1, 0.01, 0.001. Which number does the result get closer to?',
+    opsiTebakan: [0, 6, 8, 12],
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'If a quantity changes only a little, how much does its power change?',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'In C22 the coefficients of (a + b)ⁿ turned out to be C(n, k): the number of ways to choose the k brackets that contribute b. Now replace a with x and b with h: a quantity x and a small change h. An expression like (x + h)³ can be evaluated by substituting numbers for x and h; expanding it no longer needs the coefficients worked out again: x³ + 3x²h + 3xh² + h³, row 3 of Pascal’s triangle, grouped by the power of h.',
-    'That grouping matters because one question comes up again and again in more advanced mathematics: if x changes a little, by h, how much does x³ change? The difference is (x + h)³ − x³ = 3x²h + 3xh² + h³, and the average change per unit of h is that difference divided by h. The division is valid only when h ≠ 0; at h = 0 the expression becomes 0/0, which means nothing.',
-    'The model below makes h ten times smaller at each step. Watch the terms: the term with h¹ shrinks ten times, h² a hundred times, h³ a thousand times. That is why the higher-power terms "feel like they can be dropped". But "feels small" is not a reason: for any h that is not zero, they are still there. This lesson asks for the reason.',
+    'That grouping matters because one question comes up again and again in more advanced mathematics: if x changes a little, by h, how much does x³ change? The difference is (x + h)³ − x³ = 3x²h + 3xh² + h³, and the average change per unit of h is that difference divided by h: the number you just watched. The division is valid only when h ≠ 0; at h = 0 the expression becomes 0/0, which means nothing.',
+    'Just now h became ten times smaller at each step. Watch the terms: the term with h¹ shrinks ten times, h² a hundred times, h³ a thousand times. That is why the higher-power terms "feel like they can be dropped". But "feels small" is not a reason: for any h that is not zero, they are still there. This lesson asks for the reason.',
   ] as const,
 
   description:
-    'Make h smaller and see which terms collapse faster, expand a difference quotient under the condition h ≠ 0, work out one coefficient, then build the reason why the remaining terms vanish.',
+    'Guess first where the difference quotient is heading, then make h smaller and see which terms collapse faster. After that, expand a difference quotient under the condition h ≠ 0, work out one coefficient, then build the reason why the remaining terms vanish.',
 
   numPrompt: 'In the expansion of (x + h)⁷, what is the coefficient of the term x⁴h³?',
   numTarget: 35,

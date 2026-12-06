@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { periksaArgumenSelisih, periksaSymSelisih } from '../lib/selisih-binomial.js'
 import type { IdPotonganSelisih, StatusSymSelisih } from '../lib/selisih-binomial.js'
 import { PeragaSukuMengecil } from './PeragaSukuMengecil.js'
+import { PeragaHMengecil } from './PeragaHMengecil.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { IsianSymExercise } from './IsianSymExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
@@ -42,9 +44,14 @@ export interface SelisihBinomialExerciseProps {
   readonly potongan: readonly PotonganArgumen<IdPotonganSelisih>[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#100). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function SelisihBinomialExercise({ id, title, description, numPrompt, numTarget, umpanBalikNum, potongan, explanation, lang = 'id' }: SelisihBinomialExerciseProps) {
+export function SelisihBinomialExercise({ id, title, description, numPrompt, numTarget, umpanBalikNum, potongan, explanation, lang = 'id', peraga, sesudahPeraga }: SelisihBinomialExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [symBenar, setSymBenar] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
@@ -64,8 +71,17 @@ export function SelisihBinomialExercise({ id, title, description, numPrompt, num
         )}
       </div>
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Suku yang Mengecil' : 'Demo: Shrinking Terms'}</div>
-        <PeragaSukuMengecil lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaHMengecil label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Suku yang Mengecil' : 'Demo: Shrinking Terms'}</div>
+            <PeragaSukuMengecil lang={lang} />
+          </>
+        )}
       </div>
       <div data-section="sym" className="mt-4">
         <div className={label}>{lang === 'id' ? 'Jabarkan' : 'Expand'}</div>

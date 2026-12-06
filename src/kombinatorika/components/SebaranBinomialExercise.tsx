@@ -3,6 +3,8 @@ import { periksaSymSebaran } from '../lib/sebaran-binomial.js'
 import type { StatusSymSebaran } from '../lib/sebaran-binomial.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PeragaSebaranBinomial } from './PeragaSebaranBinomial.js'
+import { PeragaKumpulTembakan } from './PeragaKumpulTembakan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { PrediksiSebaranExercise } from './PrediksiSebaranExercise.js'
 import { IsianSymExercise } from './IsianSymExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
@@ -43,9 +45,14 @@ export interface SebaranBinomialExerciseProps {
   readonly pgOpsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#98). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function SebaranBinomialExercise({ id, title, description, predN, predP, replikasi, pgPrompt, pgOpsi, explanation, lang = 'id' }: SebaranBinomialExerciseProps) {
+export function SebaranBinomialExercise({ id, title, description, predN, predP, replikasi, pgPrompt, pgOpsi, explanation, lang = 'id', peraga, sesudahPeraga }: SebaranBinomialExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [predSelesai, setPredSelesai] = useState(false)
   const [symBenar, setSymBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -65,8 +72,14 @@ export function SebaranBinomialExercise({ id, title, description, predN, predP, 
         )}
       </div>
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Batang yang Bisa Dibuka' : 'Demo: Bars That Open'}</div>
-        <PeragaSebaranBinomial lang={lang} />
+        {peraga && <PeragaKumpulTembakan label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-sebaran-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Batang yang Bisa Dibuka' : 'Demo: Bars That Open'}</div>
+            <PeragaSebaranBinomial lang={lang} />
+          </div>
+        )}
       </div>
       <div data-section="pred-dist" className="mt-4">
         <div className={label}>{lang === 'id' ? 'Prediksi Bentuknya' : 'Predict the Shape'}</div>

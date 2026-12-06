@@ -8,14 +8,24 @@ export const lessonC38En = {
   title: 'The Number of Subsets: n Binary Decisions',
   judulLatihan: 'Exercise: In or Out',
 
-  pembuka: [
-    'A subset of {a, b, c} is any collection formed from its members, including ∅ (taking nothing) and {a, b, c} itself (taking everything). Those two are often forgotten because they are "not real parts", yet the definition does not leave them out. How many are there? You may already know the answer by heart: 2ⁿ. This lesson asks for the reason.',
-    'The reason is C03 in its purest form. Forming a subset means deciding, for each member, one of two things: in or out. That is n decisions, each with 2 choices, whatever the earlier decisions were. The multiplication rule: 2 × 2 × … × 2 = 2ⁿ. And every sequence of decisions gives a different subset: a pairing (C18) between switches and sets.',
-    'The model below shows two facts in one picture. Turn the switches on and see the subset highlighted in the full list. The list is grouped by size, and the count in each group is a row of Pascal’s triangle (C20). So the sum of a row of Pascal is also 2ⁿ: not a second fact to memorise, but the same fact seen from the side.',
+  peraga: {
+    label: 'Demo: One Letter, Twice as Many',
+    pemicu: 'How many subsets does {a, b, c, d} have, including the empty set ∅ and {a, b, c, d} itself?',
+    opsiTebakan: [8, 10, 15, 16],
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'From a set, we may take any of its members, as many as we like.',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'A subset of {a, b, c} is any collection formed from its members, including ∅ (taking nothing) and {a, b, c} itself (taking everything). Those two are often forgotten because they are "not real parts", yet the definition does not leave them out. You may already know the answer by heart: 2ⁿ. What just happened is the reason.',
+    'The reason is C03 in its purest form. Forming a subset means deciding, for each member, one of two things: in or out. That is n decisions, each with 2 choices, whatever the earlier decisions were. The multiplication rule: 2 × 2 × … × 2 = 2ⁿ. Every letter you just added is one more decision, and that is why the cards doubled. And every sequence of decisions gives a different subset: a pairing (C18) between switches and sets.',
+    'The model below shows a second fact in the same picture. Turn the switches on and see the subset highlighted in the full list. The list is grouped by size, and the count in each group is a row of Pascal’s triangle (C20). So the sum of a row of Pascal is also 2ⁿ: not a second fact to memorise, but the same fact seen from the side.',
   ] as const,
 
   description:
-    'Turn the switches on and see the subsets grouped by size, derive 2ⁿ from n binary decisions, test two claims with one machine, then work out a variant that cannot be memorised.',
+    'Guess the number of subsets first, then add the letters one by one and watch the cards double. After that, turn the switches on and see the subsets grouped by size, derive 2ⁿ from n binary decisions, test two claims with one machine, then work out a variant that cannot be memorised.',
 
   potongan: [
     { id: 'pola', teks: 'For n = 1, 2, 3 we get 2, 4, 8 subsets, so the pattern must be 2ⁿ.' },

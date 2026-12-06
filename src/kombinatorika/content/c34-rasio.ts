@@ -15,14 +15,23 @@ export const lessonC34 = {
   title: 'Peluang sebagai Rasio Dua Cacah',
   judulLatihan: 'Latihan: Dua Himpunan, Satu Daftar',
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Saring dari Daftar yang Sama',
+    pemicu: 'Dari 5 siswa — Ana, Bela, Cici (putri), Dodi, Eko (putra) — dipilih 2 secara acak. Berapa peluang keduanya putri?',
+  },
+
+  /** Pengait di atas latihan (#98): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Dua dari lima siswa dipilih secara acak untuk mewakili kelas.',
+
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'C33 memberi syaratnya: kalau ruang sampel berpeluang sama, peluang sebuah kejadian = banyak hasil yang memenuhi ÷ banyak semua hasil. Rumus ini sangat pendek — dan justru karena pendek, ia paling sering salah tanpa ketahuan. Sebab hasilnya hampir selalu bilangan antara 0 dan 1 yang tampak wajar, entah cacahnya benar atau tidak.',
-    'Contoh: dari 5 siswa — Ana, Bela, Cici (putri), Dodi, Eko (putra) — dipilih 2 secara acak untuk mewakili kelas. Berapa peluang keduanya putri? Penyebutnya: banyak cara memilih 2 dari 5 (C14). Pembilangnya: banyak cara memilih 2 dari 3 putri. Peraga di bawah memperlihatkan hal yang paling penting dari rumus ini: pembilang bukan daftar baru. Ia adalah daftar penyebut yang SAMA, disaring.',
+    'Penyebutnya: banyak cara memilih 2 dari 5 (C14), yaitu kesepuluh kartu tadi. Pembilangnya: banyak cara memilih 2 dari 3 putri. Yang barusan terjadi adalah hal paling penting dari rumus ini: pembilang bukan daftar baru. Ia adalah daftar penyebut yang SAMA, disaring — ketiga kartunya tadi meluncur keluar dari kesepuluh kartu itu sendiri. Peraga di bawah melakukan hal yang sama untuk kejadian lain.',
     'Kebiasaan yang mencegah hampir semua kesalahan: sebelum menulis angka, NAMAI kedua himpunannya. "Banyak pasangan tak berurut yang keduanya putri, dibagi banyak semua pasangan tak berurut." Kalau dua nama itu berbeda jenis benda di luar syaratnya, rasionya rusak — walau setiap angkanya benar.',
   ] as const,
 
   description:
-    'Saring semesta menjadi kejadian, namai pembilang dan penyebut sebagai dua himpunan, hitung sebuah peluang sebagai pecahan, lalu periksa pekerjaan orang lain.',
+    'Tebak dulu peluangnya, lalu saring kesepuluh pasangan menjadi kejadiannya. Setelah itu namai pembilang dan penyebut sebagai dua himpunan, hitung sebuah peluang sebagai pecahan, lalu periksa pekerjaan orang lain.',
 
   syaratStruk: 'dua-putri' as const,
 

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import type { IdSyarat } from '../lib/peluang-rasio.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PeragaDaftarTersaring } from './PeragaDaftarTersaring.js'
+import { PeragaSaringPasangan } from './PeragaSaringPasangan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { SusunRasioExercise } from './SusunRasioExercise.js'
 import { IsianPecahanExercise } from './IsianPecahanExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
@@ -24,10 +26,15 @@ export interface RasioExerciseProps {
   readonly pgOpsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#98). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function RasioExercise(props: RasioExerciseProps) {
-  const { id, title, description, syaratStruk, numPrompt, numTarget, umpanBalikNum, pgPrompt, pgOpsi, explanation, lang = 'id' } = props
+  const { id, title, description, syaratStruk, numPrompt, numTarget, umpanBalikNum, pgPrompt, pgOpsi, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -49,8 +56,14 @@ export function RasioExercise(props: RasioExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Satu Daftar, Dua Cacah' : 'Demo: One List, Two Counts'}</div>
-        <PeragaDaftarTersaring lang={lang} />
+        {peraga && <PeragaSaringPasangan label={peraga.label} pemicu={peraga.pemicu} onDicoba={() => setPeragaDicoba(true)} lang={lang} />}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-daftar-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Satu Daftar, Dua Cacah' : 'Demo: One List, Two Counts'}</div>
+            <PeragaDaftarTersaring lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

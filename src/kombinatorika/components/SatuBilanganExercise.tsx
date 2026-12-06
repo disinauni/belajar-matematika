@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import type { TripelSimetri } from '../lib/simetri.js'
 import { empatNilai } from '../lib/satu-bilangan.js'
 import { PeragaEmpatPanel } from './PeragaEmpatPanel.js'
+import { PeragaBukaPanel } from './PeragaBukaPanel.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { CocokTripelExercise } from './CocokTripelExercise.js'
 import { UjiEmpatSamaExercise } from './UjiEmpatSamaExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
@@ -23,9 +25,14 @@ export interface SatuBilanganExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#100). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function SatuBilanganExercise({ id, title, description, tripel, targetManip, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' }: SatuBilanganExerciseProps) {
+export function SatuBilanganExercise({ id, title, description, tripel, targetManip, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga }: SatuBilanganExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [n, setN] = useState(5)
   const [cocokSelesai, setCocokSelesai] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
@@ -51,8 +58,17 @@ export function SatuBilanganExercise({ id, title, description, tripel, targetMan
         )}
       </div>
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Empat Jalan, Satu Bilangan' : 'Demo: Four Ways, One Number'}</div>
-        <PeragaEmpatPanel n={n} setN={setN} lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaBukaPanel label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} n={n} setN={setN} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Empat Jalan, Satu Bilangan' : 'Demo: Four Ways, One Number'}</div>
+            <PeragaEmpatPanel n={n} setN={setN} lang={lang} />
+          </>
+        )}
       </div>
       <div data-section="cocok" className="mt-4">
         <div className={label}>{lang === 'id' ? 'Cocokkan' : 'Match'}</div>

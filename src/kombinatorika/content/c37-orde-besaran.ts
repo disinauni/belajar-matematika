@@ -19,14 +19,23 @@ export const lessonC37 = {
   title: 'Orde Besaran: Jawaban yang Tepat untuk Pertanyaan yang Tepat',
   judulLatihan: 'Latihan: Seberapa Besar, Bukan Berapa Persis',
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Letakkan 20!',
+    pemicu: 'Ada 20! cara mengurutkan 20 kota. Di garis bilangan berpenanda ini, di mana letak 20!?',
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Bilangan raksasa sulit dirasakan besarnya hanya dari angka-angkanya.',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'Sebuah dek 52 kartu dikocok. Ada berapa urutan yang mungkin? 52!, yaitu 80.658.175.170.943.878.571.660.636.856.403.766.975.289.505.440.883.277.824.000.000.000.000. Bilangan itu benar, dan hampir tidak berguna: tidak ada yang bisa merasakan besarnya dengan membaca angka-angkanya. "Sekitar 8 × 10⁶⁷" justru memberi tahu lebih banyak: kira-kira delapan diikuti 67 angka nol.',
-    'Ingat dari C31: 10ᵏ adalah 1 diikuti k angka nol, jadi pangkatnya mengukur PANJANG bilangan. Orde besaran sebuah bilangan adalah pangkat 10 terbesar yang tidak melebihinya. Untuk membandingkan dua bilangan raksasa, bandingkan ordenya, bukan banyak angka yang kebetulan tertulis — "2⁶⁴" tampak lebih kecil dari "20!" di kertas, padahal ia lebih besar.',
-    'Estimasi bukan "hitung dulu lalu bulatkan". Ia jawaban tersendiri untuk pertanyaan "seberapa besar?", dan ia berguna justru SEBELUM menghitung: kalau perhitungan eksakmu kelak jatuh jauh dari ordenya, salah satunya keliru. Garis bilangan di bawah menaruh cacah-cacah cabang ini di samping benda yang ukurannya bisa dibayangkan.',
+    'Ingat dari C31: 10ᵏ adalah 1 diikuti k angka nol, jadi pangkatnya mengukur PANJANG bilangan. Garis bilangan tadi memakai pangkat itu sebagai jarak, dan karena itulah atom dalam sebutir garam dan 20! bisa muat di satu garis. Orde besaran sebuah bilangan adalah pangkat 10 terbesar yang tidak melebihinya. Untuk membandingkan dua bilangan raksasa, bandingkan ordenya, bukan banyak angka yang kebetulan tertulis — "2⁶⁴" tampak lebih kecil dari "20!" di kertas, padahal ia lebih besar.',
+    'Estimasi bukan "hitung dulu lalu bulatkan". Ia jawaban tersendiri untuk pertanyaan "seberapa besar?", dan ia berguna justru SEBELUM menghitung: kalau perhitungan eksakmu kelak jatuh jauh dari ordenya, salah satunya keliru. Di garis bilangan tadi, pilih cacah lain dan lihat di mana ia mendarat.',
   ] as const,
 
   description:
-    'Letakkan cacah di garis bilangan logaritmik berpenanda, perkirakan berapa angka nolnya, bedakan banyak angka dari pangkat, lalu periksa hitungan eksak terhadap estimasimu.',
+    'Tebak dulu di mana 20! jatuh, lalu letakkan di garis bilangan logaritmik berpenanda dan coba cacah lain. Setelah itu perkirakan berapa angka nolnya, bedakan banyak angka dari pangkat, lalu periksa hitungan eksak terhadap estimasimu.',
 
   butirEst: [
     { prompt: 'Cara mengocok 52 kartu: 52!. Kira-kira 10 pangkat berapa? (Petunjuk: 52 faktor, separuhnya lebih dari 26.)', log10: log('f52') },

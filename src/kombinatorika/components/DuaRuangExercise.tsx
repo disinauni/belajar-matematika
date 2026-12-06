@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PeragaDuaRuang } from './PeragaDuaRuang.js'
+import { PeragaKumpulJumlah } from './PeragaKumpulJumlah.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { PilihRuangSampelExercise } from './PilihRuangSampelExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { RefleksiBebas } from './RefleksiBebas.js'
@@ -19,9 +21,14 @@ export interface DuaRuangExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#98). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function DuaRuangExercise({ id, title, description, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id' }: DuaRuangExerciseProps) {
+export function DuaRuangExercise({ id, title, description, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id', peraga, sesudahPeraga }: DuaRuangExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
   const [bebasSelesai, setBebasSelesai] = useState(false)
@@ -43,8 +50,14 @@ export function DuaRuangExercise({ id, title, description, pgPrompt, pgOpsi, beb
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Dua Ruang, Satu Percobaan' : 'Demo: Two Spaces, One Experiment'}</div>
-        <PeragaDuaRuang lang={lang} />
+        {peraga && <PeragaKumpulJumlah label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-dua-ruang-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Dua Ruang, Satu Percobaan' : 'Demo: Two Spaces, One Experiment'}</div>
+            <PeragaDuaRuang lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">
