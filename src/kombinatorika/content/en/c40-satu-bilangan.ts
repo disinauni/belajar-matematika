@@ -7,14 +7,24 @@ export const lessonC40En = {
   title: 'C(n, 2): One Number, Four Roads',
   judulLatihan: 'Exercise: The Same Object',
 
-  pembuka: [
-    'If 10 people each shake hands with each other once, how many handshakes are there? If 10 points are all joined up, how many segments are there? What is the third number in row 10 of Pascal’s triangle? What is the coefficient of x² in (1 + x)¹⁰? Four problems, from four different chapters, and all four are 45. This last lesson asks why.',
+  peraga: {
+    label: 'Demo: Open the Panels One by One',
+    pemicu: 'There are 5 points, and every two points are joined by a segment. How many segments are there?',
+    opsiTebakan: [5, 10, 20, 25],
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'This last lesson starts from four problems that come from four different chapters.',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'If 10 people each shake hands with each other once, how many handshakes are there? If 10 points are all joined up, how many segments are there? What is the third number in row 10 of Pascal’s triangle? What is the coefficient of x² in (1 + x)¹⁰? Four problems, from four different chapters, and all four are 45, just as the four panels you opened all agreed. This last lesson asks why.',
     'The answer: all four count the same object. One handshake is one pair of people; one segment is one pair of points (C14). The entry C(n, 2) in Pascal’s triangle is the number of subsets of size 2 (C20, C38). The coefficient of x² in (1 + x)ⁿ is the number of ways to choose the 2 brackets that contribute x (C22). Every time, what is being chosen is 2 out of n, without order. n(n − 1)/2 and C(n, 2) are not two formulas; the first is a way of working out the second (C15, C18).',
     'Geometry has already found this number on its own. The formula for the number of diagonals of an n-gon, n(n − 3)/2, is usually memorised as a geometry fact: from each vertex there are n − 3 diagonals (not to itself, not to its two neighbours), and every diagonal is counted twice. But a diagonal is just a joining segment that is not a side: C(n, 2) − n. Two roads that arrive at the same number without knowing about each other: that is not a coincidence, it is a sign that both are counting the same object.',
   ] as const,
 
   description:
-    'Move one slider and watch four views change together, match situations with their forms, test whether the four are always equal, find the n that gives 45, then count the diagonals of an n-gon too big to draw.',
+    'Guess the number of segments first, then open the other panels one by one and move n to watch all four change together. After that, match situations with their forms, test whether the four are always equal, find the n that gives 45, then count the diagonals of an n-gon too big to draw.',
 
   tripel: [
     { id: '15', notasiA: 'handshakes among 6 people', notasiB: 'the coefficient of x² in (1 + x)⁶', verbal: '15' },

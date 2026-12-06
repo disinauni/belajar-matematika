@@ -2,9 +2,11 @@ import { useState } from 'react'
 import type { Pengambilan } from '../lib/pengambilan.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PengambilanBola } from './PengambilanBola.js'
+import { PeragaAmbilBola } from './PeragaAmbilBola.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { KesetaraanExercise } from './KesetaraanExercise.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C06 -- "pemilihan dengan pengembalian vs tanpa
@@ -28,6 +30,10 @@ export interface PengambilanExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#78): ambil bola sendiri. Tanpa prop ini saklar dan pohon statis lama dipakai. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function PengambilanExercise({
@@ -44,7 +50,10 @@ export function PengambilanExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: PengambilanExerciseProps) {
+  const [peragaLengkap, setPeragaLengkap] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
   const [kesetaraanSelesai, setKesetaraanSelesai] = useState(false)
@@ -76,7 +85,12 @@ export function PengambilanExercise({
       </div>
 
       <div data-section="peraga">
-        <PengambilanBola pengambilan={pengambilanUtama} lang={lang} />
+        {peraga ? (
+          <PeragaAmbilBola pengambilan={pengambilanUtama} label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onLengkap={() => setPeragaLengkap(true)} lang={lang} />
+        ) : (
+          <PengambilanBola pengambilan={pengambilanUtama} lang={lang} />
+        )}
+        {peragaLengkap && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
       </div>
 
       {hints && hints.length > 0 && !numBenar && (

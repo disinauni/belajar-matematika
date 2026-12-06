@@ -4,6 +4,8 @@ import { DaftarGandaExercise } from './DaftarGandaExercise.js'
 import type { OpsiCaraPanitia } from './DaftarGandaExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { RefleksiBebas } from './RefleksiBebas.js'
+import { PeragaHitungGanda } from './PeragaHitungGanda.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import type { SoalPanitia } from '../lib/cacah-berlebih.js'
 
@@ -24,9 +26,14 @@ export interface CacahBerlebihExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#90). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function CacahBerlebihExercise({ id, title, description, soal, nama, cara, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id' }: CacahBerlebihExerciseProps) {
+export function CacahBerlebihExercise({ id, title, description, soal, nama, cara, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id', peraga, sesudahPeraga }: CacahBerlebihExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -47,6 +54,21 @@ export function CacahBerlebihExercise({ id, title, description, soal, nama, cara
           </span>
         )}
       </div>
+
+      {peraga && (
+        <div data-section="peraga" className="mb-4">
+          <PeragaHitungGanda
+            label={peraga.label}
+            pemicu={peraga.pemicu}
+            // Contoh kecil (#90): Ana dan Cinta perempuan, tiga laki-laki dari soal yang sama.
+            orang={[0, 1, 2, 3, 5].map((i) => ({ nama: nama[i] ?? '', warna: i, perempuan: i === 0 || i === 2 }))}
+            opsiTebakan={peraga.opsiTebakan}
+            onDicoba={() => setPeragaDicoba(true)}
+            lang={lang}
+          />
+          {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        </div>
+      )}
 
       <div data-section="struk">
         <div className={label}>{lang === 'id' ? 'Siapa Terhitung Berapa Kali?' : 'Who Is Counted How Many Times?'}</div>

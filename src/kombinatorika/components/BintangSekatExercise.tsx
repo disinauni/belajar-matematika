@@ -3,6 +3,8 @@ import { keDeret } from '../lib/bintang-sekat.js'
 import type { Deret, IdPotonganBintang } from '../lib/bintang-sekat.js'
 import { periksaArgumenBintang } from '../lib/bintang-sekat.js'
 import { DeretBintangSekat } from './DeretBintangSekat.js'
+import { PeragaKoleksiDeret } from './PeragaKoleksiDeret.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
 import type { PotonganArgumen } from './ArgumenKelasExercise.js'
 import { UjiSekatExercise } from './UjiSekatExercise.js'
@@ -27,10 +29,15 @@ export interface BintangSekatExerciseProps {
   readonly kManip: number
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#94). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function BintangSekatExercise(props: BintangSekatExerciseProps) {
-  const { id, title, description, anak, pembagianAwal, potongan, symPrompt, periksaSym, anakManip, kManip, explanation, lang = 'id' } = props
+  const { id, title, description, anak, pembagianAwal, potongan, symPrompt, periksaSym, anakManip, kManip, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [deret, setDeret] = useState<Deret>(() => keDeret(pembagianAwal))
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
@@ -54,8 +61,25 @@ export function BintangSekatExercise(props: BintangSekatExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Satu Deret, Satu Pembagian' : 'Demo: One Row, One Distribution'}</div>
-        <DeretBintangSekat deret={deret} onChange={setDeret} anak={anak} lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaKoleksiDeret
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              anak={anak}
+              permen={pembagianAwal.reduce((a, b) => a + b, 0)}
+              opsiTebakan={peraga.opsiTebakan}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Satu Deret, Satu Pembagian' : 'Demo: One Row, One Distribution'}</div>
+            <DeretBintangSekat deret={deret} onChange={setDeret} anak={anak} lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

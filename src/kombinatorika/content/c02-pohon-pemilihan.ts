@@ -12,16 +12,24 @@ export const lessonC02 = {
   judulLatihan: 'Latihan: Pohon dan Daftar Bersamaan',
   kategori: lessonC01.kategori,
 
-  pembuka: [
-    'Di lesson sebelumnya kamu sudah membuktikan ada 6 kombinasi kemeja-celana, dengan mendaftar satu per satu. Sekarang: cara yang sama, dengan gambar yang berbeda.',
-    'Bayangkan setiap kali kamu MEMILIH, kamu menggambar satu cabang. Pertama kamu pilih kemeja: ada 2 pilihan, jadi 2 cabang keluar dari titik awal. Dari SETIAP cabang kemeja itu, kamu pilih lagi celananya: 3 pilihan, jadi 3 cabang baru keluar dari setiap cabang kemeja. Titik paling ujung, tempat tidak ada lagi keputusan yang tersisa untuk diambil, itu yang disebut DAUN — satu daun = satu hasil lengkap.',
-    'Perhatikan baik-baik: 2 cabang di level pertama BUKAN berarti 2 hasil. 2 cabang kemeja itu baru separuh keputusan. Hasil lengkap ada di daun, dan daunnya ada 6 — sama seperti daftar di lesson sebelumnya, cuma digambar beda.',
-    'Pohon ini bukan gambar untuk MENUNJUKKAN hasil yang sudah kamu tahu — pohon ini adalah catatan PROSES kamu mengambil keputusan, selangkah demi selangkah, sampai keputusan habis. Setiap kali kamu menambah satu baris ke daftar, perhatikan pohon di sebelahnya: cabang dan daun baru muncul mengikuti pilihanmu, bukan sudah ada dari awal menunggu diisi.',
+  peraga: {
+    label: 'Peraga: Pohon yang Tumbuh',
+    pemicu: 'Setiap kali kamu memilih, satu garis cabang tumbuh. Kalau semua 6 pasangan sudah ada, berapa garis cabang yang tergambar di pohonnya?',
+  },
+
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Lemari yang sama dari C01: 2 kemeja dan 3 celana. Kali ini setiap pilihanmu meninggalkan jejak.',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Pohon tadi tumbuh mengikuti pilihanmu: setiap kemeja yang kamu pilih menumbuhkan satu cabang dari titik awal, dan setiap celana menumbuhkan satu cabang baru dari cabang kemeja itu. Titik paling ujung, tempat tidak ada lagi keputusan yang tersisa, disebut DAUN: satu daun = satu hasil lengkap.',
+    'Karena itu banyaknya garis cabang tidak sama dengan banyaknya hasil. Ada 2 garis kemeja dan 6 garis celana, jadi 8 garis, tapi daunnya hanya 6. Dua cabang kemeja itu baru separuh keputusan; hasil lengkap hanya ada di daun, dan daunnya sama persis dengan 6 baris daftarmu.',
+    'Pohon ini juga bukan gambar untuk menunjukkan hasil yang sudah kamu tahu. Ia catatan PROSES kamu mengambil keputusan, selangkah demi selangkah, sampai keputusan habis. Itulah sebabnya cabangnya muncul satu per satu mengikuti pilihanmu, bukan sudah ada dari awal menunggu diisi.',
     'Satu hal lagi yang perlu diluruskan: pada soal ini, kita memilih kemeja dulu baru celana, cuma karena begitu kalimat soalnya ditulis. Kalau kamu memilih celana dulu baru kemeja, pohonnya akan terlihat berbeda bentuknya (levelnya tertukar) — tapi daun yang dihasilkan tetap 6 hasil yang sama persis. Urutan level pohon itu pilihan cara menggambar, bukan aturan wajib yang melekat pada soalnya.',
   ] as const,
 
   description:
-    'Pilih kategori sama seperti sebelumnya, lalu klik "Tambah ke Daftar" — kali ini perhatikan panel Pohon di sebelah kiri tumbuh bersamaan dengan panel Daftar di sebelah kanan. Keduanya mencatat hal yang sama, cuma dengan gambar berbeda. Kalau sudah yakin lengkap, klik "Aku Yakin Sudah Lengkap!", lalu selesaikan latihan mencocokkan daun dengan pasangannya.',
+    'Tebak dulu, lalu pilih dari lemari seperti sebelumnya dan klik "Tambah ke Daftar" — kali ini perhatikan pohon tumbuh bersamaan dengan daftar di bawahnya. Keduanya mencatat hal yang sama, cuma dengan gambar berbeda. Kalau sudah yakin lengkap, klik "Aku Yakin Sudah Lengkap!", lalu selesaikan latihan mencocokkan daun dengan pasangannya.',
 
   hints: [
     'Di pohon, hitung ada berapa CABANG di level pertama (setelah titik awal) — itu jumlah pilihan kemeja, bukan jumlah hasil.',

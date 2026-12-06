@@ -7,15 +7,24 @@ export const lessonC10En = {
   title: 'Order Matters vs Order Does Not Matter',
   judulLatihan: 'Exercise: Match, Group, Paired Multiple Choice',
 
-  pembuka: [
-    'The word "arranged" or "chosen" in a problem does NOT decide whether order matters. 3 apples of 5 varieties "arranged" in one basket: the order does NOT matter, because the basket does not tell apart the positions of what is inside. On the other hand, "choosing" a Chair and a Vice-Chair from 4 candidates: here the order DOES matter, because the two roles are different. Key words can mislead you; what decides it is WHETHER swapping the order changes the result.',
-    'Pay close attention to the direction here, because this is the most damaging trap in the lesson: when order does NOT matter, the answer is always SMALLER than when order matters, never larger. One of the most common mistakes is thinking "since the order is free, just multiply by the number of possible orders". That is the wrong way round. Order not mattering always SHRINKS the count; it never grows it.',
-    'Try writing the pairs (A, B) and (B, A). They are two different things written on paper. But are they two different RESULTS? That depends on the decision you make BEFORE counting. Just like in the previous lesson, two written forms can be nothing more than two ways of writing one and the same thing.',
-    'This is really the same decision you have already met: whether two results count as the same. The difference is that this time what gets swapped is not the identity of the objects but the order they are written in. The model below shows it directly: 3 marbles of different colours are put in two pockets (Left, Right). Try the switch, and watch the rows that "only differ in order" merge into one.',
+  peraga: {
+    label: 'Demo: Marbles in Two Pockets',
+    pemicu: 'There are 6 ways to put 2 of 3 marbles into the Left pocket and then the Right pocket. If all that matters is WHICH marbles were taken, not which pocket, how many different results are left?',
+    opsiTebakan: [1, 2, 3, 4, 5, 6],
+  },
+
+  /** Pengait di atas latihan (#86): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Red then Blue, or Blue then Red: on paper they are two different things to write. But are they two different results?',
+
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'The Red–Blue and Blue–Red cards did not disappear; both moved into the same lane because you decided that order does not matter. This is the same decision as in the previous lesson: whether two results count as the same. The difference is that this time what gets swapped is not the identity of the objects but the order they are written in.',
+    'Pay close attention to the direction, because this is the most damaging trap in the lesson: once order does NOT matter, the count SHRINKS, from 6 to 3. It never grows. One of the most common mistakes is thinking "since the order is free, just multiply by the number of possible orders". That is the wrong way round.',
+    'And the word "arranged" or "chosen" in a problem does NOT decide whether order matters. 3 apples of 5 varieties "arranged" in one basket: the order does NOT matter, because the basket does not tell apart the positions of what is inside. On the other hand, "choosing" a Chair and a Vice-Chair from 4 candidates: here the order DOES matter, because the two roles are different. Key words can mislead you; what decides it is WHETHER swapping the order changes the result.',
   ] as const,
 
   description:
-    'Flip the switch in the model to watch arrangements that only differ in order merge into one group. Then match each situation with its result, group the list until 10 groups are left, and finish two paired multiple-choice questions.',
+    'Guess first in the model, then switch order off and watch the cards that only differ in order gather in one lane. After that, match each situation with its result, group the list until 10 groups are left, and finish two paired multiple-choice questions.',
 
   cocokPasangan: [
     {

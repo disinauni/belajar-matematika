@@ -44,15 +44,25 @@ export const lessonC13 = {
   title: 'Permutasi r dari n',
   judulLatihan: 'Latihan: Berhenti di r, Hitung, Jangan Tertukar',
 
-  pembuka: [
-    'Di lesson n! kamu menyusun SEMUA benda: n orang, n kursi. Sekarang kursinya lebih sedikit dari orangnya — n orang, tapi hanya r kursi. Aturan perkaliannya sama persis: kursi pertama n pilihan, kursi kedua n−1, dan seterusnya. Bedanya cuma satu: kamu BERHENTI saat kursinya habis. Jadi hasil kalinya punya tepat r faktor — tidak lebih, tidak kurang.',
-    'Kamu mungkin pernah melihat rumus n!/(n−r)!. Itu bukan benda baru. Ia cuma cara ringkas menulis hasil kali r faktor tadi: n! adalah barisan PENUH seandainya semua orang ikut duduk, dan (n−r)! adalah ekor barisan itu — bagian untuk orang-orang yang sebenarnya tidak pernah dapat kursi. Membagi dengan (n−r)! berarti mencoret ekor yang tidak pernah terjadi. Bukan "membuang urutan" — urutan di sini tetap penting dari awal sampai akhir.',
+  peraga: {
+    label: 'Peraga: Kursi Lebih Sedikit',
+    pemicu: 'Ada 5 orang, tapi hanya 3 kursi berderet. Ada berapa cara mengisi ketiga kursi itu?',
+    opsiTebakan: [10, 15, 20, 60, 120, 125],
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Kali ini orangnya lebih banyak dari kursinya. Sebagian pasti tidak kebagian tempat duduk.',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Aturan perkaliannya sama persis dengan lesson n!: kursi pertama 5 pilihan, kursi kedua 4, kursi ketiga 3. Bedanya cuma satu: kamu BERHENTI saat kursinya habis. Jadi hasil kalinya punya tepat r faktor — tidak lebih, tidak kurang: 5 × 4 × 3 = 60.',
+    'Kamu mungkin pernah melihat rumus n!/(n−r)!. Itu bukan benda baru. Ia cuma cara ringkas menulis hasil kali r faktor tadi: n! adalah barisan PENUH seandainya semua orang ikut duduk, dan (n−r)! adalah ekor barisan itu — bagian untuk orang-orang yang tadi tidak kebagian kursi. Membagi dengan (n−r)! berarti mencoret ekor yang tidak pernah terjadi. Bukan "membuang urutan" — urutan di sini tetap penting dari awal sampai akhir.',
     'Satu jebakan yang licin: kalau n dan r tertukar tempatnya di rumus, hasilnya sering tetap bilangan wajar, jadi tidak ada alarm yang berbunyi. Pegangan paling aman bukan menghafal rumus, tapi memeriksa: apakah faktornya ada r buah, dan dimulai dari n?',
-    'Dan kalau r sama dengan n? Bukan kasus khusus. Ekornya kosong, penyebutnya 0! — yang di lesson sebelumnya sudah kamu turunkan sendiri sama dengan 1. Coba geser r di peraga sampai sama dengan n dan lihat apa yang tersisa di luar barisan.',
+    'Dan kalau r sama dengan n? Bukan kasus khusus. Ekornya kosong, penyebutnya 0! — yang di lesson sebelumnya sudah kamu turunkan sendiri sama dengan 1. Coba tambah kursi di peraga sampai sama dengan banyak orang dan lihat apa yang tersisa di luar barisan.',
   ] as const,
 
   description:
-    'Atur banyak kursi di peraga, isi satu per satu, dan lihat orang yang tidak kebagian kursi tetap terlihat di luar barisan. Lalu tulis hasil kalinya sendiri (dan berhenti di waktu yang tepat), hitung satu soal, dan pilih jawaban yang tidak tertipu rumus yang tertukar.',
+    'Tebak dulu di peraga, lalu isi kursi satu per satu dan lihat orang yang tidak kebagian kursi tetap terlihat; setelah itu banyak kursi bisa diubah. Lalu tulis hasil kalinya sendiri (dan berhenti di waktu yang tepat), hitung satu soal, dan pilih jawaban yang tidak tertipu rumus yang tertukar.',
 
   namaPeraga: NAMA_PERAGA,
   rPeragaAwal: R_PERAGA_AWAL,

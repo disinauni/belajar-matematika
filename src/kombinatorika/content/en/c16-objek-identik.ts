@@ -14,15 +14,26 @@ export const lessonC16En = {
   title: 'Permutations with Identical Objects',
   judulLatihan: 'Exercise: One Factorial for Every Repeated Letter',
 
-  pembuka: [
-    'How many different arrangements of the letters of the word ABC are there? That is 3! = 6; you know it from the n! lesson. But what about AAB? If we name the two As A₁ and A₂, there are 6 arrangements. As soon as those little labels are erased, A₁A₂B and A₂A₁B read exactly the same: AAB. This is the C09 decision again (two objects are treated as indistinguishable), and once it is made, the arrangements collapse into groups.',
-    'Then the division is exactly C14: every group holds arrangements that differ only in how the copies of the same letter are swapped. Two copies of A can be swapped in 2! ways; three copies in 3! = 6 ways, NOT 3. Try AAAB in the model: every group has size 6, not 3.',
+  peraga: {
+    label: 'Demo: Repeated Letters',
+    kataAwal: 'AAAB',
+    pemicu: 'Give every A in the word AAAB a small number: A₁, A₂, A₃. Now there are 24 different arrangements. If the small numbers are erased, how many different arrangements are left?',
+    opsiTebakan: [3, 4, 6, 8, 12, 24],
+  },
+
+  /** Pengait di atas latihan (#86): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'In a word with repeated letters, swapping two copies of the same letter changes nothing you can read.',
+
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What just happened is the C09 decision again: once the small numbers are erased, A₁A₂A₃B and A₃A₁A₂B read exactly the same, AAAB. The cards did not disappear; every arrangement that now reads the same gathered in one lane.',
+    'Then the division is exactly C14: every lane holds arrangements that differ only in how the copies of the same letter are swapped. Two copies of A can be swapped in 2! ways; three copies in 3! = 6 ways, NOT 3. That is why every AAAB lane holds 6, and 24 arrangements become 4.',
     'If two letters repeat, for example AABB, copies of A only swap with other As and copies of B only with other Bs. The number of ways to swap both is 2! × 2!: a product, one factorial for each group. So this formula is not a new object: it is C14 run once for every repeated letter.',
-    'One subtle warning. For AABB, dividing by "how many" (2 × 2) and by their factorials (2! × 2!) gives the same number, because 2 = 2!. That is why this mistake can survive unnoticed for a long time, until three repeated letters turn up. And "identical" here means truly impossible to tell apart in that problem, not merely "similar".',
+    'One subtle warning. For AABB, dividing by "how many" (2 × 2) and by their factorials (2! × 2!) gives the same number, because 2 = 2!. That is why this mistake can survive unnoticed for a long time, until three repeated letters turn up, as in AAAB just now. And "identical" here means truly impossible to tell apart in that problem, not merely "similar".',
   ] as const,
 
   description:
-    'Choose a word in the model and switch on "Treat repeated letters as identical"; look at the size of each group and the colours of its copies. Then build the divisor yourself, calculate one word, and change a word until its number of arrangements is exactly 60.',
+    'Guess first in the model, then switch the copies off and watch the cards that read the same gather in one lane; then try another word. After that, build the divisor yourself, calculate one word, and change a word until its number of arrangements is exactly 60.',
 
   pilihanKata: ['AAB', 'AAAB', 'AABB', 'ABC'] as const,
 

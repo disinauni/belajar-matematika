@@ -8,14 +8,23 @@ export const lessonC37En = {
   title: 'Order of Magnitude: The Right Answer to the Right Question',
   judulLatihan: 'Exercise: How Big, Not Exactly How Many',
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: Place 20!',
+    pemicu: 'There are 20! ways to order 20 cities. On this marked number line, where does 20! go?',
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'It is hard to feel how big a giant number is from its digits alone.',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'A deck of 52 cards is shuffled. How many possible orders are there? 52!, which is 80,658,175,170,943,878,571,660,636,856,403,766,975,289,505,440,883,277,824,000,000,000,000. That number is correct, and almost useless: nobody can feel how big it is by reading its digits. "About 8 × 10⁶⁷" tells you more: roughly an eight followed by 67 zeros.',
-    'Remember from C31: 10ᵏ is a 1 followed by k zeros, so the power measures the LENGTH of a number. The order of magnitude of a number is the largest power of 10 that does not exceed it. To compare two giant numbers, compare their orders, not how many symbols happen to be written down: on paper "2⁶⁴" looks smaller than "20!", yet it is bigger.',
-    'An estimate is not "work it out, then round". It is an answer in its own right to the question "how big?", and it is useful precisely BEFORE you calculate: if your exact calculation later lands far from its order, one of the two is wrong. The number line below places the counts of this branch next to things whose size you can picture.',
+    'Remember from C31: 10ᵏ is a 1 followed by k zeros, so the power measures the LENGTH of a number. The number line you just used takes that power as its distance, which is why the atoms in a grain of salt and 20! fit on one line. The order of magnitude of a number is the largest power of 10 that does not exceed it. To compare two giant numbers, compare their orders, not how many symbols happen to be written down: on paper "2⁶⁴" looks smaller than "20!", yet it is bigger.',
+    'An estimate is not "work it out, then round". It is an answer in its own right to the question "how big?", and it is useful precisely BEFORE you calculate: if your exact calculation later lands far from its order, one of the two is wrong. On the number line, choose another count and see where it lands.',
   ] as const,
 
   description:
-    'Place counts on a marked logarithmic number line, estimate how many zeros they have, tell the number of digits apart from the power, then check an exact calculation against your estimate.',
+    'Guess first where 20! falls, then place it on a marked logarithmic number line and try other counts. After that, estimate how many zeros they have, tell the number of digits apart from the power, then check an exact calculation against your estimate.',
 
   butirEst: [
     { prompt: 'Ways to shuffle 52 cards: 52!. Roughly 10 to the power of what? (Hint: 52 factors, half of them bigger than 26.)', log10: lessonC37.butirEst[0].log10 },

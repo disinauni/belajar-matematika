@@ -7,14 +7,23 @@ export const lessonC32En = {
   title: 'Search Spaces: The Number of Possibilities Is Not the Number of Steps',
   judulLatihan: 'Exercise: The Space You Need Not Explore',
 
-  pembuka: [
-    'You have some household tasks to schedule, with rules: shopping before cooking, washing clothes before hanging them out, sweeping before mopping. A computer can search for every valid schedule. The most direct way: generate EVERY order (n! from C11), then check the rules one by one. This is called "brute force" — and it is not wrong. It always finds every answer. There is only one problem: its price.',
-    'The number of possibilities is called the size of the SEARCH SPACE. C31 has already shown that this space can explode. But a good algorithm does not have to walk through the whole space. If we build the schedule from the front, then as soon as "cooking" is tried before "shopping", there is no point completing that order — every continuation of it is certain to break the rule. That whole branch is pruned without ever being generated, and no answer is lost, because what is thrown away is a branch that is CERTAIN to be empty.',
-    'To decide whether a search is feasible, we rarely need the exact number. The order of magnitude is enough: a thousand, a million, or a billion billion? Slide n in the demo, compare the two columns, then practise guessing the order of a search space from the description of the problem alone.',
+  peraga: {
+    label: 'Demo: What Gets Thrown Away When Pruning?',
+    pemicu: 'A computer can check EVERY order of the tasks, or prune: as soon as an order breaks a rule near its start, every continuation of it is thrown away unchecked. Is any valid schedule thrown away with it?',
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'There are some household tasks to schedule, with rules about which must come first.',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'The rules: shopping before cooking, washing clothes before hanging them out, sweeping before mopping. The most direct way to find every valid schedule: generate EVERY order (n! from C11), then check the rules one by one. This is called "brute force" — and it is not wrong. It always finds every answer. There is only one problem: its price.',
+    'The number of possibilities is called the size of the SEARCH SPACE. C31 has already shown that this space can explode. But a good algorithm does not have to walk through the whole space. If we build the schedule from the front, then as soon as "cooking" is tried before "shopping", there is no point completing that order — every continuation of it is certain to break the rule. That whole branch is pruned without ever being generated, and no answer is lost, because what is thrown away is a branch that is CERTAIN to be empty. That is why the two columns always found the same valid schedules.',
+    'To decide whether a search is feasible, we rarely need the exact number. The order of magnitude is enough: a thousand, a million, or a billion billion? Practise guessing the order of a search space from the description of the problem alone.',
   ] as const,
 
   description:
-    'Compare "check everything" with "prune" on the same schedule, estimate the order of a search space from its description, guess how many times more work there is, then compute.',
+    'Guess first whether pruning throws answers away, then compare "check everything" with "prune" up to the largest n. After that, estimate the order of a search space from its description, guess how many times more work there is, then compute.',
 
   butirEst: [
     { prompt: 'Arranging the order in which 12 contestants perform. What is the order of the number of orders? (about 10 to the power of what)', log10: lessonC32.butirEst[0].log10 },

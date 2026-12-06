@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaSetahun } from './PeragaSetahun.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import type { TripelSimetri } from '../lib/simetri.js'
 import { PeragaLedakan } from './PeragaLedakan.js'
 import { PrediksiWaktuExercise } from './PrediksiWaktuExercise.js'
@@ -23,9 +25,14 @@ export interface LedakanExerciseProps {
   readonly tripel: readonly TripelSimetri[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#96). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function LedakanExercise({ id, title, description, butirPred, butirEst, tripel, explanation, lang = 'id' }: LedakanExerciseProps) {
+export function LedakanExercise({ id, title, description, butirPred, butirEst, tripel, explanation, lang = 'id', peraga, sesudahPeraga }: LedakanExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [predSelesai, setPredSelesai] = useState(false)
   const [estBenar, setEstBenar] = useState(0)
   const [cocokSelesai, setCocokSelesai] = useState(false)
@@ -47,8 +54,17 @@ export function LedakanExercise({ id, title, description, butirPred, butirEst, t
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Empat Kurva Pertumbuhan' : 'Demo: Four Growth Curves'}</div>
-        <PeragaLedakan lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaSetahun label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Empat Kurva Pertumbuhan' : 'Demo: Four Growth Curves'}</div>
+            <PeragaLedakan lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="pred" className="mt-4">

@@ -13,14 +13,23 @@ export const lessonC21En = {
   title: 'Two Proofs of One Identity',
   judulLatihan: 'Exercise: One Identity, Two Proofs',
 
-  pembuka: [
-    'In C20 we proved C(n,k) = C(n−1,k−1) + C(n−1,k) by counting: mark one object, split all the sets by whether they contain it or not. The same identity can also be proved in a completely different way: write every C as a fraction of factorials, then work through the algebra until both sides are equal.',
+  peraga: {
+    label: 'Demo: Two Proofs Side by Side',
+    pemicu: 'Both proofs below show C(5,k) = C(4,k−1) + C(4,k). For k = 0, a team with no members, which proof still works?',
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'One identity can be proved by counting, or by working the formula. Are the two equally strong?',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'In C20 we proved C(n,k) = C(n−1,k−1) + C(n−1,k) by counting: mark one object, split all the sets by whether they contain it or not. Next to it just now, the same identity was proved in a completely different way: write every C as a fraction of factorials, then work through the algebra until both sides are equal.',
     'Both are complete proofs. The algebraic proof is often seen as "the real one" and the combinatorial proof as "just an explanation"; that is mistaken. The difference lies in the question each one answers. The combinatorial proof answers WHY both sides are equal: because both count the same set. The algebraic proof MAKES SURE both sides are equal, step by step, without needing to know what is being counted. The first is usually shorter and explains; the second is more mechanical and can be used even when no counting story has been found, and for some identities that story really is hard to find.',
-    'The algebraic proof has its own trap. The formula C(n−1,k−1) = (n−1)! / ((k−1)!(n−k)!) only makes sense if k ≥ 1; at k = 0 you get (−1)!, which does not exist. So the algebraic proof must STATE its condition (1 ≤ k ≤ n−1) and handle the edges separately. The combinatorial proof does not trip here: "the sets that contain the last object" still makes sense at k = 0, there are simply none. And as always: matching both sides for a few n is not a proof, whichever way you do it.',
+    'The algebraic proof has its own trap, and you just saw it. The formula C(n−1,k−1) = (n−1)! / ((k−1)!(n−k)!) only makes sense if k ≥ 1; at k = 0 you get (−1)!, which does not exist. So the algebraic proof must STATE its condition (1 ≤ k ≤ n−1) and handle the edges separately. The combinatorial proof does not trip here: "the sets that contain the last object" still makes sense at k = 0, there are simply none. And as always: matching both sides for a few n is not a proof, whichever way you do it.',
   ] as const,
 
   description:
-    'Build both proofs of the same identity, see what question each step answers, write the most important algebraic step yourself, then decide which proof explains and which one makes sure.',
+    'Guess first in the model, then change k all the way to the edge and see which proof trips up. After that, build both proofs for the same identity, see which question each step answers, write the key algebra step yourself, and then decide which proof explains and which one makes sure.',
 
   potonganKombinatorial: lessonC20En.potongan,
 

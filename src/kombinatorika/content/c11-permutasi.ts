@@ -32,15 +32,25 @@ export const lessonC11 = {
   title: 'Permutasi n Objek Berbeda = n!',
   judulLatihan: 'Latihan: Turunkan Sendiri, Prediksi, Uji Tuntas',
 
-  pembuka: [
-    'n! bukan rumus terpisah untuk dihafal. Ia hasil LANGSUNG dari aturan perkalian yang sudah kamu kenal, diterapkan pada pilihan yang MENYUSUT setiap kali satu kursi terisi: kursi pertama punya n pilihan, kursi kedua punya n−1 (satu sudah terpakai), begitu terus sampai kursi terakhir cuma tersisa 1 pilihan. Kalikan semuanya, itulah n!.',
+  peraga: {
+    label: 'Peraga: Empat Kursi',
+    pemicu: 'Ana, Budi, Cinta, dan Dedi akan duduk berderet di 4 kursi. Ada berapa cara mereka duduk?',
+    opsiTebakan: [4, 8, 12, 16, 24],
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Empat teman dan empat kursi berderet. Siapa yang duduk paling kiri, dan siapa di sebelahnya?',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan kamu lihat adalah aturan perkalian yang sudah kamu kenal, diterapkan pada pilihan yang MENYUSUT setiap kali satu kursi terisi: kursi pertama punya 4 pilihan, kursi kedua tinggal 3 (satu orang sudah duduk), lalu 2, lalu 1. Setiap kursi baru memecah setiap titik menjadi sebanyak orang yang masih berdiri. Kalikan semuanya, itulah 4! = 24. Jadi n! bukan rumus terpisah untuk dihafal.',
     'Hati-hati satu jebakan sederhana: n! BUKAN "n dikali n". Itu dua hal yang sangat berbeda — n dikali n cuma dua faktor yang sama, sedangkan n! adalah n faktor yang MENURUN satu-satu sampai 1 (n × (n−1) × (n−2) × ... × 1).',
-    'Sebelum melihat jawabannya, coba tebak dulu: kalau ada 7 benda berbeda disusun berurutan, menurutmu ada berapa banyak susunan yang mungkin? Puluhan? Ratusan? Ribuan? Simpan tebakanmu di kepala — latihan prediksi di bawah akan mengujinya.',
-    'Faktorial bukan "operasi baru yang butuh alasan tersendiri" seperti penjumlahan atau perkalian yang kamu pelajari terpisah dulu. Ia HASIL PENCACAHAN — sesuatu yang bisa kamu bangun sendiri langkah demi langkah, persis seperti peraga di bawah menunjukkan. Lesson sebelumnya menetapkan KAPAN urutan itu penting. Sekarang: kalau urutan SELALU penting dan SEMUA benda dipakai, ada berapa banyak cara menyusunnya?',
+    'Faktorial tumbuh jauh lebih cepat dari dugaan. Kalau 7 benda berbeda disusun berurutan, menurutmu ada berapa banyak susunan? Puluhan? Ratusan? Ribuan? Simpan tebakanmu di kepala — latihan prediksi di bawah akan mengujinya.',
+    'Faktorial bukan "operasi baru yang butuh alasan tersendiri" seperti penjumlahan atau perkalian yang kamu pelajari terpisah dulu. Ia HASIL PENCACAHAN — sesuatu yang bisa kamu bangun sendiri langkah demi langkah, persis seperti barusan. Lesson sebelumnya menetapkan KAPAN urutan itu penting; di sini urutan SELALU penting dan SEMUA benda dipakai.',
   ] as const,
 
   description:
-    'Coba isi kursi satu per satu di peraga dan lihat cacah pilihan serta hasil kalinya tumbuh hidup. Lalu turunkan sendiri urutan pilihan yang menyusut, prediksi angkanya, dan buktikan lewat uji tuntas.',
+    'Tebak dulu di peraga, lalu dudukkan orang satu per satu dan lihat titik-titik caranya bercabang. Setelah itu turunkan sendiri urutan pilihan yang menyusut, prediksi angkanya, dan buktikan lewat uji tuntas.',
 
   strukN: N_STRUK,
 

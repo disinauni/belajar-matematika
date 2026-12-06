@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 import { SegitigaPascal } from './SegitigaPascal.js'
+import { PeragaBelahPascal } from './PeragaBelahPascal.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { UjiBelahExercise } from './UjiBelahExercise.js'
 import type { OpsiKriteria } from './UjiBelahExercise.js'
 import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
@@ -25,9 +27,14 @@ export interface PascalExerciseProps {
   readonly numK: number
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#90). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function PascalExercise({ id, title, description, nama, potongan, kriteria, numPrompt, numN, numK, explanation, lang = 'id' }: PascalExerciseProps) {
+export function PascalExercise({ id, title, description, nama, potongan, kriteria, numPrompt, numN, numK, explanation, lang = 'id', peraga, sesudahPeraga }: PascalExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -59,8 +66,24 @@ export function PascalExercise({ id, title, description, nama, potongan, kriteri
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Segitiga yang Bisa Dibuka' : 'Demo: A Triangle You Can Open'}</div>
-        <SegitigaPascal nama={nama} lang={lang} />
+        {peraga && (
+          <PeragaBelahPascal
+            label={peraga.label}
+            pemicu={peraga.pemicu}
+            nama={nama.slice(0, 5)}
+            k={2}
+            opsiTebakan={peraga.opsiTebakan}
+            onDicoba={() => setPeragaDicoba(true)}
+            lang={lang}
+          />
+        )}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-segitiga-pascal>
+            <div className={label}>{lang === 'id' ? 'Peraga: Segitiga yang Bisa Dibuka' : 'Demo: A Triangle You Can Open'}</div>
+            <SegitigaPascal nama={nama} lang={lang} {...(peraga ? { pilihAwal: [5, 2] as const } : {})} />
+          </div>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

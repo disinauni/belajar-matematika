@@ -16,14 +16,24 @@ export const lessonC38 = {
   title: 'Banyaknya Himpunan Bagian: n Keputusan Biner',
   judulLatihan: 'Latihan: Masuk atau Tidak',
 
-  pembuka: [
-    'Himpunan bagian dari {a, b, c} adalah kumpulan apa pun yang dibentuk dari anggota-anggotanya — termasuk ∅ (tidak mengambil apa-apa) dan {a, b, c} sendiri (mengambil semuanya). Keduanya sering dilupakan karena "bukan bagian sungguhan", padahal definisinya tidak mengecualikan mereka. Ada berapa? Kamu mungkin sudah hafal jawabannya: 2ⁿ. Lesson ini meminta alasannya.',
-    'Alasannya adalah C03 dalam bentuknya yang paling murni. Membentuk sebuah himpunan bagian berarti memutuskan, untuk setiap anggota, satu dari dua hal: masuk atau tidak. Itu n keputusan, masing-masing dengan 2 pilihan, apa pun keputusan sebelumnya. Aturan perkalian: 2 × 2 × … × 2 = 2ⁿ. Dan setiap rangkaian keputusan memberi himpunan bagian yang berbeda — pemasangan (C18) antara saklar dan himpunan.',
-    'Peraga di bawah menunjukkan dua fakta dalam satu gambar. Nyalakan saklar, dan lihat himpunan bagiannya disorot di daftar lengkap. Daftar itu dikelompokkan menurut ukuran — dan cacah tiap kelompok adalah satu baris segitiga Pascal (C20). Jadi jumlah satu baris Pascal juga 2ⁿ: bukan fakta kedua yang harus dihafal, melainkan fakta yang sama dilihat dari samping.',
+  peraga: {
+    label: 'Peraga: Satu Huruf, Dua Kali Lipat',
+    pemicu: 'Berapa banyak himpunan bagian dari {a, b, c, d}, termasuk himpunan kosong ∅ dan {a, b, c, d} sendiri?',
+    opsiTebakan: [8, 10, 15, 16],
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Dari sebuah himpunan, kita boleh mengambil anggota mana saja, berapa pun banyaknya.',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Himpunan bagian dari {a, b, c} adalah kumpulan apa pun yang dibentuk dari anggota-anggotanya — termasuk ∅ (tidak mengambil apa-apa) dan {a, b, c} sendiri (mengambil semuanya). Keduanya sering dilupakan karena "bukan bagian sungguhan", padahal definisinya tidak mengecualikan mereka. Kamu mungkin sudah hafal jawabannya: 2ⁿ. Yang barusan terjadi adalah alasannya.',
+    'Alasannya adalah C03 dalam bentuknya yang paling murni. Membentuk sebuah himpunan bagian berarti memutuskan, untuk setiap anggota, satu dari dua hal: masuk atau tidak. Itu n keputusan, masing-masing dengan 2 pilihan, apa pun keputusan sebelumnya. Aturan perkalian: 2 × 2 × … × 2 = 2ⁿ. Setiap huruf yang kamu tambahkan tadi adalah satu keputusan lagi, dan karena itu kartunya berlipat dua. Dan setiap rangkaian keputusan memberi himpunan bagian yang berbeda — pemasangan (C18) antara saklar dan himpunan.',
+    'Peraga di bawah menunjukkan fakta kedua dalam gambar yang sama. Nyalakan saklar, dan lihat himpunan bagiannya disorot di daftar lengkap. Daftar itu dikelompokkan menurut ukuran — dan cacah tiap kelompok adalah satu baris segitiga Pascal (C20). Jadi jumlah satu baris Pascal juga 2ⁿ: bukan fakta kedua yang harus dihafal, melainkan fakta yang sama dilihat dari samping.',
   ] as const,
 
   description:
-    'Nyalakan saklar dan lihat himpunan bagian dikelompokkan menurut ukuran, turunkan 2ⁿ dari n keputusan biner, uji dua klaim dengan satu mesin, lalu hitung varian yang tidak bisa dihafal.',
+    'Tebak dulu banyak himpunan bagian, lalu tambahkan huruf satu per satu dan lihat kartunya berlipat dua. Setelah itu nyalakan saklar dan lihat himpunan bagian dikelompokkan menurut ukuran, turunkan 2ⁿ dari n keputusan biner, uji dua klaim dengan satu mesin, lalu hitung varian yang tidak bisa dihafal.',
 
   potongan: [
     { id: 'pola', teks: 'Untuk n = 1, 2, 3 didapat 2, 4, 8 himpunan bagian, jadi polanya pasti 2ⁿ.' },

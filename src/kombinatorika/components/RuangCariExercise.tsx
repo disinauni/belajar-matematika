@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaPangkasTebak } from './PeragaPangkasTebak.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import type { ButirEst } from './LedakanExercise.js'
 import { PeragaRuangCari } from './PeragaRuangCari.js'
 import { EstimasiOrdeExercise } from './EstimasiOrdeExercise.js'
@@ -21,10 +23,15 @@ export interface RuangCariExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#96). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function RuangCariExercise(props: RuangCariExerciseProps) {
-  const { id, title, description, butirEst, predDari, predKe, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' } = props
+  const { id, title, description, butirEst, predDari, predKe, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [estBenar, setEstBenar] = useState(0)
   const [predSelesai, setPredSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -46,8 +53,17 @@ export function RuangCariExercise(props: RuangCariExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Dua Strategi Berdampingan' : 'Demo: Two Strategies Side by Side'}</div>
-        <PeragaRuangCari lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaPangkasTebak label={peraga.label} pemicu={peraga.pemicu} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Dua Strategi Berdampingan' : 'Demo: Two Strategies Side by Side'}</div>
+            <PeragaRuangCari lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="est" className="mt-4 space-y-3">

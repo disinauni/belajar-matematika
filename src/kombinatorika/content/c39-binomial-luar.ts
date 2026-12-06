@@ -17,14 +17,24 @@ export const lessonC39 = {
   title: 'Koefisien Binomial di Luar Kombinatorika',
   judulLatihan: 'Latihan: Pascal di Tempat Lain',
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Ke Mana Saat h Mengecil?',
+    pemicu: 'Ambil x = 2. Hitung ((2 + h)³ − 2³) ÷ h untuk h = 1, lalu 0,1, 0,01, 0,001. Hasilnya makin dekat ke bilangan berapa?',
+    opsiTebakan: [0, 6, 8, 12],
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Kalau sebuah besaran berubah sedikit saja, seberapa besar perubahan pangkatnya?',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'Di C22, koefisien (a + b)ⁿ ternyata adalah C(n, k): banyak cara memilih k kurung yang menyumbang b. Sekarang ganti a dengan x dan b dengan h — sebuah besaran x dan perubahan kecil h. Ekspresi seperti (x + h)³ bisa dievaluasi dengan mensubstitusi bilangan untuk x dan h; penjabarannya tidak lagi butuh menghitung ulang koefisien: x³ + 3x²h + 3xh² + h³, baris 3 segitiga Pascal, dikelompokkan menurut pangkat h.',
-    'Pengelompokan itu penting karena satu pertanyaan muncul berulang di matematika lanjut: kalau x berubah sedikit, sebesar h, berapa besar perubahan x³? Selisihnya (x + h)³ − x³ = 3x²h + 3xh² + h³, dan rata-rata perubahannya per satuan h adalah selisih itu dibagi h. Pembagian itu sah hanya kalau h ≠ 0 — di h = 0 ekspresinya menjadi 0/0, tak bermakna.',
-    'Peraga di bawah mengecilkan h sepuluh kali setiap langkah. Perhatikan suku-sukunya: suku berpangkat h¹ mengecil sepuluh kali, h² seratus kali, h³ seribu kali. Itulah mengapa suku-suku berpangkat tinggi "terasa boleh dibuang". Tapi "terasa kecil" bukan alasan — untuk h berapa pun yang bukan nol, mereka masih ada. Lesson ini meminta alasannya.',
+    'Pengelompokan itu penting karena satu pertanyaan muncul berulang di matematika lanjut: kalau x berubah sedikit, sebesar h, berapa besar perubahan x³? Selisihnya (x + h)³ − x³ = 3x²h + 3xh² + h³, dan rata-rata perubahannya per satuan h adalah selisih itu dibagi h — bilangan yang barusan kamu amati. Pembagian itu sah hanya kalau h ≠ 0 — di h = 0 ekspresinya menjadi 0/0, tak bermakna.',
+    'Tadi h mengecil sepuluh kali setiap langkah. Perhatikan suku-sukunya: suku berpangkat h¹ mengecil sepuluh kali, h² seratus kali, h³ seribu kali. Itulah mengapa suku-suku berpangkat tinggi "terasa boleh dibuang". Tapi "terasa kecil" bukan alasan — untuk h berapa pun yang bukan nol, mereka masih ada. Lesson ini meminta alasannya.',
   ] as const,
 
   description:
-    'Kecilkan h dan lihat suku mana yang runtuh lebih cepat, jabarkan sebuah hasil bagi selisih dengan syarat h ≠ 0, hitung satu koefisien, lalu susun alasan mengapa sisa suku menghilang.',
+    'Tebak dulu ke mana hasil bagi selisih menuju, lalu kecilkan h dan lihat suku mana yang runtuh lebih cepat. Setelah itu jabarkan sebuah hasil bagi selisih dengan syarat h ≠ 0, hitung satu koefisien, lalu susun alasan mengapa sisa suku menghilang.',
 
   numPrompt: 'Pada penjabaran (x + h)⁷, berapa koefisien suku x⁴h³?',
   numTarget: 35,

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { PeragaKunciIdentitas } from './PeragaKunciIdentitas.js'
+import { PeragaUrutKePasangan } from './PeragaUrutKePasangan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { StrukIdentitasExercise } from './StrukIdentitasExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { RefleksiBebas } from './RefleksiBebas.js'
@@ -15,9 +17,14 @@ export interface KunciIdentitasExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#98). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function KunciIdentitasExercise({ id, title, description, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id' }: KunciIdentitasExerciseProps) {
+export function KunciIdentitasExercise({ id, title, description, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id', peraga, sesudahPeraga }: KunciIdentitasExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
   const [bebasSelesai, setBebasSelesai] = useState(false)
@@ -37,8 +44,14 @@ export function KunciIdentitasExercise({ id, title, description, pgPrompt, pgOps
         )}
       </div>
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Satu Keputusan, Dua Tempat' : 'Demo: One Decision, Two Places'}</div>
-        <PeragaKunciIdentitas lang={lang} />
+        {peraga && <PeragaUrutKePasangan label={peraga.label} pemicu={peraga.pemicu} onDicoba={() => setPeragaDicoba(true)} lang={lang} />}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-kunci-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Satu Keputusan, Dua Tempat' : 'Demo: One Decision, Two Places'}</div>
+            <PeragaKunciIdentitas lang={lang} />
+          </div>
+        )}
       </div>
       <div data-section="struk" className="mt-4">
         <div className={label}>{lang === 'id' ? 'Nyatakan Keputusanmu' : 'State Your Decision'}</div>

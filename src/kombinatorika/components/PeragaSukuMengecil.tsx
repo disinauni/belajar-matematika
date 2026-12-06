@@ -17,7 +17,18 @@ const fmtLang = (v: number, lang: 'id' | 'en') => {
   return `${Number(m).toLocaleString(lokal(lang))} × ${superskrip(`10^${Number(e)}`)}`
 }
 
-export function PeragaSukuMengecil({ lang = 'id' }: { lang?: 'id' | 'en' }) {
+export interface PeragaSukuMengecilProps {
+  readonly lang?: 'id' | 'en'
+  /** Semua penggeser terkunci (panggung C39 #100: sebelum menebak). */
+  readonly terkunci?: boolean
+  /** Perbandingan dengan n·xⁿ⁻¹ disembunyikan, supaya jawaban panggung tidak bocor. */
+  readonly sembunyikanBanding?: boolean
+  /** Hanya penggeser n dan x yang terkunci (panggung C39: pertanyaannya untuk n = 3, x = 2). */
+  readonly kunciNX?: boolean
+  readonly onUbahT?: (t: number) => void
+}
+
+export function PeragaSukuMengecil({ lang = 'id', terkunci = false, sembunyikanBanding = false, kunciNX = false, onUbahT }: PeragaSukuMengecilProps) {
   const [n, setN] = useState(3)
   const [x, setX] = useState(2)
   const [t, setT] = useState(0)
@@ -33,15 +44,15 @@ export function PeragaSukuMengecil({ lang = 'id' }: { lang?: 'id' | 'en' }) {
       <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
         <label className="flex items-center gap-1">
           n = <b>{n}</b>
-          <input type="range" min={2} max={5} value={n} data-slider-n-suku onChange={(e) => setN(Number(e.target.value))} />
+          <input type="range" min={2} max={5} value={n} data-slider-n-suku disabled={terkunci || kunciNX} onChange={(e) => setN(Number(e.target.value))} />
         </label>
         <label className="flex items-center gap-1">
           x = <b>{x}</b>
-          <input type="range" min={1} max={3} step={0.5} value={x} onChange={(e) => setX(Number(e.target.value))} />
+          <input type="range" min={1} max={3} step={0.5} value={x} data-slider-x disabled={terkunci || kunciNX} onChange={(e) => setX(Number(e.target.value))} />
         </label>
         <label className="flex items-center gap-1">
           h = <b data-h={h}>{fmt(h)}</b>
-          <input type="range" min={0} max={3} step={1} value={t} data-slider-h onChange={(e) => setT(Number(e.target.value))} />
+          <input type="range" min={0} max={3} step={1} value={t} data-slider-h disabled={terkunci} onChange={(e) => { setT(Number(e.target.value)); onUbahT?.(Number(e.target.value)) }} />
           <span className="text-slate-400">{lang === 'id' ? '(tiap langkah: h ÷ 10)' : '(each step: h ÷ 10)'}</span>
         </label>
       </div>
@@ -62,7 +73,7 @@ export function PeragaSukuMengecil({ lang = 'id' }: { lang?: 'id' | 'en' }) {
       <p className="mt-1 text-[11px] text-slate-500">{lang === 'id' ? 'Panjang batang berskala logaritmik: batang yang memendek dengan jarak yang sama berarti dibagi dengan bilangan yang sama. Kecilkan h dan lihat: batang h¹ memendek satu jarak, h² dua jarak, h³ tiga jarak.' : 'The bar lengths are on a logarithmic scale: bars that shrink by the same distance have been divided by the same number. Make h smaller and watch: the h¹ bar shrinks by one step, h² by two steps, h³ by three.'}</p>
       <p className="mt-2 text-sm text-slate-800 dark:text-slate-100" data-hasil-bagi={hasilBagi}>
         <KatexExpr expr={`\\frac{(x+h)^{${n}} - x^{${n}}}{h} = ${lang === 'id' ? hasilBagi.toLocaleString('id-ID', { maximumFractionDigits: 4 }).replace(',', '{,}') : hasilBagi.toLocaleString('en-US', { maximumFractionDigits: 4, useGrouping: false })}`} />
-        <span className="ml-2 text-xs text-slate-500">
+        <span hidden={sembunyikanBanding} className="ml-2 text-xs text-slate-500">
           {lang === 'id' ? `bandingkan ${n}·x${superskrip(`^${n - 1}`)} = ${fmt(turunan)}; selisihnya ${fmt(hasilBagi - turunan)} — dan itu bukan nol untuk h berapa pun yang bukan nol.` : `compare ${n}·x${superskrip(`^${n - 1}`)} = ${fmt(turunan)}; the difference is ${fmt(hasilBagi - turunan)}, and it is not zero for any h that is not zero.`}
         </span>
       </p>

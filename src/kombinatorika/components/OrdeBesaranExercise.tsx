@@ -2,6 +2,8 @@ import { useState } from 'react'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import type { ButirEst } from './LedakanExercise.js'
 import { GarisLogBerpenanda } from './GarisLogBerpenanda.js'
+import { PeragaLetakkanCacah } from './PeragaLetakkanCacah.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { EstimasiOrdeExercise } from './EstimasiOrdeExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
@@ -24,10 +26,15 @@ export interface OrdeBesaranExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#100). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function OrdeBesaranExercise(props: OrdeBesaranExerciseProps) {
-  const { id, title, description, butirEst, pgPrompt, pgOpsi, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' } = props
+  const { id, title, description, butirEst, pgPrompt, pgOpsi, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [estBenar, setEstBenar] = useState(0)
   const [pgBenar, setPgBenar] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -47,8 +54,17 @@ export function OrdeBesaranExercise(props: OrdeBesaranExerciseProps) {
         )}
       </div>
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Garis Bilangan Berpenanda' : 'Demo: A Marked Number Line'}</div>
-        <GarisLogBerpenanda lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaLetakkanCacah label={peraga.label} pemicu={peraga.pemicu} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Garis Bilangan Berpenanda' : 'Demo: A Marked Number Line'}</div>
+            <GarisLogBerpenanda lang={lang} />
+          </>
+        )}
       </div>
       <div data-section="est" className="mt-4 space-y-3">
         <div className={label}>{lang === 'id' ? 'Berapa Angka Nolnya?' : 'How Many Zeros?'}</div>

@@ -4,6 +4,8 @@ import { SusunPembagiExercise } from './SusunPembagiExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { UbahKataExercise } from './UbahKataExercise.js'
 import type { ChipPembagi } from '../lib/objek-identik.js'
+import { PeragaKataLajur } from './PeragaKataLajur.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C16. Gerbang STRUK -> NUM -> MANIP (presedan node ⚠
@@ -22,6 +24,13 @@ export interface PermutasiIdentikExerciseProps {
   readonly manipTarget: number
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /**
+   * Panggung peraga (#86): kartu salinan huruf meluncur ke lajur kata yang
+   * terbaca sama setelah pelajar menebak. Tanpa prop ini peraga lama tetap.
+   */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly kataAwal: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function PermutasiIdentikExercise({
@@ -37,7 +46,10 @@ export function PermutasiIdentikExercise({
   manipTarget,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: PermutasiIdentikExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [manipBenar, setManipBenar] = useState(false)
@@ -66,8 +78,25 @@ export function PermutasiIdentikExercise({
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Huruf Kembar' : 'Demo: Repeated Letters'}</div>
-        <PeragaKataIdentik pilihanKata={pilihanKata} lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaKataLajur
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              pilihanKata={pilihanKata}
+              kataAwal={peraga.kataAwal}
+              opsiTebakan={peraga.opsiTebakan}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Huruf Kembar' : 'Demo: Repeated Letters'}</div>
+            <PeragaKataIdentik pilihanKata={pilihanKata} lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

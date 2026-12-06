@@ -5,6 +5,7 @@ import { IdentitasDaftar } from './IdentitasDaftar.js'
 import { CocokIdentitasExercise } from './CocokIdentitasExercise.js'
 import { CabutNamaExercise } from './CabutNamaExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C09 -- "objek dapat dibedakan vs tidak dapat
@@ -28,6 +29,8 @@ export interface IdentitasExerciseProps {
   readonly pg2Opsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function IdentitasExercise({
@@ -41,7 +44,9 @@ export function IdentitasExercise({
   pg2Opsi,
   explanation,
   lang = 'id',
+  sesudahPeraga,
 }: IdentitasExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [cocokSelesai, setCocokSelesai] = useState(false)
   const [manipBenar, setManipBenar] = useState(false)
   const [pg1Benar, setPg1Benar] = useState(false)
@@ -69,10 +74,8 @@ export function IdentitasExercise({
       </div>
 
       <div data-section="peraga">
-        <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {lang === 'id' ? 'Peraga: Saklar Identitas' : 'Demo: Identity Switch'}
-        </div>
-        <IdentitasDaftar lang={lang} />
+        <IdentitasDaftar onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+        {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
       </div>
 
       <div data-section="cocok" className="mt-4">

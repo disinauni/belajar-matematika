@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaPanjatTangga } from './PeragaPanjatTangga.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import type { IdPotonganTangga } from '../lib/tangga.js'
 import { periksaArgumenTangga } from '../lib/tangga.js'
 import { PeragaTangga } from './PeragaTangga.js'
@@ -29,10 +31,15 @@ export interface TanggaExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#96). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function TanggaExercise(props: TanggaExerciseProps) {
-  const { id, title, description, predPrompt, umpanBalikPred, potongan, symPrompt, periksaSym, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' } = props
+  const { id, title, description, predPrompt, umpanBalikPred, potongan, symPrompt, periksaSym, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [predBenar, setPredBenar] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [symBenar, setSymBenar] = useState(false)
@@ -55,8 +62,16 @@ export function TanggaExercise(props: TanggaExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Tangga, Daftar, Tabel' : 'Demo: Stairs, List, Table'}</div>
-        <PeragaTangga batas={predBenar ? 10 : 5} lang={lang} />
+        {peraga && (
+          <PeragaPanjatTangga label={peraga.label} pemicu={peraga.pemicu} n={4} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+        )}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-tabel-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Tangga, Daftar, Tabel' : 'Demo: Stairs, List, Table'}</div>
+            <PeragaTangga batas={predBenar ? 10 : 5} lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="pred" className="mt-4">

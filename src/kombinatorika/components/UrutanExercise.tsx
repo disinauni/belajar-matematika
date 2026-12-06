@@ -5,6 +5,8 @@ import { DaftarBerkelompok } from './DaftarBerkelompok.js'
 import { CocokUrutanExercise } from './CocokUrutanExercise.js'
 import { KelompokkanExercise } from './KelompokkanExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
+import { PeragaKelompokSusunan } from './PeragaKelompokSusunan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C10 -- "urutan penting vs urutan tidak penting". Nol
@@ -29,7 +31,17 @@ export interface UrutanExerciseProps {
   readonly pg2Opsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /**
+   * Panggung peraga (#86): kartu kelereng meluncur ke lajur himpunannya
+   * setelah pelajar menebak. Tanpa prop ini daftar berkelompok lama tetap.
+   */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
+
+const WARNA_KELERENG = ['bg-red-500 text-white', 'bg-blue-500 text-white', 'bg-green-500 text-white']
+const NAMA_KELERENG = { id: ['Merah', 'Biru', 'Hijau'], en: ['Red', 'Blue', 'Green'] } as const
 
 export function UrutanExercise({
   id,
@@ -42,7 +54,10 @@ export function UrutanExercise({
   pg2Opsi,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: UrutanExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [cocokSelesai, setCocokSelesai] = useState(false)
   const [manipBenar, setManipBenar] = useState(false)
   const [pg1Benar, setPg1Benar] = useState(false)
@@ -70,10 +85,29 @@ export function UrutanExercise({
       </div>
 
       <div data-section="peraga">
-        <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {lang === 'id' ? 'Peraga: Daftar Berkelompok' : 'Demo: Grouped List'}
-        </div>
-        <DaftarBerkelompok lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaKelompokSusunan
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={NAMA_KELERENG[lang]}
+              r={2}
+              warna={WARNA_KELERENG}
+              opsiTebakan={peraga.opsiTebakan}
+              kolomLepas={3}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {lang === 'id' ? 'Peraga: Daftar Berkelompok' : 'Demo: Grouped List'}
+            </div>
+            <DaftarBerkelompok lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="cocok" className="mt-4">

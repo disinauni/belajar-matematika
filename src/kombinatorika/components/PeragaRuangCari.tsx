@@ -9,7 +9,14 @@ import { KEGIATAN, KEGIATAN_EN, aturan, pangkas, periksaSemua } from '../lib/rua
  * jawaban.
  */
 
-export function PeragaRuangCari({ lang = 'id' }: { lang?: 'id' | 'en' }) {
+export interface PeragaRuangCariProps {
+  readonly lang?: 'id' | 'en'
+  /** Penggeser n terkunci (panggung C32 #96: sebelum menebak). */
+  readonly terkunci?: boolean
+  readonly onUbahN?: (n: number) => void
+}
+
+export function PeragaRuangCari({ lang = 'id', terkunci = false, onUbahN }: PeragaRuangCariProps) {
   const fmt = (x: number) => x.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')
   const keg = lang === 'id' ? KEGIATAN : KEGIATAN_EN
   const [n, setN] = useState(6)
@@ -25,9 +32,11 @@ export function PeragaRuangCari({ lang = 'id' }: { lang?: 'id' | 'en' }) {
       <div className="mt-1 text-xs text-slate-600 dark:text-slate-300">
         {lang === 'id' ? 'diperiksa' : 'checked'}: <b className="font-mono">{fmt(h.diperiksa)}</b>
       </div>
-      <div className="text-xs text-slate-600 dark:text-slate-300">
-        {lang === 'id' ? 'jadwal sah ditemukan' : 'valid schedules found'}: <b className="font-mono">{fmt(h.sah)}</b>
-      </div>
+      {!terkunci && (
+        <div className="text-xs text-slate-600 dark:text-slate-300">
+          {lang === 'id' ? 'jadwal sah ditemukan' : 'valid schedules found'}: <b className="font-mono">{fmt(h.sah)}</b>
+        </div>
+      )}
       <p className="mt-1 text-[11px] text-slate-500">{catatan}</p>
     </div>
   )
@@ -36,7 +45,7 @@ export function PeragaRuangCari({ lang = 'id' }: { lang?: 'id' | 'en' }) {
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
         <label className="flex items-center gap-1">
           {lang === 'id' ? 'banyak kegiatan' : 'number of tasks'} n = <b data-n-cari={n}>{n}</b>
-          <input type="range" min={4} max={9} value={n} data-slider-cari onChange={(e) => setN(Number(e.target.value))} />
+          <input type="range" min={4} max={9} value={n} data-slider-cari disabled={terkunci} onChange={(e) => { setN(Number(e.target.value)); onUbahN?.(Number(e.target.value)) }} />
         </label>
       </div>
       <p className="mb-2 text-xs text-slate-600 dark:text-slate-300">
@@ -61,7 +70,8 @@ export function PeragaRuangCari({ lang = 'id' }: { lang?: 'id' | 'en' }) {
           lang === 'id' ? `Susun dari depan; begitu ${keg[1]} dicoba sebelum ${keg[0]}, seluruh cabang itu ditinggalkan tanpa dibangkitkan.` : `Build from the front; as soon as ${keg[1]} is tried before ${keg[0]}, that whole branch is abandoned without being generated.`,
         )}
       </div>
-      <p className="mt-2 text-xs text-slate-700 dark:text-slate-200" data-hemat={semua.diperiksa - pang.diperiksa}>
+      {/* Kesimpulan disembunyikan sebelum menebak (panggung C32 #96), supaya jawabannya tidak bocor. */}
+      <p hidden={terkunci} className="mt-2 text-xs text-slate-700 dark:text-slate-200" data-hemat={semua.diperiksa - pang.diperiksa}>
         {lang === 'id'
           ? semua.sah === pang.sah
             ? `Jadwal sah yang ditemukan sama: ${fmt(semua.sah)}. Memangkas tidak membuang jawaban — ia membuang cabang yang PASTI tak berisi jawaban.${pang.diperiksa < semua.diperiksa ? ` Pemeriksaan yang dihemat: ${fmt(semua.diperiksa - pang.diperiksa)}.` : ' Untuk n sekecil ini, memangkas belum menghemat apa-apa.'}`

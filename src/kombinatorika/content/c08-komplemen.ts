@@ -23,16 +23,25 @@ export const lessonC08 = {
   kriteriaUtama: { sisiDadu: 6, banyakLemparan: 4, banyakSisiDicari: 1 } as const satisfies KriteriaDadu,
   banyakLemparanMaks: 10,
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Semua Hasil Lemparan',
+    pemicu: 'Sebuah dadu dilempar 4 kali. Mana yang lebih banyak: hasil yang memuat paling sedikit satu angka 6, atau hasil yang tidak memuat angka 6 sama sekali?',
+  },
+
+  /** Pengait di atas latihan (#84): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Sebuah dadu dilempar empat kali. Kamu menang kalau angka 6 muncul paling sedikit sekali.',
+
+  /** Prosa "yang barusan terjadi" (#84), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Persegi hijau tadi adalah semua hasil tanpa angka 6, dan bentuknya rapi karena setiap lemparan punya 5 pilihan: 5 × 5 × 5 × 5 = 625, cukup satu perkalian. Bentuk L di tepinya adalah hasil yang memuat paling sedikit satu 6. Menghitung L itu langsung berarti menjumlahkan empat kasus: tepat 1 dadu 6, tepat 2, tepat 3, tepat 4. Jauh lebih gampang mengambil semuanya lalu mengurangi perseginya: 1.296 − 625 = 671.',
+    'Perhatikan alasannya: kebalikan (komplemen) dipakai BUKAN karena bagiannya kebetulan lebih kecil, melainkan karena ia LEBIH GAMPANG DIHITUNG. "Tidak pernah muncul 6" adalah satu syarat yang menjadi satu perkalian bersih; "muncul paling sedikit sekali" adalah banyak kasus.',
     'Ingkaran (negasi) dari "paling sedikit satu dadu menunjukkan angka 6" itu BUKAN "ada dadu yang tidak menunjukkan angka 6". Ingkarannya adalah "TIDAK ADA dadu yang menunjukkan angka 6" — tidak satupun, sama sekali. Ini kesalahan logika, bukan kesalahan berhitung, dan gampang lolos karena keduanya terdengar mirip.',
-    'Kenapa repot-repot menghitung lewat kebalikan (komplemen)? BUKAN karena hasilnya kebetulan lebih kecil — tapi karena kebalikannya LEBIH GAMPANG DIHITUNG. Menghitung langsung "paling sedikit satu 6 dari 4 lemparan" berarti menjumlahkan kasus "tepat 1 dadu 6", "tepat 2", "tepat 3", "tepat 4" — empat kasus terpisah. Menghitung kebalikannya, "tidak ada 6 sama sekali", cuma satu perhitungan bersih: setiap lemparan punya 5 pilihan (bukan 6), dikalikan sebanyak lemparan.',
     '"Sisanya" cuma bermakna kalau kamu sudah menyatakan sisa dari APA. Semesta (seluruh kemungkinan hasil) harus dihitung dan ditulis dulu — baru "tidak memenuhi" dan "memenuhi" masing-masing punya arti sebagai bagian darinya. Perhatikan batang di bawah: semesta selalu ditampilkan duluan, sebelum pembagian dua bagiannya.',
-    'Yang dikurangkan juga harus jelas: SELALU semesta dikurangi bagian yang tidak memenuhi — dua angka yang sama-sama diberi label, bukan angka yang "kelihatannya benar" atau setengah diingat.',
     'Terakhir, ini mirip satu trik lain yang mungkin sudah kamu temui: membuktikan sesuatu dengan menunjukkan kebalikannya MUSTAHIL (kontradiksi). Di sini BUKAN itu — kebalikannya tidak perlu mustahil, ia cuma perlu LEBIH GAMPANG DICACAH. Tidak ada yang dibantah di sini, cuma dikurangkan.',
   ] as const,
 
   description:
-    'Prediksi dulu bagian mana yang lebih kecil, SEBELUM sistem menghitungnya. Kalau benar, batang komplemennya akan terungkap — coba ubah banyak lemparan dan lihat pembagiannya berubah hidup. Lalu prediksi angka untuk skenario baru, dan selesaikan satu soal logika.',
+    'Tebak dulu mana yang lebih banyak, lalu warnai hasil tanpa angka 6 di persegi seluruh hasil. Sesudahnya batang komplemen terbuka: ubah banyak lemparan dan lihat pembagiannya berubah. Lalu prediksi angka untuk skenario baru, dan selesaikan satu soal logika.',
 
   predPrompt:
     'Sebuah dadu dilempar 4 kali. Menurutmu, bagian mana yang LEBIH KECIL: hasil yang "paling sedikit satu lemparan menunjukkan angka 6", atau hasil yang "tidak ada satupun lemparan menunjukkan angka 6"?',

@@ -16,14 +16,24 @@ export const lessonC40 = {
   title: 'C(n, 2): Satu Bilangan, Empat Jalan',
   judulLatihan: 'Latihan: Benda yang Sama',
 
-  pembuka: [
-    'Kalau 10 orang saling berjabat tangan sekali, ada berapa jabat tangan? Kalau 10 titik dihubungkan semuanya, ada berapa ruas? Berapa bilangan ketiga di baris 10 segitiga Pascal? Berapa koefisien x² pada (1 + x)¹⁰? Empat soal, dari empat bab yang berbeda — dan keempatnya 45. Lesson terakhir ini menanyakan mengapa.',
+  peraga: {
+    label: 'Peraga: Buka Panel Satu per Satu',
+    pemicu: 'Ada 5 titik, dan setiap dua titik dihubungkan sebuah ruas. Ada berapa ruas?',
+    opsiTebakan: [5, 10, 20, 25],
+  },
+
+  /** Pengait di atas latihan (#100): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Lesson terakhir ini dimulai dari empat soal yang datang dari empat bab yang berbeda.',
+
+  /** Prosa "yang barusan terjadi" (#100), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Kalau 10 orang saling berjabat tangan sekali, ada berapa jabat tangan? Kalau 10 titik dihubungkan semuanya, ada berapa ruas? Berapa bilangan ketiga di baris 10 segitiga Pascal? Berapa koefisien x² pada (1 + x)¹⁰? Empat soal, dari empat bab yang berbeda — dan keempatnya 45, persis seperti keempat panel tadi yang semuanya sama. Lesson terakhir ini menanyakan mengapa.',
     'Jawabannya: keempatnya menghitung benda yang sama. Satu jabat tangan adalah satu pasangan orang; satu ruas adalah satu pasangan titik (C14). Entri C(n, 2) di segitiga Pascal adalah cacah himpunan bagian berukuran 2 (C20, C38). Koefisien x² di (1 + x)ⁿ adalah cacah cara memilih 2 kurung yang menyumbang x (C22). Setiap kali, yang dipilih adalah 2 dari n, tanpa urutan. n(n − 1)/2 dan C(n, 2) bukan dua rumus; yang pertama adalah cara menghitung yang kedua (C15, C18).',
     'Geometri sudah menemukan bilangan ini sendiri. Rumus banyak diagonal segi-n, n(n − 3)/2, biasa dihafal sebagai fakta geometri: dari setiap titik ada n − 3 diagonal (bukan ke dirinya sendiri, bukan ke dua tetangganya), dan setiap diagonal terhitung dua kali. Tapi diagonal hanyalah ruas penghubung yang bukan sisi: C(n, 2) − n. Dua jalan yang tiba di bilangan yang sama tanpa saling tahu — itu bukan kebetulan, itu tanda bahwa keduanya sedang mencacah benda yang sama.',
   ] as const,
 
   description:
-    'Geser satu penggeser dan lihat empat tampilan berubah bersama, cocokkan situasi dengan bentuknya, uji apakah keempatnya selalu sama, cari n yang memberi 45, lalu hitung diagonal segi-n yang terlalu besar untuk digambar.',
+    'Tebak dulu banyak ruas, lalu buka panel lain satu per satu dan geser n untuk melihat keempatnya berubah bersama. Setelah itu cocokkan situasi dengan bentuknya, uji apakah keempatnya selalu sama, cari n yang memberi 45, lalu hitung diagonal segi-n yang terlalu besar untuk digambar.',
 
   tripel: [
     { id: '15', notasiA: 'jabat tangan di antara 6 orang', notasiB: 'koefisien x² pada (1 + x)⁶', verbal: '15' },

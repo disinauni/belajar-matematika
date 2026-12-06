@@ -18,14 +18,24 @@ export const lessonC29 = {
   title: 'Rekursi: Mencacah Tangga dari Langkah Terakhirnya',
   judulLatihan: 'Latihan: Dari Langkah Terakhir',
 
-  pembuka: [
-    'Sebuah tangga punya n anak tangga. Kamu boleh naik satu atau dua anak tangga sekali melangkah. Ada berapa cara sampai ke atas? Untuk n kecil kamu bisa mendaftar: n = 1 satu cara, n = 2 dua cara (1+1, 2), n = 3 tiga cara. Tapi mendaftar tidak bertahan lama — dan C12 sudah menunjukkan cara lain: definisikan jawaban untuk n lewat jawaban untuk yang lebih kecil.',
-    'Tabel di peraga berbunyi 1, 2, 3, 5, 8. Banyak orang langsung melihat polanya: "tiap suku jumlah dua sebelumnya." Pola itu kebetulan benar — tapi melihatnya BELUM membuktikannya. Barisan yang dimulai 1, 2, 3 bisa saja berlanjut 4, 5, 6. Lima baris tabel cocok dengan banyak aturan; hanya alasan yang memilih satu.',
-    'Alasannya datang dari langkah TERAKHIR. Setiap jalur ke anak tangga n berakhir dengan langkah 1 atau langkah 2 — tidak keduanya, dan tidak ada pilihan lain (C04: dua kasus yang lepas dan menutupi). Jalur yang berakhir dengan langkah 1 adalah jalur ke n − 1 ditambah satu langkah; yang berakhir dengan langkah 2 adalah jalur ke n − 2 ditambah satu langkah. Klik sebuah baris tabel: dua baris di atasnya tersorot, dan daftar jalurnya terbelah dua warna persis sebesar itu.',
+  peraga: {
+    label: 'Peraga: Naiki Sendiri',
+    pemicu: 'Tangga ini punya 4 anak tangga. Sekali melangkah kamu boleh naik 1 atau 2 anak tangga. Ada berapa cara sampai ke atas?',
+    opsiTebakan: [4, 5, 6, 8],
+  },
+
+  /** Pengait di atas latihan (#96): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Sebuah tangga bisa dinaiki satu atau dua anak tangga sekali melangkah.',
+
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Untuk n kecil, jalurnya bisa didaftar seperti barusan: n = 1 satu cara, n = 2 dua cara (1+1, 2), n = 3 tiga cara, n = 4 lima cara. Tapi mendaftar tidak bertahan lama — dan C12 sudah menunjukkan cara lain: definisikan jawaban untuk n lewat jawaban untuk yang lebih kecil.',
+    'Tabel di peraga di bawah berbunyi 1, 2, 3, 5, 8. Banyak orang langsung melihat polanya: "tiap suku jumlah dua sebelumnya." Pola itu kebetulan benar — tapi melihatnya BELUM membuktikannya. Barisan yang dimulai 1, 2, 3 bisa saja berlanjut 4, 5, 6. Lima baris tabel cocok dengan banyak aturan; hanya alasan yang memilih satu.',
+    'Alasannya datang dari langkah TERAKHIR, dan koleksimu tadi sudah terbelah menurutnya. Setiap jalur ke anak tangga n berakhir dengan langkah 1 atau langkah 2 — tidak keduanya, dan tidak ada pilihan lain (C04: dua kasus yang lepas dan menutupi). Jalur yang berakhir dengan langkah 1 adalah jalur ke n − 1 ditambah satu langkah; yang berakhir dengan langkah 2 adalah jalur ke n − 2 ditambah satu langkah. Klik sebuah baris tabel: dua baris di atasnya tersorot, dan daftar jalurnya terbelah dua warna persis sebesar itu.',
   ] as const,
 
   description:
-    'Naiki tangga dan lihat daftar jalurnya terbelah menurut langkah terakhir, tebak baris berikutnya sebelum tabelnya lanjut, turunkan hubungan rekursifnya, tulis, lalu hitung.',
+    'Tebak dulu di peraga dan kumpulkan sendiri semua jalur ke puncak. Lalu lihat daftar jalurnya terbelah menurut langkah terakhir, tebak baris berikutnya sebelum tabelnya lanjut, turunkan hubungan rekursifnya, tulis, lalu hitung.',
 
   predPrompt: 'Tabel berhenti di n = 5 (8 cara). Sebelum dilanjutkan: ada berapa cara menaiki 6 anak tangga?',
   umpanBalikPred: (x: number): string | null =>

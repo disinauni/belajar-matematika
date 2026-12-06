@@ -11,14 +11,23 @@ export const lessonC28En = {
   title: 'Choosing a Strategy: Three Roads to the Same Number',
   judulLatihan: 'Exercise: Which Path Is Cheapest?',
 
-  pembuka: [
-    'How many 4-digit codes (0000 to 9999) contain at least one 7? You already have three tools for this, and each comes from a different chapter. Case by case (C04/C05): split by how many 7s there are — exactly one, two, three, four. Complement (C08): all codes minus the codes with no 7. Inclusion–exclusion (C23): the union of "first digit is 7", "second digit is 7", and so on.',
-    'All three are correct. The question is not "which formula is right for this problem" but "which path is cheapest". And the answer is decided by the STRUCTURE of the problem, not by the chapter it appears in — nor by which tool you learned most recently. Run all three paths on the board and count their steps.',
+  peraga: {
+    label: 'Demo: One Problem, Three Paths',
+    pemicu: 'How many 4-digit codes (0000 to 9999) contain at least one 7? All three paths below are correct. Which one takes the fewest steps?',
+  },
+
+  /** Pengait di atas latihan (#94): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'One problem can be solved along several paths that are all correct.',
+
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'You have three tools for this problem, and each comes from a different chapter. Case by case (C04/C05): split by how many 7s there are — exactly one, two, three, four. Complement (C08): all codes minus the codes with no 7. Inclusion–exclusion (C23): the union of "first digit is 7", "second digit is 7", and so on.',
+    'All three are correct. The question is not "which formula is right for this problem" but "which path is cheapest". And the answer is decided by the STRUCTURE of the problem, not by the chapter it appears in — nor by which tool you learned most recently.',
     'The board gives you one more thing: the three paths MUST meet at the same number. That is C17 — counting the same set in two ways must give the same result. In this branch there is no answer key at the back of the book; working a problem along two paths and comparing them is the only way to check yourself.',
   ] as const,
 
   description:
-    'Run three paths for one problem and compare their steps, build one path without mixing them, choose the cheapest path for a new problem, then guess and test when complement is actually more expensive.',
+    'Guess the cheapest path first, then run all three and compare their steps. After that, build one path without mixing them, choose the cheapest path for a new problem, then guess and test when complement is actually more expensive.',
 
   papan: [
     { id: 'per-kasus', judul: 'Case by case', langkah: langkahJalur('per-kasus', 1, 4, 'en') },

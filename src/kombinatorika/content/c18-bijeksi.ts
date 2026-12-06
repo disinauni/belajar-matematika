@@ -26,14 +26,23 @@ export const lessonC18 = {
   title: 'Argumen Bijektif: Memasangkan, Bukan Menghitung',
   judulLatihan: 'Latihan: Pasangkan, Jangan Hitung',
 
-  pembuka: [
-    'Di C17 kita membuktikan dua cacah sama karena keduanya mencacah himpunan yang sama. Sekarang situasinya lain: dua himpunan yang BERBEDA — misalnya panitia 1 orang dari Ana, Budi, Cinta, Dedi, dan kelompok 3 orang dari mereka. Bagaimana membuktikan keduanya sama banyak tanpa menghitung satu pun? Jawabannya: pasangkan.',
-    'Sebuah pemasangan membuktikan "sama banyak" kalau memenuhi dua syarat. SATU-SATU: tidak ada dua objek kiri yang menabrak di objek kanan yang sama. PADA: tidak ada objek kanan yang tersisa tanpa pasangan. Kalau hanya satu-satu, kamu baru tahu kiri tidak lebih banyak dari kanan; kalau hanya pada, kamu baru tahu sebaliknya. Dua-duanya sekaligus — barulah sama banyak. (Kamu sudah melakukannya di C15 tanpa namanya: memasangkan himpunan dengan komplemennya.)',
+  peraga: {
+    label: 'Peraga: Penonton dan Kursi',
+    pemicu: 'Di sebuah ruangan, penonton dan kursi tersebar tak beraturan. Tanpa menghitung: mana yang lebih banyak?',
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Dua kumpulan benda bisa dibandingkan tanpa menghitung satu pun.',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan terjadi adalah pemasangan: tidak ada yang dihitung, setiap penonton hanya dipasangkan dengan satu kursi. Di C17 kita membuktikan dua cacah sama karena keduanya mencacah himpunan yang sama. Sekarang situasinya lain: dua himpunan yang BERBEDA — misalnya panitia 1 orang dari Ana, Budi, Cinta, Dedi, dan kelompok 3 orang dari mereka. Cara membuktikan keduanya sama banyak sama seperti di ruangan tadi: pasangkan.',
+    'Sebuah pemasangan membuktikan "sama banyak" kalau memenuhi dua syarat, dan keduanya tadi terlihat di ruangan. SATU-SATU: tidak ada dua objek kiri yang menabrak di objek kanan yang sama (tidak ada dua penonton di satu kursi). PADA: tidak ada objek kanan yang tersisa tanpa pasangan (tidak ada kursi kosong). Kalau hanya satu-satu, kamu baru tahu kiri tidak lebih banyak dari kanan; kalau hanya pada, kamu baru tahu sebaliknya. Dua-duanya sekaligus — barulah sama banyak. (Kamu sudah melakukannya di C15 tanpa namanya: memasangkan himpunan dengan komplemennya.)',
     'Yang kamu serahkan di lesson ini bukan sebuah bilangan, tapi sebuah ATURAN pemasangan. Dan aturan itu tidak harus "alami". Pemasangan yang kelihatan aneh tetap sah selama satu-satu dan pada; sebaliknya pemasangan yang kelihatan rapi bisa saja menabrak di kasus yang tidak kamu coba. Karena itu aturannya diserahkan ke mesin, yang menjalankannya di semua kasus kecil sekaligus.',
   ] as const,
 
   description:
-    'Tarik garis sampai setiap panitia punya tepat satu pasangan. Lalu pilih aturan yang bisa dijalankan mesin untuk semua n, susun pernyataan buktinya, dan jelaskan kenapa aturan itu berlaku untuk n berapa pun.',
+    'Tebak dulu di peraga dan suruh penontonnya duduk. Lalu tarik garis sampai setiap panitia punya tepat satu pasangan, pilih aturan yang bisa dijalankan mesin untuk semua n, susun pernyataan buktinya, dan jelaskan kenapa aturan itu berlaku untuk n berapa pun.',
 
   nama: NAMA,
   k: 1,

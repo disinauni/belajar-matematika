@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaGambarJalur } from './PeragaGambarJalur.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import type { TripelSimetri } from '../lib/simetri.js'
 import { PeragaGrid } from './PeragaGrid.js'
 import { GambarKataExercise } from './GambarKataExercise.js'
@@ -24,10 +26,15 @@ export interface GridExerciseProps {
   readonly umpanBalikNum: (x: number) => string | null
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#96). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#96), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function GridExercise(props: GridExerciseProps) {
-  const { id, title, description, m, n, kataManip, tripel, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id' } = props
+  const { id, title, description, m, n, kataManip, tripel, numPrompt, numTarget, umpanBalikNum, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [manipBenar, setManipBenar] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [cocokSelesai, setCocokSelesai] = useState(false)
@@ -50,8 +57,16 @@ export function GridExercise(props: GridExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Jalur dan Katanya' : 'Demo: The Path and Its Word'}</div>
-        <PeragaGrid m={m} n={n} lang={lang} />
+        {peraga && (
+          <PeragaGambarJalur label={peraga.label} pemicu={peraga.pemicu} m={m} n={n} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+        )}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-grid-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Jalur dan Katanya' : 'Demo: The Path and Its Word'}</div>
+            <PeragaGrid m={m} n={n} lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="manip" className="mt-4">

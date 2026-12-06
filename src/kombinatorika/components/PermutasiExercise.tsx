@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaDudukBerurutan } from './PeragaDudukBerurutan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { PenempatanBerurutan } from './PenempatanBerurutan.js'
 import { TurunkanFaktorialExercise } from './TurunkanFaktorialExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
@@ -25,6 +27,10 @@ export interface PermutasiExerciseProps {
   readonly dragN: number
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#88). Tanpa prop ini peraga lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function PermutasiExercise({
@@ -38,7 +44,10 @@ export function PermutasiExercise({
   dragN,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: PermutasiExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [dragBenar, setDragBenar] = useState(false)
@@ -65,10 +74,27 @@ export function PermutasiExercise({
       </div>
 
       <div data-section="peraga">
-        <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {lang === 'id' ? 'Peraga: Penempatan Berurutan' : 'Demo: Sequential Placement'}
-        </div>
-        <PenempatanBerurutan lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaDudukBerurutan
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={['Ana', 'Budi', 'Cinta', 'Dedi']}
+              r={4}
+              opsiTebakan={peraga.opsiTebakan}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {lang === 'id' ? 'Peraga: Penempatan Berurutan' : 'Demo: Sequential Placement'}
+            </div>
+            <PenempatanBerurutan lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

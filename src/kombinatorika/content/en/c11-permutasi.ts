@@ -6,15 +6,25 @@ export const lessonC11En = {
   title: 'Permutations of n Different Objects = n!',
   judulLatihan: 'Exercise: Derive It Yourself, Predict, Exhaustive Test',
 
-  pembuka: [
-    'n! is not a separate formula to memorise. It is the DIRECT result of the multiplication rule you already know, applied to options that SHRINK each time a seat is filled: the first seat has n options, the second seat has n−1 (one is already used), and so on until the last seat has only 1 option left. Multiply them all, and that is n!.',
+  peraga: {
+    label: 'Demo: Four Seats',
+    pemicu: 'Ana, Budi, Cinta and Dedi are going to sit in a row of 4 seats. How many ways can they sit?',
+    opsiTebakan: [4, 8, 12, 16, 24],
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Four friends and four seats in a row. Who sits on the far left, and who sits next to them?',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What you just saw is the multiplication rule you already know, applied to options that SHRINK each time a seat is filled: the first seat has 4 options, the second seat has 3 left (one person is already seated), then 2, then 1. Every new seat splits every dot into as many people as are still standing. Multiply them all, and that is 4! = 24. So n! is not a separate formula to memorise.',
     'Watch out for one simple trap: n! is NOT "n times n". Those are two very different things. n times n is just two equal factors, while n! is n factors that GO DOWN one at a time to 1 (n × (n−1) × (n−2) × ... × 1).',
-    'Before seeing the answer, make a guess first: if 7 different objects are arranged in a row, how many arrangements do you think there are? Tens? Hundreds? Thousands? Keep your guess in mind; the prediction exercise below will test it.',
-    'The factorial is not "a new operation that needs its own reason", like the addition or multiplication you once learned separately. It is a RESULT OF COUNTING: something you can build yourself step by step, exactly as the model below shows. The previous lesson settled WHEN order matters. Now: if order ALWAYS matters and ALL the objects are used, how many ways are there to arrange them?',
+    'Factorials grow much faster than you would expect. If 7 different objects are arranged in a row, how many arrangements do you think there are? Tens? Hundreds? Thousands? Keep your guess in mind; the prediction exercise below will test it.',
+    'The factorial is not "a new operation that needs its own reason", like the addition or multiplication you once learned separately. It is a RESULT OF COUNTING: something you can build yourself step by step, exactly as you just did. The previous lesson settled WHEN order matters; here order ALWAYS matters and ALL the objects are used.',
   ] as const,
 
   description:
-    'Fill the seats one at a time in the model and watch the number of options and their product grow live. Then derive the shrinking list of options yourself, predict the number, and prove it with an exhaustive test.',
+    'Guess first in the model, then seat people one at a time and watch the dots of ways branch out. After that, derive the shrinking list of options yourself, predict the number, and prove it with an exhaustive test.',
 
   strukN: 5,
 

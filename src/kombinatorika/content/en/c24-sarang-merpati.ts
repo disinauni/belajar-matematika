@@ -9,14 +9,23 @@ export const lessonC24En = {
   title: 'The Pigeonhole Principle: It Exists, Without Knowing Which',
   judulLatihan: 'Exercise: There Is One, but Which?',
 
-  pembuka: [
-    'Up to C23, every question had the form "how many?". This time the question is different: 7 pigeons go into 6 pigeonholes. Is there CERTAIN to be a pigeonhole holding at least two pigeons? We will not count how many placements have a doubled pigeonhole; we only want to know whether EVERY placement has one.',
+  peraga: {
+    label: 'Demo: Spread the Pigeons',
+    pemicu: 'There are 7 pigeons and 6 pigeonholes. Can you place every pigeon without any pigeonhole holding two?',
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Up to C23, every question had the form "how many?". This time the question is different.',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'The question just now was not "how many?" but "is it CERTAIN?". We do not count how many placements have a doubled pigeonhole; we only want to know whether EVERY placement has one. Your attempt ended with a doubled pigeonhole. But your attempt is not every placement.',
     'The machine below tries hundreds of placements, half of them deliberately spread out as far as possible. With 7 pigeons and 6 pigeonholes, every attempt has a doubled pigeonhole. But notice the machine\'s honesty: hundreds of attempts are not all placements, and the machine cannot prove "always". On the other hand, give it enough pigeonholes and the machine immediately finds a placement with no doubled pigeonhole. One example is enough to REFUTE; no number of examples is enough to PROVE.',
     'The proof uses a method we have not used in this branch before: an indirect proof. SUPPOSE the opposite is true: there is no doubled pigeonhole, so every pigeonhole holds at most one pigeon. In that case (if–then), the number of pigeons is at most 6 × 1 = 6. But there are 7. The supposition leads us to something impossible, so the supposition is false: there must be a doubled pigeonhole. And notice what this proof does NOT say: it does not name which pigeonhole, or which pigeons. It only guarantees that one exists.',
   ] as const,
 
   description:
-    'Watch the machine fail to prove but succeed in refuting, build the "suppose the opposite" argument, tell "there is one" apart from "which one", then find the pigeons and pigeonholes yourself in a number problem.',
+    'Guess first in the model and try spreading the pigeons yourself. Then watch the machine fail to prove but succeed in refuting, build the "suppose the opposite" argument, tell "there is one" apart from "which one", then find the pigeons and pigeonholes yourself in a number problem.',
 
   potongan: [
     { id: 'andaikan', teks: 'Suppose no pigeonhole holds 2 or more pigeons: every pigeonhole holds at most 1.' },

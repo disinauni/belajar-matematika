@@ -6,6 +6,8 @@ import { StrukUrutanKursiExercise } from './StrukUrutanKursiExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
 import { PemangkasanCabangExercise } from './PemangkasanCabangExercise.js'
+import { PeragaKursi } from './PeragaKursi.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C07 -- "batasan yang mengubah banyaknya pilihan di
@@ -29,6 +31,10 @@ export interface PembatasanExerciseProps {
   readonly hints?: readonly string[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#84): dudukkan orang sendiri. Tanpa prop ini saklar urutan dan pohon statis lama dipakai. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#84), tampil setelah peraga selesai. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function PembatasanExercise({
@@ -45,7 +51,10 @@ export function PembatasanExercise({
   hints,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: PembatasanExerciseProps) {
+  const [peragaLengkap, setPeragaLengkap] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -78,7 +87,19 @@ export function PembatasanExercise({
       </div>
 
       <div data-section="peraga">
-        <PembatasanKursi pembatasan={pembatasan} lang={lang} />
+        {peraga ? (
+          <PeragaKursi
+            pembatasan={pembatasan}
+            label={peraga.label}
+            pemicu={peraga.pemicu}
+            opsiTebakan={peraga.opsiTebakan}
+            onLengkap={() => setPeragaLengkap(true)}
+            lang={lang}
+          />
+        ) : (
+          <PembatasanKursi pembatasan={pembatasan} lang={lang} />
+        )}
+        {peragaLengkap && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
       </div>
 
       <div data-section="struk" className="mt-4">

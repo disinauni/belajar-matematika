@@ -10,15 +10,24 @@ export const lessonC17En = {
   title: 'Counting Two Ways: The Results Must Agree',
   judulLatihan: 'Exercise: One Set, Two Ways to Count It',
 
-  pembuka: [
-    `From ${NAMA.length} people (${NAMA.join(', ')}) we form a committee of 2, and one of them becomes the chair. There are two natural ways to list every possibility. The first way: choose the committee first, then decide who chairs it. The second way: choose the chair first, then choose one more member from the rest. The model below draws both as two trees, with no numbers yet.`,
-    'Notice what happens when you highlight one object: the exact same object appears in the other tree. Every object in the left tree is in the right tree, and the other way round. That means both ways count THE SAME SET. And if two ways count the same set, the results must agree, without needing to calculate anything. The matching numbers are not a pleasant coincidence, nor merely "a way to check the answer". They are a proof: k × C(n,k) and n × C(n−1,k−1) are two ways of writing the same number.',
+  peraga: {
+    label: 'Demo: One Pile of Cards, Two Ways to Sort It',
+    pemicu: 'Each card is a 2-person committee from Ana, Budi, Cinta and Dedi, together with its chair (★). Sorted by committee, the cards make 6 lanes of 2. Sorted by chair, there are 4 lanes. How many cards are in each lane?',
+    opsiTebakan: [1, 2, 3, 4, 6],
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'There are two natural ways to list committees with their chair: the committee first, or the chair first.',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'The cards did not change at all; only the way they were sorted did. Every object in the first way is in the second way, and the other way round. That means both ways count THE SAME SET. And if two ways count the same set, the results must agree, without needing to calculate anything. The match between 6 × 2 and 4 × 3 is not a pleasant coincidence, nor merely "a way to check the answer". It is a proof: k × C(n,k) and n × C(n−1,k−1) are two ways of writing the same number.',
     'Watch out for the most common temptation here. Trying n = 3, 4, 5 and seeing the numbers match feels convincing, but that is checking a few cases, not proving. There are three different things: MEASURING one case, CHECKING many cases, and PROVING for every case. Even the machine below, which checks every n up to 6, still belongs to the second kind. What takes us to the third kind is a sentence: "both ways count the same set". That sentence is true for any n, with no need to try it.',
     'The reverse matters too: two counts that HAPPEN to be equal do not necessarily count the same set. The machine will show you a third way whose number matches exactly, even though the objects it counts are completely different. Equal numbers prove nothing; the same set proves everything.',
   ] as const,
 
   description:
-    'Highlight objects in both trees and make sure for yourself that every object appears in both. Then let the machine compare the SETS (not the numbers), put together the sentence of the proof, and explain it in your own words.',
+    'Guess first in the model, then re-sort the same cards by their chair. After that, let the machine compare the SETS (not the numbers), put the proof sentence together, and explain it in your own words.',
 
   nama: NAMA,
   k: 2,

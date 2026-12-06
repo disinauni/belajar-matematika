@@ -27,15 +27,25 @@ export const lessonC15 = {
   title: 'Notasi C(n,k) dan Simetri C(n,k) = C(n,n−k)',
   judulLatihan: 'Latihan: Satu Pilihan, Dua Cara Membaca',
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Siapa Ikut Mobil',
+    pemicu: 'Ada 5 orang dan sebuah mobil yang muat 2. Ada 10 cara memilih 2 orang yang ikut. Ada berapa cara memilih 3 orang yang tinggal?',
+    opsiTebakan: [5, 10, 15, 20, 30, 60],
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Satu mobil, lima orang, dan tidak semua bisa ikut.',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Setiap kali kamu memilih 2 orang yang ikut, kamu sekaligus — tanpa usaha tambahan — sudah menentukan 3 orang yang tinggal. Dan sebaliknya: tunjuk 3 yang tinggal, maka 2 yang ikut sudah pasti. Itulah kenapa tadi tidak ada kartu yang bertambah atau hilang. Banyaknya cara memilih 2 yang ikut PASTI sama dengan banyaknya cara memilih 3 yang tinggal — bukan karena rumusnya kebetulan cocok, tapi karena setiap pilihan di satu sisi punya tepat satu pasangan di sisi lain.',
     'Banyaknya himpunan k benda yang bisa dipilih dari n benda punya nama: C(n,k). Kamu akan menjumpainya ditulis dengan tiga cara — C(n,k), ⁿCₖ, dan n di atas k dalam kurung besar. Ketiganya BUKAN tiga benda berbeda; itu satu bilangan yang sama dengan tiga tulisan, seperti "lima", "5", dan "V".',
-    'Sekarang bayangkan 5 orang dan sebuah mobil yang muat 2. Setiap kali kamu memilih 2 orang yang ikut, kamu sekaligus — tanpa usaha tambahan — sudah menentukan 3 orang yang tinggal. Dan sebaliknya: tunjuk 3 yang tinggal, maka 2 yang ikut sudah pasti. Satu pilihan, dua cara membacanya. Karena itu banyaknya cara memilih 2 yang ikut PASTI sama dengan banyaknya cara memilih 3 yang tinggal. Bukan karena rumusnya kebetulan cocok — tapi karena setiap pilihan di satu sisi punya tepat satu pasangan di sisi lain.',
-    'Bagaimana kalau tidak ada yang ikut sama sekali? Itu tetap satu pilihan yang sah: "semua tinggal". Jadi C(n,0) = 1, bukan 0 — persis seperti C(n,n) = 1, "semua ikut". Peraga di bawah bisa kamu geser sampai k = 0 untuk melihatnya.',
+    'Bagaimana kalau tidak ada yang ikut sama sekali? Itu tetap satu pilihan yang sah: "semua tinggal". Jadi C(n,0) = 1, bukan 0 — persis seperti C(n,n) = 1, "semua ikut". Peraga di atas bisa kamu geser sampai k = 0 untuk melihatnya.',
     'Hati-hati: pasangan "yang ikut ↔ yang tinggal" hanya bekerja untuk HIMPUNAN. Begitu urutan penting (susunan, P), memilih 2 orang yang duduk berurutan tidak lagi setara dengan memilih 3 orang yang berurutan — karena ketiga orang yang tinggal tidak sedang disusun. Mesin di bawah akan memintamu menguji kedua klaim itu sendiri.',
   ] as const,
 
   description:
-    'Klik baris di panel kiri dan cari pasangannya di kanan; geser k sampai 0. Lalu uji klaim simetri secara tuntas — untuk C dan untuk P — cocokkan notasi dengan kalimatnya, dan pilih pernyataan yang benar.',
+    'Tebak dulu di peraga, lalu sorot yang tinggal dan perhatikan kartunya; setelah itu geser k sampai 0. Lalu uji klaim simetri secara tuntas — untuk C dan untuk P — cocokkan notasi dengan kalimatnya, dan pilih pernyataan yang benar.',
 
   namaPeraga: NAMA_PERAGA,
   kPeragaAwal: 2,

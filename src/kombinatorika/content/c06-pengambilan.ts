@@ -21,16 +21,24 @@ export const lessonC06 = {
 
   pengambilanUtama: { n: 4, k: 2 } as const satisfies Pengambilan,
 
-  pembuka: [
-    'Di C03 kamu menemukan aturan perkalian untuk langkah-langkah berturut-turut yang BEBAS satu sama lain — jumlah pilihan di setiap langkah tidak berubah, apa pun yang dipilih sebelumnya. Sekarang: bagaimana kalau langkahnya TIDAK bebas, karena setiap kali kamu mengambil sesuatu, ia benar-benar hilang dari yang tersisa?',
-    '"Tanpa pengembalian" BUKAN berarti "kurangi satu di setiap langkah, tanpa kecuali". Yang benar: setiap kali kamu mengambil sesuatu, ia hilang dari HIMPUNAN TEMPAT KAMU MENGAMBIL. Perhatikan dua kotak di bawah — keduanya SATU himpunan bola yang sama, dilihat di dua momen berbeda (sebelum pengambilan pertama, sebelum pengambilan kedua). Kalau saklarnya "Jangan Kembalikan", kotak kedua benar-benar kehilangan satu bola — bukan aturan abstrak, tapi akibat langsung dari bola pertama yang sudah diambil dan belum dikembalikan.',
+  peraga: {
+    label: 'Peraga: Ambil dari Kotak',
+    pemicu: 'Kotak berisi 4 bola bernomor. Kamu mengambil 2 kali, satu per satu, tanpa mengembalikan bolanya. Ada berapa urutan pengambilan yang mungkin?',
+  },
+
+  /** Pengait di atas latihan (#82): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Di C03 banyaknya pilihan di setiap langkah tidak pernah berubah. Sekarang kamu mengambil bola dari kotak, dan bola yang sudah diambil belum tentu kembali.',
+
+  /** Prosa "yang barusan terjadi" (#82), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    '"Tanpa pengembalian" BUKAN berarti "kurangi satu di setiap langkah, tanpa kecuali". Yang barusan kamu lihat: bola yang diambil hilang dari HIMPUNAN TEMPAT KAMU MENGAMBIL, jadi pengambilan kedua hanya bisa memilih dari yang tersisa. Itu bukan aturan abstrak, tapi akibat langsung dari bola pertama yang sudah diambil dan belum dikembalikan.',
     'Ini juga meluruskan sesuatu yang mirip pelajaran sebelumnya (C05): kata-kata seperti "diambil sekaligus" atau "diambil satu per satu" TIDAK menentukan sendiri apakah situasinya dengan atau tanpa pengembalian — keduanya bisa memodelkan situasi yang persis sama. Yang menentukan adalah strukturnya: apakah sesuatu yang sudah diambil bisa terambil lagi atau tidak, bukan cara soal itu dikalimatkan.',
     'Satu lagi yang penting: nᵏ (dengan pengembalian) dan n(n−1)…(n−k+1) (tanpa pengembalian) BUKAN "beda sedikit". Untuk kunci loker 3 digit dari 0-9, dengan pengembalian ada 10³=1000 kombinasi, tanpa pengembalian cuma 10·9·8=720 — beda 280, dan celah itu makin lebar kalau n atau k membesar.',
     'Terakhir, satu pengamatan jujur: memang benar bahwa pengembalian biasanya menghasilkan angka LEBIH BESAR (untuk pengambilan lebih dari satu kali). Tapi itu AKIBAT, bukan DEFINISI. Kalau kamu mengira "pengembalian = angka lebih besar" adalah ATURANNYA, kamu akan kesulitan di soal yang dirancang khusus untuk menguji pemahaman sungguhan, bukan sekadar pola yang kebetulan sering benar.',
   ] as const,
 
   description:
-    'Coba pindahkan saklar di bawah dan perhatikan pohon berubah hidup. Setelah itu, prediksi hasil untuk skenario baru, kerjakan satu soal pilihan ganda, lalu coba cari nilai n yang membuat kedua cara menghasilkan angka sama — dan uji kesimpulanmu secara menyeluruh.',
+    'Tebak dulu, lalu ambil bola sendiri dari kotak dan lihat pohonnya tumbuh dari urutan yang kamu dapat; balik saklarnya untuk membandingkan dengan pengembalian. Setelah itu, prediksi hasil untuk skenario baru, kerjakan satu soal pilihan ganda, lalu coba cari nilai n yang membuat kedua cara menghasilkan angka sama — dan uji kesimpulanmu secara menyeluruh.',
 
   numPrompt:
     'Bayangkan kotak berisi 5 bola bernomor, dan kamu mengambil 3 kali TANPA pengembalian (satu per satu, tanpa mengembalikan). Berapa banyak urutan pengambilan yang mungkin?',

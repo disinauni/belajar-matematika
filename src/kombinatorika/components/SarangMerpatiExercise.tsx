@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { PeragaMerpati } from './PeragaMerpati.js'
+import { PeragaTaruhMerpati } from './PeragaTaruhMerpati.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
 import type { PotonganArgumen } from './ArgumenKelasExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
@@ -23,9 +25,14 @@ export interface SarangMerpatiExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#92). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function SarangMerpatiExercise({ id, title, description, potongan, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id' }: SarangMerpatiExerciseProps) {
+export function SarangMerpatiExercise({ id, title, description, potongan, pgPrompt, pgOpsi, bebasPrompt, explanation, lang = 'id', peraga, sesudahPeraga }: SarangMerpatiExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
   const [bebasSelesai, setBebasSelesai] = useState(false)
@@ -47,8 +54,16 @@ export function SarangMerpatiExercise({ id, title, description, potongan, pgProm
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Mesin yang Hanya Bisa Menyangkal' : 'Demo: A Machine That Can Only Refute'}</div>
-        <PeragaMerpati lang={lang} />
+        {peraga && (
+          <PeragaTaruhMerpati label={peraga.label} pemicu={peraga.pemicu} merpati={7} sarang={6} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+        )}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-mesin-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Mesin yang Hanya Bisa Menyangkal' : 'Demo: A Machine That Can Only Refute'}</div>
+            <PeragaMerpati lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import type { KunciStruk } from '../lib/empat-kasus.js'
 import type { TripelSimetri } from '../lib/simetri.js'
 import { PeragaEmpatKasus } from './PeragaEmpatKasus.js'
+import { PeragaKumpulPenempatan } from './PeragaKumpulPenempatan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { UrutanBerpikirExercise } from './UrutanBerpikirExercise.js'
 import type { OpsiLangkah } from './UrutanBerpikirExercise.js'
 import { CocokTripelExercise } from './CocokTripelExercise.js'
@@ -27,10 +29,15 @@ export interface EmpatKasusExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#94). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#94), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function EmpatKasusExercise(props: EmpatKasusExerciseProps) {
-  const { id, title, description, situasiStruk, langkahStruk, kunciStruk, tripel, numPrompt, numTarget, umpanBalikNum, bebasPrompt, explanation, lang = 'id' } = props
+  const { id, title, description, situasiStruk, langkahStruk, kunciStruk, tripel, numPrompt, numTarget, umpanBalikNum, bebasPrompt, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [cocokSelesai, setCocokSelesai] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -53,8 +60,16 @@ export function EmpatKasusExercise(props: EmpatKasusExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Matriks yang Hidup' : 'Demo: A Living Matrix'}</div>
-        <PeragaEmpatKasus lang={lang} />
+        {peraga && (
+          <PeragaKumpulPenempatan label={peraga.label} pemicu={peraga.pemicu} opsiTebakan={peraga.opsiTebakan} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+        )}
+        {peraga && peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        {(!peraga || peragaDicoba) && (
+          <div className={peraga ? 'mt-4' : ''} data-matriks-lama>
+            <div className={label}>{lang === 'id' ? 'Peraga: Matriks yang Hidup' : 'Demo: A Living Matrix'}</div>
+            <PeragaEmpatKasus lang={lang} />
+          </div>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

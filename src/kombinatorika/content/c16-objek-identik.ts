@@ -30,15 +30,26 @@ export const lessonC16 = {
   title: 'Permutasi dengan Objek Identik',
   judulLatihan: 'Latihan: Satu Faktorial untuk Setiap Huruf Kembar',
 
-  pembuka: [
-    'Berapa banyak susunan huruf yang berbeda dari kata ABC? Itu 3! = 6 — kamu sudah tahu dari lesson n!. Tapi bagaimana dengan AAB? Kalau kedua A kita beri nama A₁ dan A₂, ada 6 susunan. Begitu label kecil itu dihapus, A₁A₂B dan A₂A₁B terbaca sama persis: AAB. Ini keputusan C09 lagi — dua benda dianggap tidak dapat dibedakan — dan begitu diputuskan, susunan-susunan runtuh jadi kelompok.',
-    'Lalu pembagiannya persis C14: setiap kelompok berisi susunan yang hanya berbeda dalam cara menukar salinan-salinan huruf yang sama. Dua salinan A bisa ditukar dengan 2! cara; tiga salinan dengan 3! = 6 cara — BUKAN 3. Coba AAAB di peraga: setiap kelompok berukuran 6, bukan 3.',
+  peraga: {
+    label: 'Peraga: Huruf Kembar',
+    kataAwal: 'AAAB',
+    pemicu: 'Beri angka kecil pada setiap A di kata AAAB: A₁, A₂, A₃. Sekarang ada 24 susunan yang berbeda. Kalau angka kecilnya dihapus, tinggal berapa susunan yang berbeda?',
+    opsiTebakan: [3, 4, 6, 8, 12, 24],
+  },
+
+  /** Pengait di atas latihan (#86): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Di sebuah kata dengan huruf kembar, menukar dua huruf yang sama tidak mengubah apa pun yang terbaca.',
+
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan terjadi adalah keputusan C09 lagi: begitu angka kecilnya dihapus, A₁A₂A₃B dan A₃A₁A₂B terbaca sama persis, AAAB. Kartunya tidak hilang; semua susunan yang kini terbaca sama berkumpul di satu lajur.',
+    'Lalu pembagiannya persis C14: setiap lajur berisi susunan yang hanya berbeda dalam cara menukar salinan-salinan huruf yang sama. Dua salinan A bisa ditukar dengan 2! cara; tiga salinan dengan 3! = 6 cara — BUKAN 3. Itulah kenapa setiap lajur AAAB berisi 6, dan 24 susunan tinggal 4.',
     'Kalau ada dua huruf yang kembar, misalnya AABB, salinan A hanya bertukar dengan sesama A dan salinan B dengan sesama B. Banyak cara menukar keduanya adalah 2! × 2! — hasil kali, satu faktorial untuk setiap kelompok. Jadi rumus ini bukan benda baru: ia C14 yang dijalankan sekali untuk setiap huruf kembar.',
-    'Satu peringatan halus. Untuk AABB, membagi dengan "banyaknya" (2 × 2) dan dengan faktorialnya (2! × 2!) memberi angka yang sama, karena 2 = 2!. Itulah kenapa kesalahan ini bisa bertahan lama tanpa ketahuan — sampai muncul tiga huruf kembar. Dan "identik" di sini berarti benar-benar tak bisa dibedakan dalam soal itu, bukan sekadar "mirip".',
+    'Satu peringatan halus. Untuk AABB, membagi dengan "banyaknya" (2 × 2) dan dengan faktorialnya (2! × 2!) memberi angka yang sama, karena 2 = 2!. Itulah kenapa kesalahan ini bisa bertahan lama tanpa ketahuan — sampai muncul tiga huruf kembar, seperti AAAB tadi. Dan "identik" di sini berarti benar-benar tak bisa dibedakan dalam soal itu, bukan sekadar "mirip".',
   ] as const,
 
   description:
-    'Pilih kata di peraga dan nyalakan "huruf kembar dianggap identik" — perhatikan ukuran tiap kelompok dan warna salinannya. Lalu susun pembaginya sendiri, hitung satu kata, dan ubah sebuah kata sampai banyak susunannya tepat 60.',
+    'Tebak dulu di peraga, lalu matikan saklar salinan dan lihat kartu yang terbaca sama berkumpul di satu lajur; setelah itu coba kata lain. Lalu susun pembaginya sendiri, hitung satu kata, dan ubah sebuah kata sampai banyak susunannya tepat 60.',
 
   pilihanKata: ['AAB', 'AAAB', 'AABB', 'ABC'] as const,
 

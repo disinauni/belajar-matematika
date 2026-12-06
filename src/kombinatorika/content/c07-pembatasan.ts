@@ -27,15 +27,24 @@ export const lessonC07 = {
 
   manipUrutanKursi: ['Kiri', 'Kanan', 'Tengah'] as const,
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Tiga Kursi',
+    pemicu: 'Ani, Budi, dan Cici duduk berjajar di kursi Kiri, Tengah, dan Kanan. Ani tidak mau duduk di kursi Kanan. Ada berapa cara mereka bertiga duduk?',
+  },
+
+  /** Pengait di atas latihan (#84): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Tiga teman, tiga kursi, dan satu orang yang tidak mau duduk di sembarang kursi.',
+
+  /** Prosa "yang barusan terjadi" (#84), tampil setelah peraga selesai. */
+  sesudahPeraga: [
+    'Yang barusan terjadi adalah peringatan C03 yang menjadi kenyataan. Aturan perkalian hanya berlaku kalau banyaknya pilihan di setiap langkah TIDAK berubah, apa pun yang dipilih sebelumnya. Ketika kursi Kanan diisi terakhir, banyaknya pilihan bergantung pada jalurnya, dan sebagian jalur buntu. Ketika kursi yang PALING DIBATASI diisi lebih dulu, setiap level kembali seragam dan aturan perkalian berlaku lagi: 2 × 2 × 1 = 4.',
     'Bayangkan kamu menghitung dengan cara ini: "anggap saja tidak ada batasan, hitung semuanya, lalu kurangi yang melanggar aturan di akhir." Cara ini KADANG memberi jawaban yang benar, dan kadang tidak — dan yang membuatnya berbahaya, kamu tidak akan tahu kamu sedang berada di kasus yang mana sampai kamu sudah tahu jawabannya lewat cara lain.',
-    'Ingat peringatan di C03: aturan perkalian cuma berlaku kalau banyaknya pilihan di setiap langkah TIDAK berubah, apa pun yang dipilih di langkah sebelumnya. Batasan bisa melanggar syarat itu diam-diam — kalau langkah yang PALING DIBATASI tidak diisi lebih dulu, langkah-langkah sesudahnya bisa punya jumlah pilihan yang berbeda-beda tergantung jalur, dan aturan perkalian tidak lagi berlaku begitu saja. Lesson ini adalah saat peringatan itu terjadi sungguhan — bukan diceritakan, tapi ditunjukkan lewat pohonnya sendiri.',
     'Ada satu teknik yang sering diajarkan untuk soal "angka tidak boleh dimulai 0": kalikan semua posisi seolah bebas, lalu bagi 10. Teknik ini TIDAK bisa diandalkan — ia kebetulan cocok untuk sebagian bentuk soal dan gagal untuk yang lain, karena ia tidak benar-benar mengurus DI MANA batasannya berlaku.',
     'Satu catatan jujur: kalau ada LEBIH DARI SATU batasan sekaligus, efeknya TIDAK bisa begitu saja dikalikan bersama — itu soal yang lebih rumit dari yang dibahas di sini. Lesson ini sengaja berhenti di SATU batasan supaya batasnya sendiri bisa dinyatakan jujur, bukan diam-diam dilewati.',
   ] as const,
 
   description:
-    'Coba pindahkan saklar urutan di bawah dan lihat pohonnya berubah — satu urutan membuat setiap cabang seragam, satu lagi tidak (perhatikan cabang/daun putus-putus: itu yang dilarang, tetap terlihat, tidak dihapus). Susun urutan pengisian kursimu sendiri, prediksi, kerjakan pilihan ganda, lalu potong sendiri cabang yang terlarang pada pohon penuh.',
+    'Tebak dulu, lalu dudukkan mereka sendiri, satu kursi per langkah, mengikuti nomor urut di atas kursi. Setiap kali kursi penuh atau jalurnya buntu, pohonnya tumbuh. Balik saklarnya untuk mengisi kursi Kanan dulu. Setelah itu susun urutan pengisian kursimu sendiri, prediksi, kerjakan pilihan ganda, lalu potong sendiri cabang yang terlarang pada pohon penuh.',
 
   strukSeed: 1,
 

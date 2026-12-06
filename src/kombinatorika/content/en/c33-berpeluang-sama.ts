@@ -7,14 +7,24 @@ export const lessonC33En = {
   title: '"Equally Likely" Is a Claim You Have to Count',
   judulLatihan: 'Exercise: Which Space Is Equally Likely?',
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: Group by Sum',
+    pemicu: 'Two dice, one red and one white, have 36 pairs (red, white). How many pairs add up to 7?',
+    opsiTebakan: [1, 3, 6, 7],
+  },
+
+  /** Pengait di atas latihan (#98): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Two dice are rolled, and what gets written down is their sum.',
+
+  /** Prosa "yang barusan terjadi" (#98), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
     'Rolling two dice is a RANDOM EXPERIMENT: we know what can happen, but not which of those things will happen. The list of every possible outcome is called the SAMPLE SPACE. If every member of the sample space is equally likely, the probability of an event is found by counting: the number of outcomes that satisfy it divided by the number of all outcomes. This whole branch, counting, suddenly becomes a tool for probability.',
-    'But that formula has a condition that is often skipped: "if every member is equally likely". For two dice there is more than one way to write the sample space. The eleven sums, 2 to 12, are all the possible outcomes, which is true. The thirty-six pairs (first die, second die) are also all the possible outcomes, also true. Both are valid sample spaces. Only one is equally likely, and the problem does not tell you which. You have to choose, and choose for a reason.',
+    'But that formula has a condition that is often skipped: "if every member is equally likely". What you just saw is two sample spaces for the same experiment. The eleven sums, 2 to 12, are all the possible outcomes, which is true. The thirty-six pairs are also all the possible outcomes, also true. Both are valid, but their lanes are not the same size, so at most one of them is equally likely, and the problem does not tell you which. You have to choose, and choose for a reason.',
     'The model below runs thousands of rolls and lays the results over both spaces. The machine never shows a single roll: one roll proves nothing about probability. All you can see is the pattern of many rolls. And the two dice that look like twins? Remember C09: a die does not know that it looks like its partner.',
   ] as const,
 
   description:
-    'Compare two sample spaces for two dice against the frequencies of thousands of rolls, choose the equally likely space together with its reason, decide between two answers, then explain.',
+    'Guess first how many pairs add up to 7, then group the 36 pairs by sum. After that, compare the two sample spaces against the frequencies of thousands of rolls, choose the equally likely space together with its reason, decide between two answers, then explain.',
 
   pgPrompt: 'Two students work out the probability that two dice add up to 7. Rina: "There are 11 possible sums, so 1/11." Dodi: "6 of the 36 pairs add up to 7, so 6/36 = 1/6." Which one is valid?',
   pgOpsi: [
