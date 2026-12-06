@@ -6,6 +6,8 @@ import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
 import type { PotonganArgumen } from './ArgumenKelasExercise.js'
 import { CariKelasExercise } from './CariKelasExercise.js'
 import { RefleksiBebas } from './RefleksiBebas.js'
+import { PeragaKelompokSusunan } from './PeragaKelompokSusunan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 
 /**
  * Komponen utama kom.C14. Gerbang: peraga+gerbang pembagian -> DRAG ->
@@ -29,7 +31,16 @@ export interface KombinasiExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /**
+   * Panggung peraga (#86): 24 kartu buah meluncur ke 4 lajur berisi 6
+   * setelah pelajar menebak. Tanpa prop ini daftar berkelompok lama tetap.
+   */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
+
+const WARNA_BUAH = ['bg-red-500 text-white', 'bg-orange-400 text-white', 'bg-lime-500 text-white', 'bg-yellow-300 text-slate-900']
 
 export function KombinasiExercise({
   id,
@@ -46,7 +57,10 @@ export function KombinasiExercise({
   bebasPrompt,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: KombinasiExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [urutanPenting, setUrutanPenting] = useState(true)
   const [gerbangTerbuka, setGerbangTerbuka] = useState(false)
   const [dragBenar, setDragBenar] = useState(false)
@@ -78,8 +92,29 @@ export function KombinasiExercise({
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Daftar Berkelompok dengan Ukuran' : 'Demo: Grouped List with Sizes'}</div>
-        <DaftarBerkelompok nama={namaPeraga} r={kPeraga} tampilkanUkuran onUrutanPentingBerubah={setUrutanPenting} lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaKelompokSusunan
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={namaPeraga}
+              r={kPeraga}
+              warna={WARNA_BUAH}
+              opsiTebakan={peraga.opsiTebakan}
+              kolomLepas={4}
+              tampilkanUkuran
+              onUrutanPentingBerubah={setUrutanPenting}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Daftar Berkelompok dengan Ukuran' : 'Demo: Grouped List with Sizes'}</div>
+            <DaftarBerkelompok nama={namaPeraga} r={kPeraga} tampilkanUkuran onUrutanPentingBerubah={setUrutanPenting} lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="gerbang" className="mt-4">

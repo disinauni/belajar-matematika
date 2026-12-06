@@ -69,15 +69,24 @@ export const lessonC10 = {
   title: 'Urutan Penting vs Urutan Tidak Penting',
   judulLatihan: 'Latihan: Cocokkan, Kelompokkan, Pilihan Ganda Berpasangan',
 
-  pembuka: [
-    'Kata "disusun" atau "dipilih" di sebuah soal TIDAK menentukan apakah urutan penting. 3 apel dari 5 jenis yang "disusun" dalam satu keranjang — urutannya TIDAK penting, karena keranjang tidak membedakan posisi isinya. Sebaliknya, "dipilih" Ketua dan Wakil Ketua dari 4 kandidat — urutannya JUSTRU penting, karena kedua peran itu berbeda. Kata kunci bisa menipu; yang menentukan adalah APAKAH menukar urutan mengubah hasilnya.',
-    'Perhatikan baik-baik arah berikut, karena ini jebakan paling merusak di lesson ini: kalau urutan TIDAK penting, jawabannya selalu LEBIH KECIL dibanding kalau urutan penting — bukan lebih besar. Salah satu kesalahan paling umum adalah mengira "karena urutannya bebas, kalikan saja dengan banyaknya kemungkinan urutan" — itu arah yang terbalik. Urutan tidak penting selalu MENGECILKAN cacah, tidak pernah membesarkannya.',
-    'Cobalah tuliskan pasangan (A, B) dan (B, A). Keduanya dua tulisan yang berbeda di atas kertas. Tapi apakah keduanya dua HASIL yang berbeda? Itu tergantung keputusan yang kamu buat SEBELUM menghitung — sama seperti soal sebelumnya, dua tulisan bisa jadi cuma dua cara menulis satu hal yang sama.',
-    'Ini sebenarnya keputusan yang sama seperti yang sudah kamu temui — apakah dua hasil dianggap sama. Bedanya, kali ini yang ditukar bukan identitas bendanya, melainkan urutan penulisannya. Peraga di bawah menunjukkan langsung: 3 kelereng warna berbeda ditaruh di dua kantong (Kiri, Kanan) — coba saklarnya, dan lihat baris-baris yang "cuma beda urutan" menyatu jadi satu.',
+  peraga: {
+    label: 'Peraga: Kelereng di Dua Kantong',
+    pemicu: 'Ada 6 cara memasukkan 2 dari 3 kelereng ke kantong Kiri lalu Kanan. Kalau yang penting hanya kelereng MANA yang terambil, bukan kantong mana, tinggal berapa hasil yang berbeda?',
+    opsiTebakan: [1, 2, 3, 4, 5, 6],
+  },
+
+  /** Pengait di atas latihan (#86): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Merah lalu Biru, atau Biru lalu Merah: di atas kertas itu dua tulisan yang berbeda. Tapi apakah itu dua hasil yang berbeda?',
+
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Kartu Merah–Biru dan Biru–Merah tadi tidak hilang; keduanya pindah ke lajur yang sama karena kamu memutuskan urutan tidak penting. Ini keputusan yang sama seperti di lesson sebelumnya, apakah dua hasil dianggap sama. Bedanya, kali ini yang ditukar bukan identitas bendanya, melainkan urutan penulisannya.',
+    'Perhatikan arahnya, karena ini jebakan paling merusak di lesson ini: begitu urutan TIDAK penting, cacahnya MENGECIL, dari 6 jadi 3. Tidak pernah membesar. Salah satu kesalahan paling umum adalah mengira "karena urutannya bebas, kalikan saja dengan banyaknya kemungkinan urutan" — itu arah yang terbalik.',
+    'Dan kata "disusun" atau "dipilih" di sebuah soal TIDAK menentukan apakah urutan penting. 3 apel dari 5 jenis yang "disusun" dalam satu keranjang — urutannya TIDAK penting, karena keranjang tidak membedakan posisi isinya. Sebaliknya, "dipilih" Ketua dan Wakil Ketua dari 4 kandidat — urutannya JUSTRU penting, karena kedua peran itu berbeda. Kata kunci bisa menipu; yang menentukan adalah APAKAH menukar urutan mengubah hasilnya.',
   ] as const,
 
   description:
-    'Coba saklar di peraga untuk melihat susunan yang cuma beda urutan menyatu jadi satu kelompok. Lalu cocokkan tiap situasi dengan hasilnya, kelompokkan daftar sampai tersisa 10 kelompok, dan selesaikan dua soal pilihan ganda berpasangan.',
+    'Tebak dulu di peraga, lalu matikan saklar urutan dan lihat kartu yang cuma beda urutan berkumpul di satu lajur. Setelah itu cocokkan tiap situasi dengan hasilnya, kelompokkan daftar sampai tersisa 10 kelompok, dan selesaikan dua soal pilihan ganda berpasangan.',
 
   cocokPasangan,
 

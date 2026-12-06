@@ -7,15 +7,25 @@ export const lessonC14En = {
   title: 'Combinations: Divide by k! Because Every Set Is Counted k! Times',
   judulLatihan: 'Exercise: Measure First, Then Divide',
 
-  pembuka: [
-    'In the previous lesson you counted arrangements: 4 fruits, 3 places in order, 24 ways. Now the question changes slightly: you only want to CHOOSE 3 fruits for a fruit salad, and the order they go into the bowl does not matter. Apple-Orange-Mango and Mango-Apple-Orange make the same fruit salad. In lesson C10 you already decided what "counts as the same"; now the question is: how many different SETS are there?',
-    'You may have heard "just divide by k! to remove the order". That is not a reason; it is a spell. Dividing is only valid when every group has EXACTLY THE SAME size, and that itself needs a reason. If one group holds 6 and another holds 4, dividing by 6 gives a wrong answer (or not even a whole number).',
-    'One thing about the division itself. "24 ÷ 6" can be read in two ways: "24 shared equally among 6 people, how much does each get?" or "how many groups of 6 fit into 24?". Here only the SECOND reading makes sense; there are no 6 people receiving anything. We break the 24 arrangements into blocks of size 6, then count the blocks. The number of blocks is the number of sets.',
+  peraga: {
+    label: 'Demo: Fruit Salad Bowl',
+    pemicu: 'There are 24 ways to put 3 of 4 fruits in three places in order. If the three just go into one fruit-salad bowl, and the order they go in does not matter, how many different fruit salads are left?',
+    opsiTebakan: [3, 4, 6, 8, 12, 24],
+  },
+
+  /** Pengait di atas latihan (#86): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'You counted places in order in the previous lesson. Now the fruit just goes into one bowl, and the bowl does not care which fruit went in first.',
+
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'The lanes were all the same length: 6 cards. That is no accident. One set of 3 fruits can be arranged in 3 × 2 × 1 = 6 orders, and every arrangement in the list goes into exactly one lane, the lane of the fruits it uses. So the list of 24 arrangements splits evenly into lanes of 6.',
+    'You may have heard "just divide by k! to remove the order". That is not a reason; it is a spell. Dividing is only valid when every group has EXACTLY THE SAME size, like those lanes, and that itself needs a reason. If one group holds 6 and another holds 4, dividing by 6 gives a wrong answer (or not even a whole number).',
+    '"24 ÷ 6" can be read in two ways: "24 shared equally among 6 people, how much does each get?" or "how many groups of 6 fit into 24?". Here only the SECOND reading makes sense, and that is exactly what you just watched: 24 cards became lanes of 6, and then the lanes were counted. The number of lanes is the number of sets.',
     'Do not get the direction mixed up: going from arrangements to sets we DIVIDE, because every set appears several times in the list of arrangements. And what we divide by is k!, not n!; only the k chosen objects get shuffled, not all n.',
   ] as const,
 
   description:
-    'Turn off "Does order matter?" in the model and look at the size of each group before dividing. Then test that size claim exhaustively, build the argument, find a pair (n, k) with a given target, and explain it in your own words.',
+    'Guess first in the model, then switch order off and count the lanes. After that, state the size of each group, test that size claim exhaustively, build the argument, find a pair (n, k) with a given target, and explain it in your own words.',
 
   namaPeraga: ['Apple', 'Orange', 'Mango', 'Banana'] as const,
   kPeraga: 3,

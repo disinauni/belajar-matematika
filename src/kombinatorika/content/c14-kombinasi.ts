@@ -33,15 +33,25 @@ export const lessonC14 = {
   title: 'Kombinasi: Dibagi k! karena Setiap Himpunan Tercacah k! Kali',
   judulLatihan: 'Latihan: Ukur Dulu, Baru Bagi',
 
-  pembuka: [
-    `Di lesson sebelumnya kamu menghitung susunan: ${NAMA_PERAGA.length} buah, ${K_PERAGA} tempat berurutan, ${hitungPermutasiR(NAMA_PERAGA.length, K_PERAGA)} cara. Sekarang soalnya sedikit berubah: kamu cuma ingin MEMILIH ${K_PERAGA} buah untuk dibuat rujak — urutan masuk ke mangkuk tidak penting. Apel-Jeruk-Mangga dan Mangga-Apel-Jeruk menghasilkan rujak yang sama. Di lesson C10 kamu sudah memutuskan "dianggap sama"-nya; sekarang pertanyaannya: ada berapa HIMPUNAN yang berbeda?`,
-    'Kamu mungkin pernah dengar "bagi saja dengan k! untuk membuang urutan". Itu bukan alasan, itu mantra. Pembagian hanya sah kalau setiap kelompok berukuran SAMA PERSIS — dan itu sendiri butuh alasan. Kalau satu kelompok berisi 6 dan yang lain 4, membagi dengan 6 akan memberi jawaban yang salah (atau bahkan tidak bulat).',
-    'Satu hal tentang pembagian itu sendiri. "24 ÷ 6" bisa dibaca dua cara: "24 dibagi rata ke 6 orang, tiap orang dapat berapa?" atau "berapa kelompok berisi 6 yang muat dalam 24?". Di sini hanya bacaan KEDUA yang masuk akal — tidak ada 6 orang yang menerima apa pun. Kita memecah 24 susunan jadi blok-blok berukuran 6, lalu menghitung bloknya. Banyak blok itulah banyak himpunan.',
+  peraga: {
+    label: 'Peraga: Mangkuk Rujak',
+    pemicu: 'Ada 24 cara menaruh 3 dari 4 buah di tiga tempat berurutan. Kalau ketiganya cuma dimasukkan ke satu mangkuk rujak, dan urutan masuknya tidak penting, tinggal berapa rujak yang berbeda?',
+    opsiTebakan: [3, 4, 6, 8, 12, 24],
+  },
+
+  /** Pengait di atas latihan (#86): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Tempat berurutan sudah kamu hitung di lesson sebelumnya. Sekarang buahnya cuma masuk ke satu mangkuk rujak, dan mangkuk tidak peduli buah mana yang masuk duluan.',
+
+  /** Prosa "yang barusan terjadi" (#86), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Lajur-lajur tadi semuanya sama panjang: 6 kartu. Itu bukan kebetulan. Satu himpunan berisi 3 buah bisa disusun dalam 3 × 2 × 1 = 6 urutan, dan setiap susunan di daftar masuk ke tepat satu lajur, yaitu lajur buah yang dipakainya. Jadi daftar 24 susunan terpecah rata ke lajur-lajur berisi 6.',
+    'Kamu mungkin pernah dengar "bagi saja dengan k! untuk membuang urutan". Itu bukan alasan, itu mantra. Pembagian hanya sah kalau setiap kelompok berukuran SAMA PERSIS, seperti lajur-lajur tadi, dan itu sendiri butuh alasan. Kalau satu kelompok berisi 6 dan yang lain 4, membagi dengan 6 akan memberi jawaban yang salah (atau bahkan tidak bulat).',
+    '"24 ÷ 6" bisa dibaca dua cara: "24 dibagi rata ke 6 orang, tiap orang dapat berapa?" atau "berapa kelompok berisi 6 yang muat dalam 24?". Di sini hanya bacaan KEDUA yang masuk akal, dan itulah yang barusan kamu lihat: 24 kartu menjadi lajur-lajur berisi 6, lalu lajurnya dihitung. Banyak lajur itulah banyak himpunan.',
     'Jangan tertukar arah: dari susunan ke himpunan kita MEMBAGI, karena setiap himpunan muncul berkali-kali di daftar susunan. Dan yang membagi adalah k!, bukan n! — yang diacak urutannya hanya k benda yang terpilih, bukan semua n.',
   ] as const,
 
   description:
-    'Matikan "Urutan penting?" di peraga dan perhatikan ukuran setiap kelompok sebelum membagi. Lalu uji klaim ukuran itu secara tuntas, susun argumennya, cari pasangan (n, k) dengan target tertentu, dan jelaskan dengan kata-katamu sendiri.',
+    'Tebak dulu di peraga, lalu matikan saklar urutan dan hitung lajurnya. Setelah itu nyatakan ukuran setiap kelompok, uji klaim ukuran itu secara tuntas, susun argumennya, cari pasangan (n, k) dengan target tertentu, dan jelaskan dengan kata-katamu sendiri.',
 
   namaPeraga: NAMA_PERAGA,
   kPeraga: K_PERAGA,

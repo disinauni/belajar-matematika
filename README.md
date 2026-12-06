@@ -13,7 +13,7 @@
   [![Astro](https://img.shields.io/badge/Astro-v7-FF5D01?logo=astro&logoColor=white)](https://astro.build)
   [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-  [![Tests](https://img.shields.io/badge/unit%20tests-691%20passing-brightgreen?logo=vitest)](./src/__tests__)
+  [![Tests](https://img.shields.io/badge/unit%20tests-694%20passing-brightgreen?logo=vitest)](./src/__tests__)
   [![E2E](https://img.shields.io/badge/e2e-17%20passing-brightgreen?logo=playwright)](./src/__tests__/e2e)
   [![KaTeX](https://img.shields.io/badge/KaTeX-math-329894)](https://katex.org)
 
@@ -35,7 +35,7 @@ Bagian dari [ekosistem disinauni](https://disinauni.my.id) bersama [Belajar C++]
 
 ## Fitur
 
-- **Tebak dulu, baru coba**: di C01–C09 peraga dibuka sebagai panggung. Pelajar menebak sebuah angka, kontrolnya baru terbuka sesudah itu, lalu hasilnya dibandingkan dengan tebakannya
+- **Tebak dulu, baru coba**: di C01–C10, C14, dan C16 peraga dibuka sebagai panggung. Pelajar menebak sebuah angka, kontrolnya baru terbuka sesudah itu, lalu hasilnya dibandingkan dengan tebakannya
 - **Peraga interaktif**: daftar terurut dengan penanda lubang, pohon pilihan yang tumbuh mengikuti pilihanmu, saklar dengan/tanpa pengembalian, batang komplemen, pemangkasan cabang terlarang
 - **Pemeriksaan yang jujur**: umpan balik hanya melaporkan *berapa* yang kurang, bukan *yang mana*, supaya verifikasi tetap milikmu; setiap pelajaran menyebut batas klaimnya sendiri
 - **Bilingual**: seluruh pelajaran tersedia dalam Bahasa Indonesia dan English, dijaga oleh tipe `Terjemahan<T>` sehingga angka jawaban tidak bisa berubah diam-diam saat menerjemahkan
