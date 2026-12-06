@@ -26,14 +26,24 @@ export const lessonC20 = {
   title: 'Rekurensi Pascal: Teorema, Bukan Pola',
   judulLatihan: 'Latihan: Belah, Periksa, Jumlahkan',
 
-  pembuka: [
-    'Tulis C(n,k) untuk n = 0, 1, 2, … dalam baris-baris, dan muncul segitiga yang terkenal: setiap entri adalah jumlah dua entri tepat di atasnya. Godaannya: "polanya jelas, jadi pasti benar." Itu persis kesalahan yang kita bongkar di C17 — melihat beberapa baris cocok adalah memeriksa, bukan membuktikan. Di lesson ini, pola itu akan dijadikan TEOREMA: C(n,k) = C(n−1,k−1) + C(n−1,k).',
-    'Buktinya kombinatorial, dan memakai C04 diam-diam. Tandai satu benda, misalnya benda terakhir. Setiap himpunan k benda dari n MEMUAT benda itu atau TIDAK. Yang memuatnya: sisanya k−1 benda dari n−1 lainnya — C(n−1,k−1). Yang tidak memuatnya: semua k bendanya dari n−1 lainnya — C(n−1,k). Dua kasus itu lepas (tak ada himpunan yang memuat sekaligus tidak memuat) dan menutupi (setiap himpunan pasti salah satunya) — dan HANYA karena itu kita boleh menjumlahkannya. Klik sebuah entri di segitiga untuk melihat pembelahannya.',
+  peraga: {
+    label: 'Peraga: Belah Satu Entri',
+    pemicu: 'Dari Ana, Budi, Cinta, Dedi, dan Eka bisa dibentuk 10 tim berisi 2 orang. Berapa tim yang memuat Eka?',
+    opsiTebakan: [2, 3, 4, 5, 6],
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Segitiga Pascal punya pola yang terkenal. Tapi pola yang kelihatan jelas belum tentu benar.',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan kamu lakukan adalah bukti lesson ini, untuk satu entri: C(5,2) = C(4,1) + C(4,2). Tandai satu benda, di sini Eka. Setiap himpunan k benda dari n MEMUAT benda itu atau TIDAK. Yang memuatnya: sisanya k−1 benda dari n−1 lainnya — C(n−1,k−1). Yang tidak memuatnya: semua k bendanya dari n−1 lainnya — C(n−1,k). Dua kasus itu lepas (tak ada himpunan yang memuat sekaligus tidak memuat) dan menutupi (setiap himpunan pasti salah satunya) — dan HANYA karena itu kita boleh menjumlahkannya. Ini C04 yang dipakai diam-diam.',
+    'Tulis C(n,k) untuk n = 0, 1, 2, … dalam baris-baris, dan muncul segitiga di bawah: setiap entri adalah jumlah dua entri tepat di atasnya. Godaannya: "polanya jelas, jadi pasti benar." Itu persis kesalahan yang kita bongkar di C17 — melihat beberapa baris cocok adalah memeriksa, bukan membuktikan. Pembelahan tadilah yang menjadikan pola itu TEOREMA: C(n,k) = C(n−1,k−1) + C(n−1,k). Klik entri lain di segitiga untuk melihat pembelahannya.',
     'Bukti yang baik adalah rantai: setiap langkah punya alasan, dan alasannya disebut. "Karena lepas dan menutupi, aturan penjumlahan berlaku" adalah langkah dengan alasan; "dijumlahkan saja" bukan. Satu catatan lagi: baris dan posisi di segitiga dihitung mulai 0 — entri paling kiri baris n adalah C(n,0) = 1 — dan kalau kamu menghitung mulai 1, setiap entri akan meleset satu tempat.',
   ] as const,
 
   description:
-    'Buka entri segitiga untuk melihat pembelahannya, susun buktinya langkah demi langkah, uji pembelahan mana yang sah, lalu pakai rekurensinya.',
+    'Tebak dulu di peraga dan belah tim-timnya menurut Eka, lalu buka entri lain di segitiga. Setelah itu susun buktinya langkah demi langkah, uji pembelahan mana yang sah, lalu pakai rekurensinya.',
 
   nama: NAMA,
 

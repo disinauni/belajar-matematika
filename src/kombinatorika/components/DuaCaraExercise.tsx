@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { PohonGanda } from './PohonGanda.js'
+import { PeragaDuaCaraKartu } from './PeragaDuaCaraKartu.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { UjiDuaCaraExercise } from './UjiDuaCaraExercise.js'
 import type { PerbandinganDuaCara } from './UjiDuaCaraExercise.js'
 import { IsianDuaCaraExercise } from './IsianDuaCaraExercise.js'
@@ -23,6 +25,10 @@ export interface DuaCaraExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#90). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function DuaCaraExercise({
@@ -37,7 +43,10 @@ export function DuaCaraExercise({
   bebasPrompt,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: DuaCaraExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [bebasSelesai, setBebasSelesai] = useState(false)
@@ -69,18 +78,34 @@ export function DuaCaraExercise({
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Dua Pohon, Satu Himpunan' : 'Demo: Two Trees, One Set'}</div>
-        <PohonGanda
-          nama={nama}
-          k={k}
-          kiri="panitia-dulu"
-          kanan="ketua-dulu"
-          judulKiri={lang === 'id' ? 'Cara 1: panitia dulu, lalu ketua' : 'Method 1: committee first, then chair'}
-          judulKanan={lang === 'id' ? 'Cara 2: ketua dulu, lalu anggota lain' : 'Method 2: chair first, then the other member'}
-          labelCabangKiri={labelPanitia}
-          labelCabangKanan={labelKetua}
-          lang={lang}
-        />
+        {peraga ? (
+          <>
+            <PeragaDuaCaraKartu
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={nama}
+              opsiTebakan={peraga.opsiTebakan}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Dua Pohon, Satu Himpunan' : 'Demo: Two Trees, One Set'}</div>
+            <PohonGanda
+              nama={nama}
+              k={k}
+              kiri="panitia-dulu"
+              kanan="ketua-dulu"
+              judulKiri={lang === 'id' ? 'Cara 1: panitia dulu, lalu ketua' : 'Method 1: committee first, then chair'}
+              judulKanan={lang === 'id' ? 'Cara 2: ketua dulu, lalu anggota lain' : 'Method 2: chair first, then the other member'}
+              labelCabangKiri={labelPanitia}
+              labelCabangKanan={labelKetua}
+              lang={lang}
+            />
+          </>
+        )}
       </div>
 
       <div data-section="drag" className="mt-4">

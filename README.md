@@ -35,7 +35,7 @@ Bagian dari [ekosistem disinauni](https://disinauni.my.id) bersama [Belajar C++]
 
 ## Fitur
 
-- **Tebak dulu, baru coba**: di C01–C16 (Unit 1 dan Unit 2) peraga dibuka sebagai panggung. Pelajar menebak sebuah angka, kontrolnya baru terbuka sesudah itu, lalu hasilnya dibandingkan dengan tebakannya
+- **Tebak dulu, baru coba**: di C01–C17 dan C19–C21 (Unit 1, Unit 2, dan separuh Unit 3) peraga dibuka sebagai panggung. Pelajar menebak sebuah angka, kontrolnya baru terbuka sesudah itu, lalu hasilnya dibandingkan dengan tebakannya
 - **Peraga interaktif**: daftar terurut dengan penanda lubang, pohon pilihan yang tumbuh mengikuti pilihanmu, saklar dengan/tanpa pengembalian, batang komplemen, pemangkasan cabang terlarang
 - **Pemeriksaan yang jujur**: umpan balik hanya melaporkan *berapa* yang kurang, bukan *yang mana*, supaya verifikasi tetap milikmu; setiap pelajaran menyebut batas klaimnya sendiri
 - **Bilingual**: seluruh pelajaran tersedia dalam Bahasa Indonesia dan English, dijaga oleh tipe `Terjemahan<T>` sehingga angka jawaban tidak bisa berubah diam-diam saat menerjemahkan

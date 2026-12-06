@@ -4,6 +4,8 @@ import type { PotonganArgumen } from './ArgumenKelasExercise.js'
 import { IsianSymExercise } from './IsianSymExercise.js'
 import type { HasilIsianSym } from './IsianSymExercise.js'
 import { PilihanGandaExercise } from './PilihanGandaExercise.js'
+import { PeragaDuaBukti } from './PeragaDuaBukti.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { periksaArgumenPascal } from '../lib/pascal.js'
 import type { IdPotonganPascal } from '../lib/pascal.js'
 import { periksaBuktiAljabar } from '../lib/dua-bukti.js'
@@ -36,6 +38,10 @@ export interface DuaBuktiExerciseProps {
   readonly pgOpsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#90). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 function DaftarPenanda<T extends string>({ judul, penanda, potongan }: { judul: string; penanda: readonly PenandaLangkah<T>[]; potongan: readonly PotonganArgumen<T>[] }) {
@@ -54,7 +60,8 @@ function DaftarPenanda<T extends string>({ judul, penanda, potongan }: { judul: 
 }
 
 export function DuaBuktiExercise(props: DuaBuktiExerciseProps) {
-  const { id, title, description, potonganKombinatorial, potonganAljabar, penandaKombinatorial, penandaAljabar, symPrompt, periksaSym, pgPrompt, pgOpsi, explanation, lang = 'id' } = props
+  const { id, title, description, potonganKombinatorial, potonganAljabar, penandaKombinatorial, penandaAljabar, symPrompt, periksaSym, pgPrompt, pgOpsi, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [kombSelesai, setKombSelesai] = useState(false)
   const [aljSelesai, setAljSelesai] = useState(false)
   const [symBenar, setSymBenar] = useState(false)
@@ -76,6 +83,20 @@ export function DuaBuktiExercise(props: DuaBuktiExerciseProps) {
           </span>
         )}
       </div>
+
+      {peraga && (
+        <div data-section="peraga" className="mb-4">
+          <PeragaDuaBukti
+            label={peraga.label}
+            pemicu={peraga.pemicu}
+            nama={['Ana', 'Budi', 'Cinta', 'Dedi', 'Eka']}
+            kAwal={2}
+            onDicoba={() => setPeragaDicoba(true)}
+            lang={lang}
+          />
+          {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        </div>
+      )}
 
       <div data-section="struk" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div data-kolom="kombinatorial">

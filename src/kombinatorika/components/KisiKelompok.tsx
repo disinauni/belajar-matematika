@@ -26,6 +26,8 @@ export interface KisiKelompokProps {
   /** Judul di atas setiap lajur saat `kumpul` (mis. himpunannya). */
   readonly judulKelompok?: (g: number) => ReactNode
   readonly tinggiKartu?: number
+  /** Lajur yang disorot merah, mis. panitia yang terhitung lebih dari sekali (C19). */
+  readonly lajurMencolok?: (g: number) => boolean
 }
 
 const JARAK = 6
@@ -39,6 +41,7 @@ export function KisiKelompok({
   kolomKumpul,
   judulKelompok,
   tinggiKartu = 34,
+  lajurMencolok,
 }: KisiKelompokProps) {
   const kolom = kumpul ? kolomKumpul : kolomLepas
   const tata = kumpul ? tataKumpul(kelompok, kolomKumpul) : tataLepas(kartu.map((k) => k.kunci), kolomLepas)
@@ -65,7 +68,8 @@ export function KisiKelompok({
               <div
                 aria-hidden="true"
                 data-lajur={anggota.length}
-                className="absolute rounded-lg bg-indigo-100/70 transition-opacity delay-300 duration-500 starting:opacity-0 motion-reduce:transition-none dark:bg-indigo-900/30"
+                {...(lajurMencolok?.(g) ? { 'data-lajur-mencolok': '' } : {})}
+                className={`absolute rounded-lg ${lajurMencolok?.(g) ? 'bg-rose-200/80 ring-2 ring-rose-400 dark:bg-rose-900/40 dark:ring-rose-700' : 'bg-indigo-100/70 dark:bg-indigo-900/30'} transition-opacity delay-300 duration-500 starting:opacity-0 motion-reduce:transition-none`}
                 style={{ width: `calc(${100 / kolom}% - ${JARAK / 2}px)`, left: kiri, top: atas, height: judul + anggota.length * langkah + JARAK / 2 }}
               />
               {judulKelompok && (

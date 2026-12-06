@@ -12,12 +12,14 @@ import { generateHimpunan, labelHimpunan } from '../lib/simetri.js'
 export interface SegitigaPascalProps {
   readonly nama: readonly string[]
   readonly lang?: 'id' | 'en'
+  /** Entri yang sudah terbuka saat muncul, mis. [5, 2] sesudah panggung C20 (#90). */
+  readonly pilihAwal?: readonly [number, number]
 }
 
-export function SegitigaPascal({ nama, lang = 'id' }: SegitigaPascalProps) {
+export function SegitigaPascal({ nama, lang = 'id', pilihAwal }: SegitigaPascalProps) {
   const maks = nama.length
   const segitiga = useMemo(() => Array.from({ length: maks + 1 }, (_, n) => barisPascal(n)), [maks])
-  const [pilih, setPilih] = useState<readonly [number, number] | null>(null)
+  const [pilih, setPilih] = useState<readonly [number, number] | null>(pilihAwal ?? null)
 
   const atas = (n: number, k: number) =>
     pilih !== null && n === pilih[0] - 1 && (k === pilih[1] - 1 || k === pilih[1])

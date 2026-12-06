@@ -9,7 +9,18 @@ export const lessonC19En = {
   title: 'Overcounting: A Mistake You Cannot See in the Answer',
   judulLatihan: 'Exercise: Who Was Counted Twice?',
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: Cards Counted Twice',
+    pemicu: 'Ana and Cinta are women; Budi, Dedi and Fajar are men. We form a committee of 2 with at least one woman. Quick way: choose one woman first (2 ways), then one more person from the 4 who are left (4 ways): 2 × 4 = 8. How many DIFFERENT committees are there really?',
+    opsiTebakan: [6, 7, 8, 10],
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'A wrong answer does not always look wrong.',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What just happened is called overcounting. The "choose one woman first" method quietly adds a role that is not in the problem, the "first" woman, so a committee with two women is counted twice. Now for a bigger problem, the one used in the exercises below.',
     'Ana, Cinta and Eka are women; Budi, Dedi, Fajar and Gilang are men. We form a committee of 2 that includes at least one woman. How many are there?',
     `This solution feels very reasonable: "To make sure there is a woman, first choose one woman: 3 ways. Then choose one more person from the 6 who are left: 6 ways. So 3 × 6 = 18." The number 18 does not look strange. It is not a fraction, not negative, not bigger than all possible committees (${hitungKombinasi(7, 2)}). No alarm goes off.`,
     'And it is wrong. That is what makes overcounting dangerous: it does not produce a strange answer, it produces a reasonable one. There is no sign of it in the number. The only way to catch it is to check the list, object by object, and ask: is there anything I counted more than once? "I checked it and the result makes sense" is not a check.',
@@ -17,7 +28,7 @@ export const lessonC19En = {
   ] as const,
 
   description:
-    'Trace the solution 3 × 6 = 18 for every committee, then let the machine write out the full list and highlight the duplicates. After that, recognise overcounting in a bigger problem, where you can no longer write out the list.',
+    'Guess first in the model and gather the cards by committee. Then trace the 3 × 6 = 18 solution for every committee in the bigger problem, let the machine write out the full list and highlight the duplicates, and recognise overcounting in an even bigger problem, when you can no longer write the list.',
 
   soal: SOAL_C19,
   nama: ['Ana', 'Budi', 'Cinta', 'Dedi', 'Eka', 'Fajar', 'Gilang'] as const,

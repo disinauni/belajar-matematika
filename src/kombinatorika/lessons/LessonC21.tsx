@@ -7,13 +7,8 @@ export function LessonC21({ lang = 'id' }: { readonly lang?: Lang }) {
   const k = lang === 'en' ? lessonC21En : lessonC21
   return (
     <div className="not-prose" data-lesson-island>
-
       <div className="space-y-4">
-        {k.pembuka.map((p, i) => (
-          <p key={i} className="leading-relaxed text-slate-700 dark:text-slate-300">
-            {p}
-          </p>
-        ))}
+        <p className="leading-relaxed text-slate-700 dark:text-slate-300">{k.pengait}</p>
       </div>
 
       <DuaBuktiExercise
@@ -30,6 +25,8 @@ export function LessonC21({ lang = 'id' }: { readonly lang?: Lang }) {
         pgOpsi={k.pgOpsi}
         explanation={k.explanation}
         lang={lang}
+        peraga={k.peraga}
+        sesudahPeraga={k.sesudahPeraga}
       />
     </div>
   )

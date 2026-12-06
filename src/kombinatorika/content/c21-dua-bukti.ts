@@ -31,14 +31,23 @@ export const lessonC21 = {
   title: 'Dua Bukti untuk Satu Identitas',
   judulLatihan: 'Latihan: Satu Identitas, Dua Bukti',
 
-  pembuka: [
-    'Di C20 kita membuktikan C(n,k) = C(n−1,k−1) + C(n−1,k) dengan mencacah: tandai satu benda, belah semua himpunan menurut memuat atau tidak memuatnya. Identitas yang sama bisa juga dibuktikan dengan cara yang sama sekali lain: tulis setiap C sebagai pecahan faktorial, lalu olah aljabarnya sampai kedua ruas sama.',
+  peraga: {
+    label: 'Peraga: Dua Bukti Berdampingan',
+    pemicu: 'Kedua bukti di bawah sama-sama menunjukkan C(5,k) = C(4,k−1) + C(4,k). Untuk k = 0, tim tanpa anggota, bukti mana yang masih berjalan?',
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Satu identitas bisa dibuktikan dengan mencacah, atau dengan mengolah rumus. Apakah keduanya sama kuat?',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Di C20 kita membuktikan C(n,k) = C(n−1,k−1) + C(n−1,k) dengan mencacah: tandai satu benda, belah semua himpunan menurut memuat atau tidak memuatnya. Di sebelahnya tadi, identitas yang sama dibuktikan dengan cara yang sama sekali lain: tulis setiap C sebagai pecahan faktorial, lalu olah aljabarnya sampai kedua ruas sama.',
     'Keduanya bukti penuh. Bukti aljabar sering dianggap "yang sungguhan" dan bukti kombinatorial "cuma penjelasan" — itu keliru. Bedanya ada pada pertanyaan yang dijawab. Bukti kombinatorial menjawab MENGAPA kedua ruas sama: karena keduanya mencacah himpunan yang sama. Bukti aljabar MEMASTIKAN kedua ruas sama, langkah demi langkah, tanpa perlu tahu apa yang dicacah. Yang satu biasanya lebih pendek dan menjelaskan; yang lain lebih mekanis dan bisa dipakai bahkan saat tidak ada cerita pencacahan yang ditemukan — dan untuk sebagian identitas, cerita itu memang sulit ditemukan.',
-    'Bukti aljabar punya jebakannya sendiri. Rumus C(n−1,k−1) = (n−1)! / ((k−1)!(n−k)!) hanya bermakna kalau k ≥ 1 — di k = 0 muncul (−1)!, yang tidak ada. Jadi bukti aljabar harus MENYATAKAN syaratnya (1 ≤ k ≤ n−1) dan menangani tepinya sendiri. Bukti kombinatorial tidak tersandung di sini: "himpunan yang memuat benda terakhir" tetap bermakna di k = 0 — himpunannya kosong. Dan seperti biasa: mencocokkan kedua ruas untuk beberapa n bukan bukti, baik dengan cara mana pun.',
+    'Bukti aljabar punya jebakannya sendiri, dan tadi kamu melihatnya. Rumus C(n−1,k−1) = (n−1)! / ((k−1)!(n−k)!) hanya bermakna kalau k ≥ 1 — di k = 0 muncul (−1)!, yang tidak ada. Jadi bukti aljabar harus MENYATAKAN syaratnya (1 ≤ k ≤ n−1) dan menangani tepinya sendiri. Bukti kombinatorial tidak tersandung di sini: "himpunan yang memuat benda terakhir" tetap bermakna di k = 0 — himpunannya kosong. Dan seperti biasa: mencocokkan kedua ruas untuk beberapa n bukan bukti, baik dengan cara mana pun.',
   ] as const,
 
   description:
-    'Susun kedua bukti untuk identitas yang sama, lihat pertanyaan apa yang dijawab tiap langkahnya, tulis sendiri langkah aljabar terpentingnya, lalu putuskan bukti mana yang menjelaskan dan mana yang memastikan.',
+    'Tebak dulu di peraga, lalu ubah k sampai ke tepi dan lihat bukti mana yang tersandung. Setelah itu susun kedua bukti untuk identitas yang sama, lihat pertanyaan apa yang dijawab tiap langkahnya, tulis sendiri langkah aljabar terpentingnya, lalu putuskan bukti mana yang menjelaskan dan mana yang memastikan.',
 
   potonganKombinatorial: lessonC20.potongan,
 

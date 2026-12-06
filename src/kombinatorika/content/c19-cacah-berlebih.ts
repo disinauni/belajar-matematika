@@ -35,7 +35,18 @@ export const lessonC19 = {
   title: 'Pencacahan Berlebih: Kesalahan yang Tak Terlihat dari Jawabannya',
   judulLatihan: 'Latihan: Siapa yang Terhitung Dua Kali?',
 
-  pembuka: [
+  peraga: {
+    label: 'Peraga: Kartu yang Terhitung Dua Kali',
+    pemicu: 'Ana dan Cinta perempuan; Budi, Dedi, dan Fajar laki-laki. Kita membentuk panitia 2 orang dengan minimal satu perempuan. Cara cepat: pilih satu perempuan dulu (2 cara), lalu satu orang lagi dari 4 sisanya (4 cara): 2 × 4 = 8. Berapa panitia BERBEDA yang sebenarnya ada?',
+    opsiTebakan: [6, 7, 8, 10],
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Jawaban yang salah tidak selalu kelihatan salah.',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan terjadi bernama pencacahan berlebih. Cara "pilih satu perempuan dulu" diam-diam memberi peran yang tidak ada di soal, yaitu perempuan "yang pertama", sehingga panitia dengan dua perempuan terhitung dua kali. Sekarang soal yang lebih besar, yang dipakai latihan di bawah.',
     'Ana, Cinta, dan Eka perempuan; Budi, Dedi, Fajar, dan Gilang laki-laki. Kita membentuk panitia 2 orang yang memuat minimal satu perempuan. Ada berapa?',
     `Penyelesaian ini terasa sangat masuk akal: "Supaya ada perempuan, pilih dulu satu perempuan — 3 cara. Lalu pilih satu orang lagi dari 6 sisanya — 6 cara. Jadi 3 × 6 = 18." Bilangan 18 tidak kelihatan aneh. Ia bukan pecahan, bukan negatif, tidak lebih besar dari semua panitia yang mungkin (${hitungKombinasi(7, 2)}). Tidak ada alarm yang berbunyi.`,
     'Dan ia salah. Inilah yang membuat pencacahan berlebih berbahaya: ia tidak menghasilkan jawaban yang aneh, ia menghasilkan jawaban yang wajar. Tidak ada tanda apa pun di bilangannya — satu-satunya cara menangkapnya adalah memeriksa daftarnya, objek demi objek, dan bertanya: adakah yang saya hitung lebih dari sekali? "Sudah saya periksa dan hasilnya masuk akal" bukan pemeriksaan.',
@@ -43,7 +54,7 @@ export const lessonC19 = {
   ] as const,
 
   description:
-    'Lacak penyelesaian 3 × 6 = 18 untuk setiap panitia, lalu biarkan mesin menuliskan daftar lengkapnya dan menyorot yang ganda. Setelah itu kenali pencacahan berlebih di soal yang lebih besar, ketika kamu tidak bisa lagi menulis daftarnya.',
+    'Tebak dulu di peraga dan kumpulkan kartunya per panitia. Lalu lacak penyelesaian 3 × 6 = 18 untuk setiap panitia di soal yang lebih besar, biarkan mesin menuliskan daftar lengkapnya dan menyorot yang ganda, dan kenali pencacahan berlebih di soal yang lebih besar lagi, ketika kamu tidak bisa lagi menulis daftarnya.',
 
   soal: SOAL_C19,
   nama: NAMA,

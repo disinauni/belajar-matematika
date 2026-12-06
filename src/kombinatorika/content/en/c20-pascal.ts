@@ -11,14 +11,24 @@ export const lessonC20En = {
   title: "Pascal's Recurrence: A Theorem, Not a Pattern",
   judulLatihan: 'Exercise: Split, Check, Add',
 
-  pembuka: [
-    'Write C(n,k) for n = 0, 1, 2, … in rows, and a famous triangle appears: every entry is the sum of the two entries just above it. The temptation: "the pattern is obvious, so it must be true." That is exactly the mistake we took apart in C17: seeing a few rows match is checking, not proving. In this lesson, that pattern becomes a THEOREM: C(n,k) = C(n−1,k−1) + C(n−1,k).',
-    'The proof is combinatorial, and it quietly uses C04. Mark one object, say the last one. Every set of k objects out of n either CONTAINS that object or does NOT. The ones that contain it: the other k−1 objects come from the remaining n−1, giving C(n−1,k−1). The ones that do not contain it: all k objects come from the remaining n−1, giving C(n−1,k). Those two cases are disjoint (no set both contains and does not contain it) and cover everything (every set is one of them), and ONLY because of that may we add them. Click an entry in the triangle to see its split.',
+  peraga: {
+    label: 'Demo: Split One Entry',
+    pemicu: 'From Ana, Budi, Cinta, Dedi and Eka you can form 10 teams of 2. How many of those teams include Eka?',
+    opsiTebakan: [2, 3, 4, 5, 6],
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Pascal\'s triangle has a famous pattern. But a pattern that looks obvious is not necessarily true.',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What you just did is this lesson\'s proof, for one entry: C(5,2) = C(4,1) + C(4,2). Mark one object, here Eka. Every set of k objects out of n either CONTAINS that object or does NOT. The ones that contain it: the other k−1 objects come from the remaining n−1, giving C(n−1,k−1). The ones that do not contain it: all k objects come from the remaining n−1, giving C(n−1,k). Those two cases are disjoint (no set both contains and does not contain it) and cover everything (every set is one of them), and ONLY because of that may we add them. This is C04, quietly at work.',
+    'Write C(n,k) for n = 0, 1, 2, … in rows, and the triangle below appears: every entry is the sum of the two entries just above it. The temptation: "the pattern is obvious, so it must be true." That is exactly the mistake we took apart in C17: seeing a few rows match is checking, not proving. It is the split you just made that turns the pattern into a THEOREM: C(n,k) = C(n−1,k−1) + C(n−1,k). Click another entry in the triangle to see its split.',
     'A good proof is a chain: every step has a reason, and the reason is stated. "Because they are disjoint and cover everything, the addition rule applies" is a step with a reason; "just add them" is not. One more note: the rows and positions in the triangle are counted from 0 (the leftmost entry of row n is C(n,0) = 1), and if you count from 1, every entry will be off by one place.',
   ] as const,
 
   description:
-    'Open entries of the triangle to see their split, build the proof step by step, test which splits are valid, then use the recurrence.',
+    'Guess first in the model and split the teams by Eka, then open other entries in the triangle. After that, build the proof step by step, test which splits are valid, and then use the recurrence.',
 
   nama: ['Ana', 'Budi', 'Cinta', 'Dedi', 'Eka', 'Fajar'] as const,
 

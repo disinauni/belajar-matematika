@@ -33,15 +33,24 @@ export const lessonC17 = {
   title: 'Mencacah Dua Cara: Hasilnya Wajib Sama',
   judulLatihan: 'Latihan: Satu Himpunan, Dua Cara Mencacah',
 
-  pembuka: [
-    `Dari ${NAMA.length} orang — ${NAMA.join(', ')} — kita membentuk panitia 2 orang, dan salah satunya jadi ketua. Ada dua cara alami untuk mendaftar semua kemungkinannya. Cara pertama: pilih dulu panitianya, baru tentukan siapa ketuanya. Cara kedua: pilih dulu ketuanya, baru pilih satu anggota lain dari sisanya. Peraga di bawah menggambar keduanya sebagai dua pohon — tanpa angka dulu.`,
-    'Perhatikan apa yang terjadi saat kamu menyorot satu objek: objek yang sama persis muncul di pohon sebelah. Setiap objek di pohon kiri ada di pohon kanan, dan sebaliknya. Itu artinya kedua cara mencacah HIMPUNAN YANG SAMA. Dan kalau dua cara mencacah himpunan yang sama, hasilnya wajib sama — tanpa perlu dihitung. Kesamaan angkanya bukan kebetulan yang menyenangkan, bukan juga sekadar "cara memeriksa jawaban". Ia sebuah bukti: k × C(n,k) dan n × C(n−1,k−1) adalah dua tulisan untuk bilangan yang sama.',
+  peraga: {
+    label: 'Peraga: Satu Tumpuk Kartu, Dua Cara Menyusun',
+    pemicu: 'Setiap kartu adalah panitia 2 orang dari Ana, Budi, Cinta, dan Dedi beserta ketuanya (★). Disusun per panitia, kartunya membentuk 6 lajur berisi 2. Kalau disusun per ketua, ada 4 lajur. Berapa kartu di setiap lajur?',
+    opsiTebakan: [1, 2, 3, 4, 6],
+  },
+
+  /** Pengait di atas latihan (#90): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Ada dua cara alami untuk mendaftar panitia beserta ketuanya: panitianya dulu, atau ketuanya dulu.',
+
+  /** Prosa "yang barusan terjadi" (#90), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Kartu-kartu tadi tidak berubah sama sekali; yang berubah hanya cara menyusunnya. Setiap objek di cara pertama ada di cara kedua, dan sebaliknya. Itu artinya kedua cara mencacah HIMPUNAN YANG SAMA. Dan kalau dua cara mencacah himpunan yang sama, hasilnya wajib sama — tanpa perlu dihitung. Kesamaan 6 × 2 dan 4 × 3 bukan kebetulan yang menyenangkan, bukan juga sekadar "cara memeriksa jawaban". Ia sebuah bukti: k × C(n,k) dan n × C(n−1,k−1) adalah dua tulisan untuk bilangan yang sama.',
     'Hati-hati dengan godaan yang paling umum di sini. Mencoba n = 3, 4, 5 lalu melihat angkanya cocok terasa meyakinkan — tapi itu memeriksa beberapa kasus, bukan membuktikan. Ada tiga hal yang berbeda: MENGUKUR satu kasus, MEMERIKSA banyak kasus, dan MEMBUKTIKAN untuk semua kasus. Bahkan mesin di bawah, yang memeriksa setiap n sampai 6, masih ada di golongan kedua. Yang membawa kita ke golongan ketiga adalah sebuah kalimat: "kedua cara mencacah himpunan yang sama" — kalimat itu benar untuk n berapa pun, tanpa perlu mencobanya.',
     'Kebalikannya juga penting: dua cacah yang KEBETULAN sama belum tentu mencacah himpunan yang sama. Mesin akan menunjukkan satu cara ketiga yang angkanya cocok persis, padahal objek yang dicacahnya lain sama sekali. Angka yang sama tidak membuktikan apa-apa; himpunan yang sama membuktikan segalanya.',
   ] as const,
 
   description:
-    'Sorot objek di kedua pohon dan pastikan sendiri setiap objek muncul di keduanya. Lalu biarkan mesin membandingkan HIMPUNAN-nya (bukan angkanya), susun kalimat buktinya, dan jelaskan dengan kata-katamu sendiri.',
+    'Tebak dulu di peraga, lalu susun ulang kartu yang sama menurut ketuanya. Setelah itu biarkan mesin membandingkan HIMPUNAN-nya (bukan angkanya), susun kalimat buktinya, dan jelaskan dengan kata-katamu sendiri.',
 
   nama: NAMA,
   k: 2,
