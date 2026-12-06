@@ -18,15 +18,24 @@ export const lessonC12 = {
   title: 'Faktorial Sebagai Definisi Rekursif; 0! = 1 Sebagai Konsekuensi',
   judulLatihan: 'Latihan: Turunkan Basis, Pilihan Ganda, Uji Tuntas',
 
-  pembuka: [
-    'Di lesson sebelumnya kamu sudah pakai n! — termasuk 0! = 1 — tanpa dipertanyakan lebih jauh. Tapi kenapa PERSIS 1? Bukan 0, bukan angka lain? Jawabannya bukan kesepakatan sewenang-wenang yang harus dihafal. Ada satu aturan yang sudah kamu kenal — n! = n × (n−1)! — dan 1 adalah satu-satunya angka yang membuat aturan itu tetap benar. Itu bukan pilihan, itu konsekuensi.',
+  peraga: {
+    label: 'Peraga: Tangga Faktorial',
+    pemicu: 'Kamu sudah tahu 5! = 120. Berapa 0!, faktorial dari nol?',
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Menyusun lima benda, empat benda, tiga benda... lalu menyusun nol benda. Apakah itu masih masuk akal?',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan terjadi: setiap anak tangga turun berarti membagi, karena aturan n! = n × (n−1)! dibaca terbalik menjadi (n−1)! = n! ÷ n. Dari 1! ke 0!, aturan yang sama memberi 1 ÷ 1 = 1. Jadi 0! = 1 bukan kesepakatan sewenang-wenang yang harus dihafal; 1 adalah satu-satunya angka yang membuat aturan itu tetap benar. Itu bukan pilihan, itu konsekuensi.',
     'Tegaskan langsung satu godaan yang wajar tapi keliru: 0! BUKAN 0. "Tidak ada apa-apa untuk disusun" terdengar seperti alasan kuat untuk jawaban 0 — tapi menyusun NOL benda tetap punya TEPAT SATU cara: tidak melakukan apa-apa sama sekali. Satu cara, bukan nol cara.',
-    'Mungkin kamu curiga: kalau n! didefinisikan pakai n! yang lebih kecil (n! = n × (n−1)!), bukankah itu mendefinisikan sesuatu dengan dirinya sendiri — muter-muter tanpa akhir? Tidak, selama ada titik BERHENTI. Definisi rekursif yang sehat selalu punya basis — satu titik di mana ia berhenti memanggil dirinya sendiri dan langsung menjawab. Tangga di bawah menunjukkan langsung titik berhentinya.',
+    'Mungkin kamu curiga: kalau n! didefinisikan pakai n! yang lebih kecil (n! = n × (n−1)!), bukankah itu mendefinisikan sesuatu dengan dirinya sendiri — muter-muter tanpa akhir? Tidak, selama ada titik BERHENTI. Definisi rekursif yang sehat selalu punya basis — satu titik di mana ia berhenti memanggil dirinya sendiri dan langsung menjawab. Tangga tadi menunjukkan langsung titik berhentinya.',
     '1! dan 0! bukan dua kasus terpisah yang kebetulan beda nilai — keduanya konsekuensi dari ATURAN YANG SAMA, cuma diterapkan di titik yang berbeda pada tangga yang sama.',
   ] as const,
 
   description:
-    'Coba peraga tangga di bawah — tebak dulu anak tangga terakhir sebelum melihat jawabannya. Lalu susun sendiri langkah yang menurunkan 0!=1, jawab satu soal pilihan ganda, dan uji tuntas apakah aturan rekursifnya berlaku luas.',
+    'Tebak dulu 0! di peraga, lalu turuni tangganya satu anak tangga sekali klik. Setelah itu susun sendiri langkah yang menurunkan 0!=1, jawab satu soal pilihan ganda, dan uji tuntas apakah aturan rekursifnya berlaku luas.',
 
   strukSeed: 1,
 

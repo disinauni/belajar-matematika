@@ -8,15 +8,25 @@ export const lessonC15En = {
   title: 'The Notation C(n,k) and the Symmetry C(n,k) = C(n,n−k)',
   judulLatihan: 'Exercise: One Choice, Two Ways to Read It',
 
-  pembuka: [
+  peraga: {
+    label: 'Demo: Who Gets in the Car',
+    pemicu: 'There are 5 people and a car that seats 2. There are 10 ways to choose the 2 who go. How many ways are there to choose the 3 who stay?',
+    opsiTebakan: [5, 10, 15, 20, 30, 60],
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'One car, five people, and not everyone can go.',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Every time you choose the 2 people who go, you have at the same time, with no extra effort, decided the 3 people who stay. And the other way round: point to the 3 who stay, and the 2 who go are already fixed. That is why no card was added or removed just now. The number of ways to choose the 2 who go MUST equal the number of ways to choose the 3 who stay. Not because the formula happens to match, but because every choice on one side has exactly one partner on the other side.',
     'The number of sets of k objects that can be chosen from n objects has a name: C(n,k). You will see it written in three ways: C(n,k), ⁿCₖ, and n over k in big brackets. These are NOT three different things; they are one and the same number written three ways, like "five", "5" and "V".',
-    'Now picture 5 people and a car that seats 2. Every time you choose the 2 people who go, you have at the same time, with no extra effort, decided the 3 people who stay. And the other way round: point to the 3 who stay, and the 2 who go are already fixed. One choice, two ways to read it. That is why the number of ways to choose the 2 who go MUST equal the number of ways to choose the 3 who stay. Not because the formula happens to match, but because every choice on one side has exactly one partner on the other side.',
-    'What if nobody goes at all? That is still one valid choice: "everyone stays". So C(n,0) = 1, not 0, exactly like C(n,n) = 1, "everyone goes". You can slide the model below down to k = 0 to see it.',
+    'What if nobody goes at all? That is still one valid choice: "everyone stays". So C(n,0) = 1, not 0, exactly like C(n,n) = 1, "everyone goes". You can slide the model above down to k = 0 to see it.',
     'Careful: the pairing "those who go ↔ those who stay" only works for SETS. As soon as order matters (arrangements, P), choosing 2 people to sit in order is no longer equivalent to choosing 3 people in order, because the three who stay are not being arranged. The machine below will ask you to test both claims yourself.',
   ] as const,
 
   description:
-    'Click a row in the left panel and find its partner on the right; slide k down to 0. Then test the symmetry claim exhaustively, for C and for P, match each notation with its sentence, and choose the true statement.',
+    'Guess first in the model, then highlight who stays and look at the cards; after that slide k down to 0. Then test the symmetry claim exhaustively, for C and for P, match each notation with its sentence, and choose the true statement.',
 
   namaPeraga: ['Ana', 'Budi', 'Cinta', 'Dedi', 'Eka'] as const,
   kPeragaAwal: 2,

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaDudukBerurutan } from './PeragaDudukBerurutan.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { PenempatanBerurutan } from './PenempatanBerurutan.js'
 import { FaktorTurunExercise } from './FaktorTurunExercise.js'
 import { PrediksiNumerikExercise } from './PrediksiNumerikExercise.js'
@@ -27,6 +29,10 @@ export interface PermutasiRExerciseProps {
   readonly pgOpsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#88). Tanpa prop ini peraga lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function PermutasiRExercise({
@@ -44,7 +50,10 @@ export function PermutasiRExercise({
   pgOpsi,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: PermutasiRExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const n = namaPeraga.length
   const [r, setR] = useState(rPeragaAwal)
   const [strukSelesai, setStrukSelesai] = useState(false)
@@ -77,20 +86,39 @@ export function PermutasiRExercise({
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: r Kursi dari n Orang' : 'Demo: r Seats for n People'}</div>
-        <div className="mb-3 flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-          <span>{lang === 'id' ? `${n} orang, kursi:` : `${n} people, seats:`}</span>
-          <button type="button" data-r-kurang className={stepBtn} disabled={r <= 1} onClick={() => setR((v) => Math.max(1, v - 1))}>
-            −
-          </button>
-          <span data-r-peraga={r} className="w-6 text-center font-semibold">
-            {r}
-          </span>
-          <button type="button" data-r-tambah className={stepBtn} disabled={r >= n} onClick={() => setR((v) => Math.min(n, v + 1))}>
-            +
-          </button>
-        </div>
-        <PenempatanBerurutan key={r} nama={namaPeraga} r={r} tampilkanBentukFaktorial lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaDudukBerurutan
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={namaPeraga}
+              r={rPeragaAwal}
+              opsiTebakan={peraga.opsiTebakan}
+              tampilkanBentukFaktorial
+              bisaUbahR
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: r Kursi dari n Orang' : 'Demo: r Seats for n People'}</div>
+            <div className="mb-3 flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+              <span>{lang === 'id' ? `${n} orang, kursi:` : `${n} people, seats:`}</span>
+              <button type="button" data-r-kurang className={stepBtn} disabled={r <= 1} onClick={() => setR((v) => Math.max(1, v - 1))}>
+                −
+              </button>
+              <span data-r-peraga={r} className="w-6 text-center font-semibold">
+                {r}
+              </span>
+              <button type="button" data-r-tambah className={stepBtn} disabled={r >= n} onClick={() => setR((v) => Math.min(n, v + 1))}>
+                +
+              </button>
+            </div>
+            <PenempatanBerurutan key={r} nama={namaPeraga} r={r} tampilkanBentukFaktorial lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

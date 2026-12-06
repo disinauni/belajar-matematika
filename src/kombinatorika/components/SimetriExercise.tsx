@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaIkutTinggal } from './PeragaIkutTinggal.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { DaftarBerpasangan } from './DaftarBerpasangan.js'
 import { UjiSimetriExercise } from './UjiSimetriExercise.js'
 import { CocokTripelExercise } from './CocokTripelExercise.js'
@@ -22,6 +24,10 @@ export interface SimetriExerciseProps {
   readonly pgOpsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#88). Tanpa prop ini peraga lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function SimetriExercise({
@@ -36,7 +42,10 @@ export function SimetriExercise({
   pgOpsi,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: SimetriExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [cocokSelesai, setCocokSelesai] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
@@ -65,8 +74,25 @@ export function SimetriExercise({
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Yang Ikut dan Yang Tinggal' : 'Demo: Going and Staying'}</div>
-        <DaftarBerpasangan nama={namaPeraga} kAwal={kPeragaAwal} lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaIkutTinggal
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={namaPeraga}
+              kAwal={kPeragaAwal}
+              opsiTebakan={peraga.opsiTebakan}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Yang Ikut dan Yang Tinggal' : 'Demo: Going and Staying'}</div>
+            <DaftarBerpasangan nama={namaPeraga} kAwal={kPeragaAwal} lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="drag" className="mt-4">

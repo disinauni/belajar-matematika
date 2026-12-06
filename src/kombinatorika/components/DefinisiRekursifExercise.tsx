@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PeragaTanggaTurun } from './PeragaTanggaTurun.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import type { OpsiPG } from '../lib/pilihan-ganda.js'
 import { TanggaRekursif } from './TanggaRekursif.js'
 import { TurunkanBasisExercise } from './TurunkanBasisExercise.js'
@@ -23,6 +25,10 @@ export interface DefinisiRekursifExerciseProps {
   readonly pgOpsi: readonly OpsiPG[]
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#88). Tanpa prop ini peraga lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function DefinisiRekursifExercise({
@@ -34,7 +40,10 @@ export function DefinisiRekursifExercise({
   pgOpsi,
   explanation,
   lang = 'id',
+  peraga,
+  sesudahPeraga,
 }: DefinisiRekursifExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [pgBenar, setPgBenar] = useState(false)
   const [dragBenar, setDragBenar] = useState(false)
@@ -61,10 +70,19 @@ export function DefinisiRekursifExercise({
       </div>
 
       <div data-section="peraga">
-        <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {lang === 'id' ? 'Peraga: Tangga Rekursif' : 'Demo: Recursive Staircase'}
-        </div>
-        <TanggaRekursif lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaTanggaTurun label={peraga.label} pemicu={peraga.pemicu} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {lang === 'id' ? 'Peraga: Tangga Rekursif' : 'Demo: Recursive Staircase'}
+            </div>
+            <TanggaRekursif lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

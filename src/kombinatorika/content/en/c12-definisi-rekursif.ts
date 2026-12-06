@@ -7,15 +7,24 @@ export const lessonC12En = {
   title: 'The Factorial as a Recursive Definition; 0! = 1 as a Consequence',
   judulLatihan: 'Exercise: Derive the Base Case, Multiple Choice, Exhaustive Test',
 
-  pembuka: [
-    'In the previous lesson you already used n!, including 0! = 1, without questioning it further. But why EXACTLY 1? Not 0, not some other number? The answer is not an arbitrary agreement you have to memorise. There is one rule you already know, n! = n × (n−1)!, and 1 is the only number that keeps that rule true. It is not a choice; it is a consequence.',
+  peraga: {
+    label: 'Demo: Factorial Staircase',
+    pemicu: 'You already know 5! = 120. What is 0!, the factorial of zero?',
+  },
+
+  /** Pengait di atas latihan (#88): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Arranging five things, four things, three things... then arranging zero things. Does that still make sense?',
+
+  /** Prosa "yang barusan terjadi" (#88), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What just happened: every step down means dividing, because the rule n! = n × (n−1)! read backwards becomes (n−1)! = n! ÷ n. From 1! to 0!, the same rule gives 1 ÷ 1 = 1. So 0! = 1 is not an arbitrary agreement you have to memorise; 1 is the only number that keeps the rule true. It is not a choice; it is a consequence.',
     'Let us face one natural but mistaken temptation head on: 0! is NOT 0. "There is nothing to arrange" sounds like a strong reason for the answer 0. But arranging ZERO objects still has EXACTLY ONE way: doing nothing at all. One way, not zero ways.',
-    'You might be suspicious: if n! is defined using a smaller n! (n! = n × (n−1)!), is that not defining something by itself, going round in circles forever? No, as long as there is a point where it STOPS. A healthy recursive definition always has a base case: one point where it stops calling itself and answers directly. The staircase below shows exactly where it stops.',
+    'You might be suspicious: if n! is defined using a smaller n! (n! = n × (n−1)!), is that not defining something by itself, going round in circles forever? No, as long as there is a point where it STOPS. A healthy recursive definition always has a base case: one point where it stops calling itself and answers directly. The staircase you just walked down shows exactly where it stops.',
     '1! and 0! are not two separate cases that happen to have different values. Both are consequences of THE SAME RULE, just applied at different points on the same staircase.',
   ] as const,
 
   description:
-    'Try the staircase model below; guess the last step before you see the answer. Then put together the steps that derive 0!=1 yourself, answer one multiple-choice question, and test exhaustively whether the recursive rule holds widely.',
+    'Guess 0! first in the model, then walk down the staircase one step per click. After that, put together the steps that derive 0!=1 yourself, answer one multiple-choice question, and test exhaustively whether the recursive rule holds widely.',
 
   strukSeed: 1,
 
