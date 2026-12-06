@@ -26,14 +26,24 @@ export const lessonC22 = {
   title: 'Teorema Binomial: Koefisien sebagai Cacah',
   judulLatihan: 'Latihan: Koefisien Itu Mencacah Apa?',
 
-  pembuka: [
-    'Kalikan (a+b)(a+b)(a+b) tanpa menggabungkan apa pun. Setiap suku hasilnya lahir dari satu keputusan per kurung: ambil a atau ambil b. Tiga kurung, dua pilihan masing-masing — 2 × 2 × 2 = 8 suku, persis aturan perkalian C03. Suku "aba" berarti: a dari kurung pertama, b dari kurung kedua, a dari kurung ketiga.',
-    'Sekarang kumpulkan suku yang sama. "aab", "aba", dan "baa" semuanya a²b — jadi koefisien a²b adalah 3, karena ADA TIGA suku seperti itu. Dan berapa banyak suku dengan tepat k huruf b? Sebanyak cara memilih k kurung (dari n) yang menyumbang b: C(n,k). Itulah teorema binomial: koefisien a^(n−k) b^k di (a+b)ⁿ adalah C(n,k) — bukan karena ia "ada di segitiga Pascal", tetapi karena ia MENCACAH sesuatu. Bahwa angkanya sama dengan segitiga adalah akibat, bukan sebab.',
-    'Dua hal kecil yang sering tergelincir. Pertama, (a+b)² BUKAN a² + b²: jabarannya punya empat suku — aa, ab, ba, bb — dan dua yang di tengah tidak hilang. Kedua, di setiap suku pangkat a dan b selalu berjumlah n: kalau b naik satu, a turun satu. Dan sukunya diberi nomor mulai k = 0 (a pangkat n, tanpa b) — seperti baris dan posisi di segitiga.',
+  peraga: {
+    label: 'Peraga: Delapan Kartu, Empat Lajur',
+    pemicu: 'Setiap kartu di bawah adalah satu suku jabaran (a+b)(a+b)(a+b) sebelum apa pun digabungkan; warna huruf menunjukkan kurung asalnya. Kalau suku sejenis dikumpulkan, berapa koefisien a²b?',
+    opsiTebakan: [1, 2, 3, 4],
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Apa yang sebenarnya terjadi saat (a+b) dikalikan dengan dirinya sendiri?',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Yang barusan kamu lihat: setiap suku hasil kali lahir dari satu keputusan per kurung, ambil a atau ambil b. Tiga kurung, dua pilihan masing-masing — 2 × 2 × 2 = 8 suku, persis aturan perkalian C03. Suku "aba" berarti: a dari kurung pertama, b dari kurung kedua, a dari kurung ketiga.',
+    'Lalu suku sejenis berkumpul. "aab", "aba", dan "baa" semuanya a²b — jadi koefisien a²b adalah 3, karena lajurnya berisi TIGA kartu. Dan berapa banyak suku dengan tepat k huruf b? Sebanyak cara memilih k kurung (dari n) yang menyumbang b: C(n,k). Itulah teorema binomial: koefisien a^(n−k) b^k di (a+b)ⁿ adalah C(n,k) — bukan karena ia "ada di segitiga Pascal", tetapi karena ia MENCACAH sesuatu. Bahwa angkanya sama dengan segitiga adalah akibat, bukan sebab.',
+    'Dua hal kecil yang sering tergelincir. Pertama, (a+b)² BUKAN a² + b²: jabarannya punya empat suku — aa, ab, ba, bb — dan dua yang di tengah tidak hilang. Kedua, di setiap suku pangkat a dan b selalu berjumlah n: kalau b naik satu, a turun satu. Dan sukunya diberi nomor mulai k = 0 (a pangkat n, tanpa b) — seperti baris dan posisi di segitiga. Peraga di bawah memperlihatkan hal yang sama untuk n lain.',
   ] as const,
 
   description:
-    'Lihat 2ⁿ suku jabaran berkumpul jadi koefisien, temukan sendiri setiap suku yang menyusun satu koefisien, tulis jabaran (a+b)⁴, lalu hitung satu koefisien tanpa menjabarkan.',
+    'Tebak dulu di peraga dan kumpulkan kartu sukunya, lalu lihat 2ⁿ suku untuk n lain. Setelah itu temukan sendiri setiap suku yang menyusun satu koefisien, tulis jabaran (a+b)⁴, lalu hitung satu koefisien tanpa menjabarkan.',
 
   strukN: N_STRUK,
   strukK: K_STRUK,

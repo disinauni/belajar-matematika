@@ -9,14 +9,23 @@ export const lessonC18En = {
   title: 'Bijective Arguments: Pairing Up, Not Calculating',
   judulLatihan: "Exercise: Pair Up, Don't Calculate",
 
-  pembuka: [
-    'In C17 we proved that two counts are equal because both count the same set. Now the situation is different: two DIFFERENT sets, for example committees of 1 person from Ana, Budi, Cinta, Dedi, and groups of 3 people from them. How do you prove they are equally many without calculating a single thing? The answer: pair them up.',
-    'A pairing proves "equally many" if it meets two conditions. ONE-TO-ONE: no two objects on the left land on the same object on the right. ONTO: no object on the right is left without a partner. If it is only one-to-one, you only know the left is not bigger than the right; if it is only onto, you only know the reverse. Both at once, and only then, gives equally many. (You already did this in C15 without the name: pairing a set with its complement.)',
+  peraga: {
+    label: 'Demo: People and Chairs',
+    pemicu: 'In a room, people and chairs are scattered all over the place. Without counting: which are there more of?',
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Two collections of things can be compared without counting a single one.',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What just happened is a pairing: nothing was counted, every person was simply paired with one chair. In C17 we proved that two counts are equal because both count the same set. Now the situation is different: two DIFFERENT sets, for example committees of 1 person from Ana, Budi, Cinta, Dedi, and groups of 3 people from them. The way to prove they are equally many is the same as in the room: pair them up.',
+    'A pairing proves "equally many" if it meets two conditions, and you just saw both in the room. ONE-TO-ONE: no two objects on the left land on the same object on the right (no two people on one chair). ONTO: no object on the right is left without a partner (no empty chair). If it is only one-to-one, you only know the left is not bigger than the right; if it is only onto, you only know the reverse. Both at once, and only then, gives equally many. (You already did this in C15 without the name: pairing a set with its complement.)',
     'What you hand in for this lesson is not a number but a RULE for pairing. And the rule does not have to be "natural". A pairing that looks odd is still valid as long as it is one-to-one and onto; on the other hand, a pairing that looks neat can still collide in a case you did not try. That is why the rule is handed to the machine, which runs it on every small case at once.',
   ] as const,
 
   description:
-    'Draw lines until every committee has exactly one partner. Then choose a rule the machine can run for every n, put together the statement of the proof, and explain why the rule holds for any n.',
+    'Guess first in the model and ask the audience to sit. Then draw lines until every committee has exactly one partner, choose a rule the machine can run for every n, put together the statement of the proof, and explain why the rule holds for any n.',
 
   nama: ['Ana', 'Budi', 'Cinta', 'Dedi'] as const,
   k: 1,

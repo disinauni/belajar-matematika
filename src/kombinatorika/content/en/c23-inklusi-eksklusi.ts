@@ -8,14 +8,24 @@ export const lessonC23En = {
   title: 'Inclusion–Exclusion: Removing What Was Counted Twice',
   judulLatihan: 'Exercise: Every Region Exactly Once',
 
-  pembuka: [
-    'A class has three clubs. 12 students are in Music, 10 in Sports, 8 in Art. How many students are in at least one club? Adding 12 + 10 + 8 = 30 is overcounting in the style of C19: students in two clubs are counted twice, those in all three are counted three times. And 30 does not look strange.',
+  peraga: {
+    label: 'Demo: How Often Is Each Region Counted?',
+    pemicu: '12 students are in Music, 10 in Sports, 8 in Art. The three single terms are already on: 12 + 10 + 8 = 30, and the ×n number in each region shows how many times that region has been counted. How many students are in at least one club?',
+    opsiTebakan: [18, 20, 24, 30],
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'A class has three clubs, and some students are in more than one.',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Adding 12 + 10 + 8 = 30 is overcounting in the style of C19: students in two clubs are counted twice, those in all three are counted three times. And 30 does not look strange.',
     'The fix comes in stages. Subtract every intersection of two sets: now students in exactly two clubs are counted once again. But look at what happens to a student in ALL THREE: they are in all three single terms (+3) and in all three pairwise intersection terms (−3). They drop to 0, lost from the count. The term +|M∩S∩A| brings them back. That is the whole reason for the ± signs: every term corrects the wrong count left by the stage before, not a pattern to memorise.',
-    'This is also the end of the "or" story from C04: the addition rule only holds for cases that are disjoint. If the cases overlap, the price of the overlap has to be paid: subtracted, then corrected again. Switch the terms on in the model and watch the ×n number in each region: the formula is right exactly when every region is counted exactly once.',
+    'This is also the end of the "or" story from C04: the addition rule only holds for cases that are disjoint. If the cases overlap, the price of the overlap has to be paid: subtracted, then corrected again. The formula is right exactly when every region is counted exactly once, which is what you just reached in the model.',
   ] as const,
 
   description:
-    'Switch on term after term and see how many times each region is counted, explain why the triple intersection is added back, write the general form, test your understanding on four sets, then build your own Venn diagram.',
+    'Guess first in the model, then switch on term after term until every region is counted exactly once. After that, explain why the triple intersection is added back, write the general form, test your understanding on four sets, then build your own Venn diagram.',
 
   nama: ['Music', 'Sports', 'Art'] as const,
   wilayah: lessonC23.wilayah,

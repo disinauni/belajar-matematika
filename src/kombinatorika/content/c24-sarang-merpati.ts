@@ -26,14 +26,23 @@ export const lessonC24 = {
   title: 'Prinsip Sarang Merpati: Ada, Tanpa Tahu yang Mana',
   judulLatihan: 'Latihan: Pasti Ada — tapi yang Mana?',
 
-  pembuka: [
-    'Sampai C23, setiap pertanyaan berbentuk "berapa banyak?". Pertanyaan kali ini lain: 7 merpati masuk ke 6 sarang. Apakah PASTI ada sarang yang berisi minimal dua merpati? Kita tidak akan menghitung berapa banyak penempatan yang punya sarang ganda — kita hanya ingin tahu apakah SEMUA penempatan punya.',
+  peraga: {
+    label: 'Peraga: Sebar Merpatinya',
+    pemicu: 'Ada 7 merpati dan 6 sarang. Bisakah kamu menaruh semua merpati tanpa ada sarang yang berisi dua?',
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'Sampai C23, setiap pertanyaan berbentuk "berapa banyak?". Pertanyaan kali ini lain.',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'Pertanyaan tadi bukan "berapa banyak?", tetapi "apakah PASTI?". Kita tidak menghitung berapa banyak penempatan yang punya sarang ganda — kita hanya ingin tahu apakah SEMUA penempatan punya. Percobaanmu berakhir dengan sarang ganda. Tapi percobaanmu bukan semua penempatan.',
     'Mesin di bawah mencoba ratusan penempatan, separuhnya sengaja disebar sejauh mungkin. Dengan 7 merpati dan 6 sarang, setiap percobaan punya sarang ganda. Tapi perhatikan kejujuran mesinnya: ratusan percobaan bukan semua penempatan, dan mesin tidak bisa membuktikan "selalu". Sebaliknya, beri sarang yang cukup — dan mesin langsung menemukan satu penempatan tanpa sarang ganda. Satu contoh cukup untuk MENYANGKAL; tak ada jumlah contoh yang cukup untuk MEMBUKTIKAN.',
     'Buktinya memakai cara yang belum pernah kita pakai di cabang ini: bukti tak langsung. ANDAIKAN kebalikannya benar — tidak ada sarang ganda, jadi setiap sarang berisi paling banyak satu merpati. Kalau begitu (jika–maka), banyak merpati paling banyak 6 × 1 = 6. Padahal ada 7. Pengandaian itu membawa kita ke hal yang mustahil, jadi pengandaian itu salah: pasti ada sarang ganda. Dan perhatikan apa yang TIDAK dikatakan bukti ini: ia tidak menyebut sarang yang mana, atau merpati yang mana. Ia hanya menjamin bahwa ada.',
   ] as const,
 
   description:
-    'Lihat mesin gagal membuktikan tapi berhasil menyangkal, susun argumen "andaikan kebalikannya", bedakan "ada" dari "yang mana", lalu temukan sendiri merpati dan sarangnya di soal bilangan.',
+    'Tebak dulu di peraga dan coba sebar merpatinya sendiri. Lalu lihat mesin gagal membuktikan tapi berhasil menyangkal, susun argumen "andaikan kebalikannya", bedakan "ada" dari "yang mana", lalu temukan sendiri merpati dan sarangnya di soal bilangan.',
 
   potongan: [
     { id: 'andaikan', teks: 'Andaikan tidak ada sarang berisi 2 merpati atau lebih — setiap sarang berisi paling banyak 1.' },

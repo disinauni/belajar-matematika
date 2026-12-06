@@ -5,6 +5,8 @@ import type { OpsiAturan } from './UjiAturanExercise.js'
 import { ArgumenKelasExercise } from './ArgumenKelasExercise.js'
 import type { PotonganArgumen } from './ArgumenKelasExercise.js'
 import { RefleksiBebas } from './RefleksiBebas.js'
+import { PeragaPenontonKursi } from './PeragaPenontonKursi.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { periksaArgumenBijeksi } from '../lib/bijeksi.js'
 import type { IdPotonganBijeksi } from '../lib/bijeksi.js'
 
@@ -24,9 +26,14 @@ export interface BijeksiExerciseProps {
   readonly bebasPrompt: string
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#92). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string }
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
-export function BijeksiExercise({ id, title, description, nama, k, aturan, potongan, bebasPrompt, explanation, lang = 'id' }: BijeksiExerciseProps) {
+export function BijeksiExercise({ id, title, description, nama, k, aturan, potongan, bebasPrompt, explanation, lang = 'id', peraga, sesudahPeraga }: BijeksiExerciseProps) {
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [manipSelesai, setManipSelesai] = useState(false)
   const [dragSelesai, setDragSelesai] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
@@ -47,6 +54,13 @@ export function BijeksiExercise({ id, title, description, nama, k, aturan, poton
           </span>
         )}
       </div>
+
+      {peraga && (
+        <div data-section="peraga" className="mb-4">
+          <PeragaPenontonKursi label={peraga.label} pemicu={peraga.pemicu} banyak={20} onDicoba={() => setPeragaDicoba(true)} lang={lang} />
+          {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+        </div>
+      )}
 
       <div data-section="manip">
         <div className={label}>{lang === 'id' ? 'Gambar Pemasangannya' : 'Draw the Pairing'}</div>

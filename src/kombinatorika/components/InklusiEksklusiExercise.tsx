@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { PeragaVenn } from './PeragaVenn.js'
+import { PeragaVennTebak } from './PeragaVennTebak.js'
+import { SesudahPeraga } from './SesudahPeraga.js'
 import { TabelTahapExercise } from './TabelTahapExercise.js'
 import { IsianSymExercise } from './IsianSymExercise.js'
 import type { HasilIsianSym } from './IsianSymExercise.js'
@@ -25,10 +27,15 @@ export interface InklusiEksklusiExerciseProps {
   readonly targetManip: number
   readonly explanation?: string
   readonly lang?: 'id' | 'en'
+  /** Panggung peraga (#92). Tanpa prop ini alur lama tetap. */
+  readonly peraga?: { readonly label: string; readonly pemicu: string; readonly opsiTebakan: readonly number[] }
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  readonly sesudahPeraga?: readonly string[]
 }
 
 export function InklusiEksklusiExercise(props: InklusiEksklusiExerciseProps) {
-  const { id, title, description, nama, wilayah, symPrompt, periksaSym, numPrompt, numTarget, umpanBalikNum, targetManip, explanation, lang = 'id' } = props
+  const { id, title, description, nama, wilayah, symPrompt, periksaSym, numPrompt, numTarget, umpanBalikNum, targetManip, explanation, lang = 'id', peraga, sesudahPeraga } = props
+  const [peragaDicoba, setPeragaDicoba] = useState(false)
   const [strukSelesai, setStrukSelesai] = useState(false)
   const [symBenar, setSymBenar] = useState(false)
   const [numBenar, setNumBenar] = useState(false)
@@ -51,8 +58,25 @@ export function InklusiEksklusiExercise(props: InklusiEksklusiExerciseProps) {
       </div>
 
       <div data-section="peraga">
-        <div className={label}>{lang === 'id' ? 'Peraga: Berapa Kali Tiap Wilayah Tercacah?' : 'Demo: How Often Is Each Region Counted?'}</div>
-        <PeragaVenn nama={nama} wilayah={wilayah} lang={lang} />
+        {peraga ? (
+          <>
+            <PeragaVennTebak
+              label={peraga.label}
+              pemicu={peraga.pemicu}
+              nama={nama}
+              wilayah={wilayah}
+              opsiTebakan={peraga.opsiTebakan}
+              onDicoba={() => setPeragaDicoba(true)}
+              lang={lang}
+            />
+            {peragaDicoba && sesudahPeraga && <SesudahPeraga paragraf={sesudahPeraga} lang={lang} />}
+          </>
+        ) : (
+          <>
+            <div className={label}>{lang === 'id' ? 'Peraga: Berapa Kali Tiap Wilayah Tercacah?' : 'Demo: How Often Is Each Region Counted?'}</div>
+            <PeragaVenn nama={nama} wilayah={wilayah} lang={lang} />
+          </>
+        )}
       </div>
 
       <div data-section="struk" className="mt-4">

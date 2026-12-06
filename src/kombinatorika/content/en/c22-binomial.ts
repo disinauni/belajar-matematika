@@ -15,14 +15,24 @@ export const lessonC22En = {
   title: 'The Binomial Theorem: Coefficients as Counts',
   judulLatihan: 'Exercise: What Does the Coefficient Count?',
 
-  pembuka: [
-    'Multiply out (a+b)(a+b)(a+b) without combining anything. Every term of the result comes from one decision per bracket: take a or take b. Three brackets, two options each: 2 × 2 × 2 = 8 terms, exactly the multiplication rule of C03. The term "aba" means: a from the first bracket, b from the second bracket, a from the third bracket.',
-    'Now collect the like terms. "aab", "aba" and "baa" are all a²b, so the coefficient of a²b is 3, because there ARE THREE such terms. And how many terms have exactly k letters b? As many as there are ways to choose the k brackets (out of n) that contribute b: C(n,k). That is the binomial theorem: the coefficient of a^(n−k) b^k in (a+b)ⁿ is C(n,k). Not because it "is in Pascal\'s triangle", but because it COUNTS something. That the numbers match the triangle is a consequence, not a cause.',
-    'Two small things people often slip on. First, (a+b)² is NOT a² + b²: its expansion has four terms (aa, ab, ba, bb) and the two in the middle do not disappear. Second, in every term the powers of a and b always add up to n: if b goes up by one, a goes down by one. And the terms are numbered starting from k = 0 (a to the power n, no b), just like the rows and positions in the triangle.',
+  peraga: {
+    label: 'Demo: Eight Cards, Four Lanes',
+    pemicu: 'Each card below is one term of (a+b)(a+b)(a+b) multiplied out before anything is combined; the colour of a letter shows the bracket it came from. If like terms are gathered, what is the coefficient of a²b?',
+    opsiTebakan: [1, 2, 3, 4],
+  },
+
+  /** Pengait di atas latihan (#92): situasinya saja, tanpa istilah dan tanpa angka jawaban. */
+  pengait: 'What really happens when (a+b) is multiplied by itself?',
+
+  /** Prosa "yang barusan terjadi" (#92), tampil setelah peraga dicoba. */
+  sesudahPeraga: [
+    'What you just saw: every term of the product comes from one decision per bracket, take a or take b. Three brackets, two options each: 2 × 2 × 2 = 8 terms, exactly the multiplication rule of C03. The term "aba" means: a from the first bracket, b from the second bracket, a from the third bracket.',
+    'Then the like terms gathered. "aab", "aba" and "baa" are all a²b, so the coefficient of a²b is 3, because its lane holds THREE cards. And how many terms have exactly k letters b? As many as there are ways to choose the k brackets (out of n) that contribute b: C(n,k). That is the binomial theorem: the coefficient of a^(n−k) b^k in (a+b)ⁿ is C(n,k). Not because it "is in Pascal\'s triangle", but because it COUNTS something. That the numbers match the triangle is a consequence, not a cause.',
+    'Two small things people often slip on. First, (a+b)² is NOT a² + b²: its expansion has four terms (aa, ab, ba, bb) and the two in the middle do not disappear. Second, in every term the powers of a and b always add up to n: if b goes up by one, a goes down by one. And the terms are numbered starting from k = 0 (a to the power n, no b), just like the rows and positions in the triangle. The model below shows the same thing for other n.',
   ] as const,
 
   description:
-    'Watch the 2ⁿ terms of the expansion gather into coefficients, find for yourself every term that makes up one coefficient, write out the expansion of (a+b)⁴, then calculate one coefficient without expanding.',
+    'Guess first in the model and gather the term cards, then look at the 2ⁿ terms for other n. After that, find for yourself every term that makes up one coefficient, write out the expansion of (a+b)⁴, then calculate one coefficient without expanding.',
 
   strukN: N_STRUK,
   strukK: K_STRUK,
