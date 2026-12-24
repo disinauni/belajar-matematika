@@ -29,7 +29,7 @@ Rilis pertama berisi **satu rantai vertikal utuh: kombinatorika**, dari mendafta
 
 Beda dari keluarga `belajar-*` lain, situs ini tidak menjalankan kode. Latihannya berupa **peraga interaktif**: menyusun daftar, menumbuhkan pohon pilihan, menggeser saklar, memangkas cabang, mengelompokkan bilangan ke diagram Venn. Jawaban diperiksa lewat strukturnya, bukan cuma angka akhirnya, dan semuanya berjalan 100% di browser.
 
-Bagian dari [ekosistem disinauni](https://disinauni.my.id) bersama [Belajar C++](https://github.com/disinauni/belajar-cpp), [Belajar Python](https://github.com/disinauni/belajar-python), [Belajar SQL](https://github.com/disinauni/belajar-sql), [Belajar Golang](https://github.com/disinauni/belajar-golang), dan [Belajar Rust](https://github.com/disinauni/belajar-rust).
+Bagian dari [ekosistem disinauni](https://disinauni.my.id) bersama [Belajar C++](https://github.com/disinauni/belajar-cpp), [Belajar Python](https://github.com/disinauni/belajar-python), [Belajar SQL](https://github.com/disinauni/belajar-sql), [Belajar Golang](https://github.com/disinauni/belajar-golang), [Belajar Rust](https://github.com/disinauni/belajar-rust), dan [Belajar Fisika](https://github.com/disinauni/belajar-fisika).
 
 ---
 
