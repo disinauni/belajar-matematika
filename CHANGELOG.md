@@ -36,6 +36,7 @@ Semua perubahan penting pada proyek belajar-matematika dicatat di file ini. Form
 - **Panggung peraga di C33–C40**, sehingga seluruh 40 lesson kini dibuka dengan tebakan. Di C33, ke-36 pasangan dadu berkumpul ke 11 lajur jumlah yang tidak sama besar, dan lemparan peraga ribuan kali kini tumbuh bertahap. Di C34, sepuluh pasangan siswa disaring tanpa membuat kartu baru. Di C35, pelajar memilih antara dua jawaban yang tampak benar, lalu urutan diabaikan di pembilang dan penyebut sekaligus. Di C36, 16 urutan tembakan berkumpul ke lajur 1, 4, 6, 4, 1. Di C37, pelajar menebak letak 20! sebelum titiknya meluncur ke garis bilangan. Di C38, himpunan bagian dibangun dari himpunan kosong dan berlipat dua setiap huruf. Di C39, pelajar menebak ke mana hasil bagi selisih menuju sebelum mengecilkan h. Di C40, keempat panel dibuka satu per satu. Dibangun di riset-prototype (PR #99, #101).
 - README: [Belajar Fisika](https://github.com/disinauni/belajar-fisika) ditambahkan ke daftar situs saudara di paragraf ekosistem disinauni.
 - README: [Belajar Logika](https://github.com/disinauni/belajar-logika) ditambahkan ke daftar situs saudara di paragraf ekosistem disinauni.
+- README: [Belajar Algoritma](https://github.com/disinauni/belajar-algoritma) ditambahkan ke daftar situs saudara di paragraf ekosistem disinauni.
 
 ### Fixed
 - Umpan balik versi Inggris di beberapa latihan (isian ekspresi, estimasi orde, argumen, susun pembagi) menulis "1 attempts"; kini "1 attempt".
